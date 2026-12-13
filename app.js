@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.3.0";
+  var VERSION = "0.3.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -554,6 +554,21 @@
   function softRender() { var a = document.activeElement; if ((view === "settings" || view.indexOf("set-") === 0) && a && a.tagName === "INPUT") { return; } render(); }
   function go(v) { if (v === view) { return; } view = v; testMsg = null; render(); window.scrollTo(0, 0); }
 
+  /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself ---------- */
+  var updating = false;
+  function checkUpdate() {
+    if (updating || location.protocol !== "https:") { return; }
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.v || j.v === VERSION) { try { sessionStorage.removeItem("mt.upd"); } catch (e) {} return; }
+      var tried = ""; try { tried = sessionStorage.getItem("mt.upd") || ""; } catch (e) {}
+      if (tried === j.v) { return; }
+      var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) { return; }
+      updating = true; try { sessionStorage.setItem("mt.upd", j.v); } catch (e) {}
+      var wipe = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve();
+      wipe.catch(function () {}).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
     var el = e.target.closest ? e.target.closest("[data-go],[data-set],[data-act]") : null;
@@ -596,9 +611,9 @@
     }
   });
   if (media) { var onScheme = function () { if (S.mode === "auto") { applyLook(); } }; if (media.addEventListener) { media.addEventListener("change", onScheme); } else if (media.addListener) { media.addListener(onScheme); } }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { if (day && day.date !== todayKey()) { render(); } pullFood(); readLatest(); setTimeout(readLatest, 6000); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); readLatest(); setTimeout(readLatest, 6000); } });
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
-  fit(); applyLook(); render(); readLatest(); pullSettings(); pullFood(); setTimeout(readLatest, 8000);
+  fit(); applyLook(); render(); checkUpdate(); readLatest(); pullSettings(); pullFood(); setTimeout(readLatest, 8000);
   if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
