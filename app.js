@@ -1,7 +1,8 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.4.3";
+  var VERSION = "0.4.4";
+  if (window.__dbg) { window.__dbg("js"); }
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -693,6 +694,6 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); expectSync(); checkUnsure(); pushHealth(); } });
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
-  fit(); applyLook(); render(); checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth();
+  fit(); applyLook(); render(); if (window.__dbg) { window.__dbg("rendered"); } checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth();
   if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
