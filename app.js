@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.4.0";
+  var VERSION = "0.4.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -19,7 +19,7 @@
       app: "متابعتي", today: "النهارده", tab_today: "اليوم", tab_food: "الأكل", tab_gym: "التمرين", tab_weight: "الوزن",
       settings: "الإعدادات", back: "ارجع", add: "سجّل", kcal: "سعرة",
       burn_today: "حرق نشط النهارده", of_goal: "من هدف {n}", week: "حرق الأسبوع من الساعة", avg: "متوسط {n}",
-      best: "أعلى يوم", weekavg: "متوسط الأسبوع", synced: "اتزامن {t}", syncing: "بيحدّث", offline: "من غير نت", link: "اربط البيانات",
+      best: "أعلى يوم", weekavg: "متوسط الأسبوع", synced: "اتزامن {t}", syncing: "بيتزامن", offline: "من غير نت", link: "اربط البيانات",
       need_link_h: "اربط التطبيق ببياناتك", need_link_p: "حط مفتاح الوصول مرة واحدة من الإعدادات، وبعدها أرقام الساعة هتظهر هنا مع كل فتحة.", open_settings: "افتح الإعدادات",
       no_data: "لسه مفيش ملف من الساعة. افتح التطبيق من أيقونته عشان المزامنة تشتغل.",
       err_auth: "المفتاح مش مقبول. راجعه من الإعدادات.", err_net: "مش قادر أوصل للبيانات دلوقتي. الأرقام دي آخر نسخة محفوظة.",
@@ -32,7 +32,7 @@
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
-      h_title: "الأكل في Health", h_note: "لما اليوم يخلص، مجموعه بيتبعت لـ Health مرة واحدة: سعرات وبروتين وكارب ودهون. بيتكتب فعليا مع فتحة الأيقونة اللي بعدها.", h_last: "آخر يوم اتبعت", h_wait: "أيام مستنية دورها", h_kcal: "{k} سعر",
+      h_title: "الأكل في Health", h_note: "لما اليوم يخلص، مجموعه بيتبعت لـ Health مرة واحدة: سعرات وبروتين وكارب ودهون. بيتكتب مع أول مزامنة من الأيقونة بعد كده.", h_last: "آخر يوم اتبعت", h_wait: "أيام مستنية دورها", h_kcal: "{k} سعر",
       h_held: "{d}: فيه {n} وجبة من غير تقدير، فاليوم واقف.", h_anyway: "ابعت من غيرهم", h_unsure: "{d}: الإرسال اتقطع ومش معروف وصل ولا لأ. بص في Health الأول.", h_again: "ابعت تاني", h_arrived: "وصل، سيبه", h_err: "آخر محاولة ما اتبعتش: {m}",
       eaten: "أكلت", left: "باقي لك", of_target: "من {n}", of_n: "من {n}", protein: "بروتين", g: "جم", remove: "امسح", pending_n: "فيه {n} وجبة مكتوبة بالوصف ومستنية تقدير السعرات.",
       f_text: "وصف حر", f_grams: "بالجرام", f_meals: "وجباتي", f_what: "أكلت إيه؟", f_text_ph: "مثلا: طبق كشري وسط وكوباية عصير قصب", f_kcal_opt: "سعرات (لو عارفها)", f_prot_opt: "بروتين جم (لو عارفه)",
@@ -51,7 +51,7 @@
       app: "Motabaeti", today: "Today", tab_today: "Today", tab_food: "Food", tab_gym: "Training", tab_weight: "Weight",
       settings: "Settings", back: "Back", add: "Log", kcal: "kcal",
       burn_today: "Active burn today", of_goal: "of a {n} goal", week: "Weekly burn from your watch", avg: "avg {n}",
-      best: "Best day", weekavg: "Weekly average", synced: "Synced {t}", syncing: "Updating", offline: "Offline", link: "Link data",
+      best: "Best day", weekavg: "Weekly average", synced: "Synced {t}", syncing: "Syncing", offline: "Offline", link: "Link data",
       need_link_h: "Link the app to your data", need_link_p: "Add your access key once in Settings. After that your watch numbers show here every time you open the app.", open_settings: "Open Settings",
       no_data: "No file from the watch yet. Open the app from its icon so the sync runs.",
       err_auth: "The key was not accepted. Check it in Settings.", err_net: "Can't reach your data right now. These numbers are the last saved copy.",
@@ -64,7 +64,7 @@
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
-      h_title: "Food in Health", h_note: "When a day ends its totals go to Health once: energy, protein, carbs and fat. They are written the next time you open from the icon.", h_last: "Last day sent", h_wait: "Days waiting their turn", h_kcal: "{k} kcal",
+      h_title: "Food in Health", h_note: "When a day ends its totals go to Health once: energy, protein, carbs and fat. They are written on the next sync from the icon.", h_last: "Last day sent", h_wait: "Days waiting their turn", h_kcal: "{k} kcal",
       h_held: "{d}: {n} meal(s) have no estimate, so the day is on hold.", h_anyway: "Send without them", h_unsure: "{d}: sending was interrupted and it is unknown whether it arrived. Check Health first.", h_again: "Send again", h_arrived: "It arrived, leave it", h_err: "Last attempt was not sent: {m}",
       eaten: "Eaten", left: "Left", of_target: "of {n}", of_n: "of {n}", protein: "Protein", g: "g", remove: "Remove", pending_n: "{n} free-text meal(s) are waiting for a calorie estimate.",
       f_text: "Free text", f_grams: "By grams", f_meals: "My meals", f_what: "What did you eat?", f_text_ph: "For example: a medium plate of koshari and a glass of juice", f_kcal_opt: "Calories (if known)", f_prot_opt: "Protein g (if known)",
@@ -162,8 +162,18 @@
     return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
   }
   var reading = false;
+  var waitFrom = 0, waitUntil = 0, pollTimer = 0;
+  function freshFile() { var ft = data && fileTime(data.file); return !!ft && ft.getTime() >= waitFrom; }
+  function waiting() { return Date.now() < waitUntil && !freshFile(); }
+  function expectSync() {
+    if (!token()) { return; }
+    waitFrom = Date.now() - 90000; waitUntil = Date.now() + 40000;
+    clearTimeout(pollTimer);
+    (function poll() { readLatest(); pollTimer = setTimeout(function () { if (waiting()) { poll(); } else { waitUntil = 0; renderHeadOnly(); } }, 3000); })();
+  }
   function readLatest() {
     if (!token() || reading) { return; }
+    var before = data && data.file;
     reading = true; syncState = "busy"; renderHeadOnly();
     gh("daily").then(function (r) {
       if (r.status === 401 || r.status === 403) { throw { auth: true }; }
@@ -181,7 +191,7 @@
       });
     }).then(function () { syncState = "ok"; syncErr = ""; }).catch(function (e) {
       syncState = "err"; syncErr = e && e.auth ? "auth" : "net";
-    }).then(function () { reading = false; softRender(); });
+    }).then(function () { reading = false; if ((data && data.file) !== before || syncState === "err") { softRender(); } else { renderHeadOnly(); } });
   }
   function putJson(path, obj, message) {
     return gh(path).then(function (r) {
@@ -515,7 +525,7 @@
   }
   function syncChip() {
     if (!token()) { return '<button type="button" class="chip g press" data-go="set-data">' + svg("cloud", 16, 2.2) + "<span>" + t("link") + "</span></button>"; }
-    if (syncState === "busy") { return '<div class="chip g">' + svg("cloud", 16, 2.2) + "<span>" + t("syncing") + "</span></div>"; }
+    if (waiting() || (syncState === "busy" && !data)) { return '<div class="chip g" role="status"><i class="spin" aria-hidden="true"></i><span>' + t("syncing") + "</span></div>"; }
     if (syncState === "err" && syncErr !== "auth") { return '<div class="chip g">' + svg("alert", 16, 2.2) + "<span>" + t("offline") + "</span></div>"; }
     var ft = data && fileTime(data.file);
     if (!ft) { return ""; }
@@ -618,7 +628,9 @@
     document.body.classList.toggle("sheet", isSet);
     renderTabs();
   }
-  function softRender() { var a = document.activeElement; if ((view === "settings" || view.indexOf("set-") === 0) && a && a.tagName === "INPUT") { return; } render(); }
+  var renderLater = false;
+  function softRender() { var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) { renderLater = true; return; } render(); }
+  document.addEventListener("focusout", function () { if (renderLater) { renderLater = false; setTimeout(softRender, 60); } });
   function go(v) { if (v === view) { return; } view = v; render(); window.scrollTo(0, 0); }
 
   /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself ---------- */
@@ -657,7 +669,7 @@
   });
   function saveToken() {
     var val = ($("tok").value || "").trim();
-    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); }
+    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); }
   }
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); }
@@ -678,9 +690,9 @@
     }
   });
   if (media) { var onScheme = function () { if (S.mode === "auto") { applyLook(); } }; if (media.addEventListener) { media.addEventListener("change", onScheme); } else if (media.addListener) { media.addListener(onScheme); } }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); readLatest(); checkUnsure(); pushHealth(); setTimeout(readLatest, 6000); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); expectSync(); checkUnsure(); pushHealth(); } });
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
-  fit(); applyLook(); render(); checkUpdate(); readLatest(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); setTimeout(readLatest, 8000);
+  fit(); applyLook(); render(); checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth();
   if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
