@@ -124,3 +124,6 @@ body.sheet nav.tabs, body.sheet .fab { display: none; }
 .pick { display: flex; flex-direction: column; gap: 8px; }
 .track.thin { height: 8px; border-radius: 4px; margin-top: 10px; }
 .card label strong { font-size: 16px; }
+.list li > .row { min-height: 52px; }
+.list li > .note { padding: 0 0 10px; }
+.mini { min-height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: var(--btn); color: var(--btntext); font-size: 13px; font-weight: 700; }

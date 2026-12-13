@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.2.0";
+  var VERSION = "0.2.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -40,6 +40,8 @@
       f_per100: "{k} سعرة و {p} جم بروتين لكل 100 جم", f_grams_lbl: "الكمية بالجرام", f_prev: "{k} سعرة، {p} جم بروتين", f_add: "ضيف للطبق", f_plate: "الطبق", f_logplate: "سجّل الطبق", f_mealname: "اسم الوجبة لو عايز تحفظها", f_savemeal: "احفظ الطبق كوجبة",
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
+      macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "تقدير الوجبات المكتوبة", ai_key: "مفتاح Gemini API", ai_on: "التقدير شغال. المفتاح محفوظ على الجهاز ده بس، ووصف الوجبة بيتبعت لجوجل عشان يتقدّر.", ai_off: "الصق مفتاح Gemini API بتاعك عشان الوجبات المكتوبة بالوصف تتقدّر لحظتها.",
+      ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
       version: "النسخة {v}"
     },
     en: {
@@ -67,6 +69,8 @@
       f_per100: "{k} kcal and {p} g protein per 100 g", f_grams_lbl: "Amount in grams", f_prev: "{k} kcal, {p} g protein", f_add: "Add to plate", f_plate: "Plate", f_logplate: "Log the plate", f_mealname: "Meal name, if you want to save it", f_savemeal: "Save plate as a meal",
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
+      macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "Estimating free-text meals", ai_key: "Gemini API key", ai_on: "Estimating is on. The key is stored on this device only, and the meal text is sent to Google to be estimated.", ai_off: "Paste your Gemini API key so free-text meals are estimated right away.",
+      ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "Estimate:", f_logged_ai: "Logged, estimating now.",
       version: "Version {v}"
     }
   };
@@ -276,10 +280,11 @@
     var s = totals();
     var rows = e.slice().reverse().map(function (x) {
       var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
-      var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : '<span class="note warn">' + t("f_pending") + "</span>";
-      return '<li class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></li>";
+      var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : gkey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
+      var extra = (x.est === "ai" && x.note ? '<div class="note">' + t("ai_tag") + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
+      return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
-    return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_today") + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + "</ul></section>";
+    return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_today") + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
   }
   function foodView() {
     var dateStr = new Date().toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
@@ -305,7 +310,8 @@
       var txt = ($("ftext").value || "").trim(); if (!txt) { return; }
       var k = num($("fk").value), p = num($("fp").value);
       addEntry({ kind: "text", name: txt.slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 });
-      foodMsg = t(isFinite(k) ? "f_logged" : "f_logged_pending");
+      foodMsg = t(isFinite(k) ? "f_logged" : gkey() ? "f_logged_ai" : "f_logged_pending");
+      if (!isFinite(k) && gkey()) { var last = day.entries[day.entries.length - 1].id; setTimeout(function () { estimate(last); }, 50); }
     }
     else if (act === "pick") { pick = Number(el.getAttribute("data-i")); }
     else if (act === "unpick") { pick = -1; }
@@ -324,9 +330,57 @@
     }
     else if (act === "logmeal") { var mm = meals.items[Number(el.getAttribute("data-i"))]; if (mm) { addEntry({ kind: "meal", name: mm.name, kcal: mm.kcal, p: mm.p, c: mm.c, f: mm.f }); foodMsg = t("f_logged"); } }
     else if (act === "rmmeal") { meals.items.splice(Number(el.getAttribute("data-i")), 1); saveMeals(); }
+    else if (act === "estimate") { estimate(el.getAttribute("data-id")); return true; }
     else if (act === "rmentry") { loadDay(); var id = el.getAttribute("data-id"); day.entries = day.entries.filter(function (x) { return x.id !== id; }); saveDay(); }
     else { return false; }
     render(); return true;
+  }
+
+  /* ---------- estimate free-text meals with the person's own Gemini key ---------- */
+  var GEM = "https://generativelanguage.googleapis.com/v1beta/", aiMsg = null, estimating = {};
+  function gkey() { return LS.get("mt.gkey", ""); }
+  function gem(path, body) {
+    return fetch(GEM + path, { method: body ? "POST" : "GET", cache: "no-store", headers: { "x-goog-api-key": gkey(), "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { throw { message: (j.error && j.error.message) || ("HTTP " + r.status) }; } return j; }); });
+  }
+  function modelRank(n) { var m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; }
+  function pickModel() {
+    var saved = LS.get("mt.gmodel", "");
+    if (saved) { return Promise.resolve(saved); }
+    return gem("models?pageSize=200").then(function (j) {
+      var names = (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); })
+        .filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/lite|image|tts|audio|live|embedding|native/.test(n); });
+      names.sort(function (a, b) { return modelRank(b) - modelRank(a) || a.length - b.length; });
+      return names[0] || "gemini-3.5-flash";
+    }).catch(function () { return "gemini-3.5-flash"; }).then(function (n) { LS.set("mt.gmodel", n); return n; });
+  }
+  function findText(o) {
+    if (!o) { return ""; }
+    if (typeof o === "string") { return ""; }
+    if (Array.isArray(o)) { return o.map(findText).join(""); }
+    var out = typeof o.text === "string" ? o.text : "";
+    Object.keys(o).forEach(function (k) { if (k !== "text" && typeof o[k] === "object") { out += findText(o[k]); } });
+    return out;
+  }
+  function estimate(id) {
+    var e = loadDay().entries.filter(function (x) { return x.id === id; })[0];
+    if (!e || !gkey() || estimating[id]) { return; }
+    estimating[id] = true; delete e.err; softRender();
+    var prompt = "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
+    pickModel().then(function (model) {
+      return gem("models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }] }] });
+    }).then(function (j) {
+      var m = findText(j).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
+      if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
+      e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
+      e.est = "ai"; e.note = String(o.assumptions || "").slice(0, 240); saveDay();
+    }).catch(function (err) { e.err = String((err && err.message) || "network").slice(0, 200); LS.set("mt.food." + day.date, day); })
+      .then(function () { delete estimating[id]; softRender(); });
+  }
+  function testKey() {
+    aiMsg = { cls: "", key: "ai_testing" }; render(); LS.del("mt.gmodel");
+    gem("models?pageSize=200").then(function () { return pickModel(); }).then(function (n) { aiMsg = { cls: "ok", key: "ai_ok", vars: { m: n } }; })
+      .catch(function (e) { aiMsg = { cls: "warn", key: "ai_fail", vars: { m: (e && e.message) || "network" } }; }).then(render);
   }
 
   /* ---------- views ---------- */
@@ -405,6 +459,7 @@
       c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>") +
       c(t("s_targets"), '<p class="note">' + t("s_targets_note") + '</p><label class="note" for="kcalTarget">' + t("s_kcal") + '</label><input class="field num" id="kcalTarget" inputmode="numeric" value="' + esc(S.kcalTarget || "") + '"><label class="note" for="protTarget">' + t("s_prot") + '</label><input class="field num" id="protTarget" inputmode="numeric" value="' + esc(S.protTarget || "") + '"><label class="note" for="goal">' + t("s_goal") + '</label><input class="field num" id="goal" inputmode="numeric" value="' + esc(S.goal) + '">') +
       c(t("s_link"), '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><form id="linkform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="tokuser">' + t("repo_lbl") + '</label><input class="field" id="tokuser" name="username" type="text" autocomplete="username" value="' + OWNER + "/" + REPO + '" readonly dir="ltr"><label class="note" for="tok">' + t("token_ph") + '</label><input class="field" id="tok" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + '</button></div></form><p class="note">' + t("keep_note") + "</p>") +
+      c(t("s_ai"), '<p class="note' + (gkey() ? " ok" : "") + '">' + t(gkey() ? "ai_on" : "ai_off") + '</p><form id="aiform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><input class="field" name="username" type="text" autocomplete="username" value="gemini-api" readonly dir="ltr" aria-label="' + t("s_ai") + '"><label class="note" for="gk">' + t("ai_key") + '</label><input class="field" id="gk" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="clearai"' + (gkey() ? "" : " disabled") + ">" + t("clear") + '</button></div></form><button type="button" class="btn ghost press" data-act="testai"' + (gkey() ? "" : " disabled") + ">" + t("ai_test") + "</button>" + (aiMsg ? '<p class="note ' + aiMsg.cls + '" role="status">' + esc(t(aiMsg.key, aiMsg.vars)) + "</p>" : "")) +
       c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : "")) +
       '<p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
   }
@@ -444,12 +499,17 @@
     } else if (act === "cleartok") {
       LS.del("mt.token"); LS.del("mt.daily"); data = null; syncState = "idle"; render();
     } else if (act === "test") { sendTest(); }
+    else if (act === "testai") { testKey(); }
+    else if (act === "clearai") { LS.del("mt.gkey"); LS.del("mt.gmodel"); aiMsg = null; render(); }
   });
   function saveToken() {
     var val = ($("tok").value || "").trim();
     if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); pullFood(); }
   }
-  document.addEventListener("submit", function (e) { if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); } });
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); }
+    else if (e.target && e.target.id === "aiform") { e.preventDefault(); var v = ($("gk").value || "").trim(); if (v) { LS.set("mt.gkey", v); LS.del("mt.gmodel"); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } testKey(); } }
+  });
   document.addEventListener("input", function (e) {
     var id = e.target && e.target.id;
     if (id === "fq") { $("fres").innerHTML = resultsHtml(e.target.value); }
