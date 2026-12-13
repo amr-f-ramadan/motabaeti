@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.3.1";
+  var VERSION = "0.4.0";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -32,8 +32,8 @@
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
-      test_btn: "اختبار: ابعت 1 مل ميه لـ Health", test_sending: "بيبعت", test_ok: "الطلب اتسجل. هيتكتب في Health مع أول مزامنة جاية.",
-      test_busy: "فيه طلب لسه مستني المزامنة. افتح التطبيق من أيقونته وجرب تاني.", test_fail: "الطلب ما اتبعتش: {m}",
+      h_title: "الأكل في Health", h_note: "لما اليوم يخلص، مجموعه بيتبعت لـ Health مرة واحدة: سعرات وبروتين وكارب ودهون. بيتكتب فعليا مع فتحة الأيقونة اللي بعدها.", h_last: "آخر يوم اتبعت", h_wait: "أيام مستنية دورها", h_kcal: "{k} سعر",
+      h_held: "{d}: فيه {n} وجبة من غير تقدير، فاليوم واقف.", h_anyway: "ابعت من غيرهم", h_unsure: "{d}: الإرسال اتقطع ومش معروف وصل ولا لأ. بص في Health الأول.", h_again: "ابعت تاني", h_arrived: "وصل، سيبه", h_err: "آخر محاولة ما اتبعتش: {m}",
       eaten: "أكلت", left: "باقي لك", of_target: "من {n}", of_n: "من {n}", protein: "بروتين", g: "جم", remove: "امسح", pending_n: "فيه {n} وجبة مكتوبة بالوصف ومستنية تقدير السعرات.",
       f_text: "وصف حر", f_grams: "بالجرام", f_meals: "وجباتي", f_what: "أكلت إيه؟", f_text_ph: "مثلا: طبق كشري وسط وكوباية عصير قصب", f_kcal_opt: "سعرات (لو عارفها)", f_prot_opt: "بروتين جم (لو عارفه)",
       f_text_note: "لو سبت الأرقام فاضية، الوجبة هتتسجل وتفضل مستنية تقدير.", f_search: "دوّر على صنف", f_loading: "بيحمّل قايمة الأصناف", f_hint: "اكتب حرفين أو أكتر. القايمة فيها {n} صنف.", f_none: "مفيش صنف بالاسم ده.",
@@ -64,8 +64,8 @@
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
-      test_btn: "Test: send 1 mL of water to Health", test_sending: "Sending", test_ok: "Request saved. It is written to Health on the next sync.",
-      test_busy: "A request is still waiting for sync. Open the app from its icon and try again.", test_fail: "Request not sent: {m}",
+      h_title: "Food in Health", h_note: "When a day ends its totals go to Health once: energy, protein, carbs and fat. They are written the next time you open from the icon.", h_last: "Last day sent", h_wait: "Days waiting their turn", h_kcal: "{k} kcal",
+      h_held: "{d}: {n} meal(s) have no estimate, so the day is on hold.", h_anyway: "Send without them", h_unsure: "{d}: sending was interrupted and it is unknown whether it arrived. Check Health first.", h_again: "Send again", h_arrived: "It arrived, leave it", h_err: "Last attempt was not sent: {m}",
       eaten: "Eaten", left: "Left", of_target: "of {n}", of_n: "of {n}", protein: "Protein", g: "g", remove: "Remove", pending_n: "{n} free-text meal(s) are waiting for a calorie estimate.",
       f_text: "Free text", f_grams: "By grams", f_meals: "My meals", f_what: "What did you eat?", f_text_ph: "For example: a medium plate of koshari and a glass of juice", f_kcal_opt: "Calories (if known)", f_prot_opt: "Protein g (if known)",
       f_text_note: "If you leave the numbers empty, the meal is logged and waits for an estimate.", f_search: "Search for a food", f_loading: "Loading the food list", f_hint: "Type two letters or more. The list has {n} foods.", f_none: "No food with that name.",
@@ -89,7 +89,7 @@
   var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", goal: 800, kcalTarget: 0, protTarget: 0, updatedAt: 0 };
   var S = Object.assign({}, DEF, LS.get("mt.settings", {}));
   var data = LS.get("mt.daily", null);      // { file, rows:[{day,kcal}], at }
-  var view = "today", syncState = "idle", syncErr = "", testMsg = null;
+  var view = "today", syncState = "idle", syncErr = "";
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   var root = document.documentElement;
   function $(id) { return document.getElementById(id); }
@@ -211,19 +211,6 @@
       }
     }).catch(function () {});
   }
-  function sendTest() {
-    testMsg = { cls: "", key: "test_sending" }; render();
-    gh("inbox/pending.json").then(function (r) {
-      if (r.status === 200) { throw { busy: true }; }
-      if (r.status !== 404) { throw { message: "HTTP " + r.status }; }
-      return gh("inbox/pending.json", { method: "PUT", body: JSON.stringify({ message: "inbox: from app", content: b64(JSON.stringify({ id: "app-" + Date.now(), water_ml: 1 })) }) });
-    }).then(function (r) {
-      if (!r.ok) { throw { message: "HTTP " + r.status }; }
-      testMsg = { cls: "ok", key: "test_ok" };
-    }).catch(function (e) {
-      testMsg = e && e.busy ? { cls: "warn", key: "test_busy" } : { cls: "warn", key: "test_fail", vars: { m: (e && e.message) || "network" } };
-    }).then(render);
-  }
 
   /* ---------- food ---------- */
   var foods = LS.get("mt.foods", null), meals = LS.get("mt.meals", { items: [], updatedAt: 0 }), day = null;
@@ -234,7 +221,8 @@
   function has(x) { return typeof x === "number" && isFinite(x); }
   function r1(n) { return Math.round(n * 10) / 10; }
   function loadDay() { var k = todayKey(); if (!day || day.date !== k) { day = LS.get("mt.food." + k, { date: k, entries: [], updatedAt: 0 }); } return day; }
-  function totals() { var e = loadDay().entries, s = { kcal: 0, p: 0, c: 0, f: 0, pending: 0 }; e.forEach(function (x) { if (has(x.kcal)) { s.kcal += x.kcal; s.p += x.p || 0; s.c += x.c || 0; s.f += x.f || 0; } else { s.pending++; } }); return s; }
+  function dayTotals(d) { var s = { kcal: 0, p: 0, c: 0, f: 0, pending: 0, n: 0 }; ((d && d.entries) || []).forEach(function (x) { if (has(x.kcal)) { s.kcal += x.kcal; s.p += x.p || 0; s.c += x.c || 0; s.f += x.f || 0; s.n++; } else { s.pending++; } }); return s; }
+  function totals() { return dayTotals(loadDay()); }
   var dayTimer = 0, mealTimer = 0;
   function saveDay() { day.updatedAt = Date.now(); LS.set("mt.food." + day.date, day); clearTimeout(dayTimer); var snap = day; dayTimer = setTimeout(function () { putJson("app/food/" + snap.date + ".json", snap, "app: food " + snap.date).catch(function () {}); }, 1500); }
   function saveMeals() { meals.updatedAt = Date.now(); LS.set("mt.meals", meals); clearTimeout(mealTimer); mealTimer = setTimeout(function () { putJson("app/meals.json", meals, "app: meals").catch(function () {}); }, 1500); }
@@ -340,6 +328,84 @@
     else if (act === "rmentry") { loadDay(); var id = el.getAttribute("data-id"); day.entries = day.entries.filter(function (x) { return x.id !== id; }); saveDay(); }
     else { return false; }
     render(); return true;
+  }
+
+  /* ---------- Health: a finished day goes to the phone's inbox once, as day totals ----------
+     The Shortcut cannot delete from Health, so a day is sent only after it is over, and never twice:
+     the day is marked before the request leaves; if the request is cut off the day is left as "unsure" for the user to decide. */
+  var healthBusy = false, healthErr = "";
+  function closedDays() {
+    var out = [], today = todayKey();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var m = /^mt\.food\.(\d{4}-\d{2}-\d{2})$/.exec(localStorage.key(i) || "");
+        if (m && m[1] < today) { var d = LS.get("mt.food." + m[1], null); if (d && d.date === m[1] && d.entries && d.entries.length) { out.push(d); } }
+      }
+    } catch (e) {}
+    return out.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  }
+  function healthState() {
+    var st = { ready: [], held: [], unsure: [], last: null };
+    closedDays().forEach(function (d) {
+      var s = dayTotals(d);
+      if (d.health) {
+        if (d.health.state === "sending") { st.unsure.push(d); }
+        else if (!d.health.none && (!st.last || d.date > st.last.date)) { st.last = d; }
+      } else if (s.pending && !d.sendAnyway) { st.held.push({ d: d, n: s.pending }); }
+      else if (s.n) { st.ready.push(d); }
+    });
+    return st;
+  }
+  function keepDay(d) { d.updatedAt = Date.now(); LS.set("mt.food." + d.date, d); if (day && day.date === d.date) { day = d; } return putJson("app/food/" + d.date + ".json", d, "app: food " + d.date).catch(function () {}); }
+  function inboxId(j) { try { return JSON.parse(decodeURIComponent(escape(atob(String(j.content || "").replace(/\s/g, ""))))).id || ""; } catch (e) { return ""; } }
+  function pushHealth() {
+    if (!token() || healthBusy) { return; }
+    var st = healthState(), d = st.ready[0];
+    if (!d) { return; }
+    var s = dayTotals(d), body = { id: "food-" + d.date, t: d.date + " 21:00", kcal: Math.round(s.kcal), p: r1(s.p), c: r1(s.c), f: r1(s.f) };
+    if (![body.kcal, body.p, body.c, body.f].every(has)) { return; }
+    healthBusy = true;
+    gh("inbox/pending.json").then(function (r) {
+      if (r.status === 200) { throw { skip: true }; }
+      if (r.status !== 404) { throw { skip: true, message: "HTTP " + r.status }; }
+      d.health = { state: "sending", at: Date.now(), kcal: body.kcal, p: body.p, c: body.c, f: body.f, skipped: s.pending };
+      LS.set("mt.food." + d.date, d);
+      return gh("inbox/pending.json", { method: "PUT", body: JSON.stringify({ message: "inbox: food " + d.date, content: b64(JSON.stringify(body)) }) }).then(function (r2) {
+        if (!r2.ok) { delete d.health; LS.set("mt.food." + d.date, d); throw { skip: true, message: "HTTP " + r2.status }; }
+        d.health.state = "queued"; healthErr = "";
+        return keepDay(d);
+      });
+    }).catch(function (e) { if (e && e.message) { healthErr = e.message; } else if (!(e && e.skip)) { healthErr = "network"; } })
+      .then(function () { healthBusy = false; softRender(); });
+  }
+  function checkUnsure() {
+    if (!token()) { return; }
+    var u = healthState().unsure; if (!u.length) { return; }
+    gh("inbox/pending.json").then(function (r) { return r.status === 200 ? r.json() : null; }).then(function (j) {
+      var id = j ? inboxId(j) : "";
+      u.forEach(function (d) { if (id === "food-" + d.date) { d.health.state = "queued"; keepDay(d); } });
+      softRender();
+    }).catch(function () {});
+  }
+  function healthAct(act, el) {
+    if (act !== "hanyway" && act !== "hagain" && act !== "harrived") { return false; }
+    var date = el.getAttribute("data-d"), d = closedDays().filter(function (x) { return x.date === date; })[0];
+    if (!d) { return true; }
+    if (act === "hanyway") { if (dayTotals(d).n) { d.sendAnyway = true; } else { d.health = { state: "queued", none: true, at: Date.now(), skipped: dayTotals(d).pending }; } }
+    else if (act === "hagain") { delete d.health; }
+    else { d.health.state = "queued"; }
+    keepDay(d); render(); pushHealth();
+    return true;
+  }
+  function dayLabel(k) { var d = new Date(k + "T12:00:00"); return isNaN(d) ? k : d.toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "short" }); }
+  function healthCard() {
+    var st = healthState();
+    var h = '<p class="note">' + t("h_note") + '</p><div class="row"><span>' + t("h_last") + '</span><span class="sub num">' + (st.last ? esc(dayLabel(st.last.date)) + ", " + t("h_kcal", { k: nf(st.last.health.kcal) }) : t("none")) + "</span></div>";
+    if (st.ready.length) { h += '<div class="row"><span>' + t("h_wait") + '</span><span class="sub num">' + st.ready.length + "</span></div>"; }
+    st.held.forEach(function (x) { h += '<p class="note warn">' + esc(t("h_held", { d: dayLabel(x.d.date), n: x.n })) + '</p><button type="button" class="btn ghost press" data-act="hanyway" data-d="' + x.d.date + '">' + t("h_anyway") + "</button>"; });
+    st.unsure.forEach(function (d) { h += '<p class="note warn">' + esc(t("h_unsure", { d: dayLabel(d.date) })) + '</p><div class="btns"><button type="button" class="btn ghost press" data-act="harrived" data-d="' + d.date + '">' + t("h_arrived") + '</button><button type="button" class="btn ghost press" data-act="hagain" data-d="' + d.date + '">' + t("h_again") + "</button></div>"; });
+    if (healthErr) { h += '<p class="note warn" role="status">' + esc(t("h_err", { m: healthErr })) + "</p>"; }
+    return h;
   }
 
   /* ---------- estimate free-text meals with the person's own keys, tried in list order ---------- */
@@ -532,7 +598,8 @@
     var last = ft ? ft.toLocaleString(locale(), { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : t("none");
     return head(t("settings"), t("s_data"), back) +
       c(t("s_link"), '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><form id="linkform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="tokuser">' + t("repo_lbl") + '</label><input class="field" id="tokuser" name="username" type="text" autocomplete="username" value="' + OWNER + "/" + REPO + '" readonly dir="ltr"><label class="note" for="tok">' + t("token_ph") + '</label><input class="field" id="tok" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + '</button></div></form><p class="note">' + t("keep_note") + "</p>") +
-      c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : ""));
+      c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + "</span></div>") +
+      (linked ? c(t("h_title"), healthCard()) : "");
   }
   function renderTabs() {
     var tabs = [["today", "today"], ["food", "food"], ["gym", "gym"], ["weight", "weight"]];
@@ -552,7 +619,7 @@
     renderTabs();
   }
   function softRender() { var a = document.activeElement; if ((view === "settings" || view.indexOf("set-") === 0) && a && a.tagName === "INPUT") { return; } render(); }
-  function go(v) { if (v === view) { return; } view = v; testMsg = null; render(); window.scrollTo(0, 0); }
+  function go(v) { if (v === view) { return; } view = v; render(); window.scrollTo(0, 0); }
 
   /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself ---------- */
   var updating = false;
@@ -585,12 +652,12 @@
       saveToken();
     } else if (act === "cleartok") {
       LS.del("mt.token"); LS.del("mt.daily"); data = null; syncState = "idle"; render();
-    } else if (act === "test") { sendTest(); }
+    } else if (healthAct(act, el)) { return; }
     else if (aiAct(act, el)) { return; }
   });
   function saveToken() {
     var val = ($("tok").value || "").trim();
-    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); pullFood(); }
+    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); }
   }
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); }
@@ -611,9 +678,9 @@
     }
   });
   if (media) { var onScheme = function () { if (S.mode === "auto") { applyLook(); } }; if (media.addEventListener) { media.addEventListener("change", onScheme); } else if (media.addListener) { media.addListener(onScheme); } }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); readLatest(); setTimeout(readLatest, 6000); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); readLatest(); checkUnsure(); pushHealth(); setTimeout(readLatest, 6000); } });
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
-  fit(); applyLook(); render(); checkUpdate(); readLatest(); pullSettings(); pullFood(); setTimeout(readLatest, 8000);
+  fit(); applyLook(); render(); checkUpdate(); readLatest(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); setTimeout(readLatest, 8000);
   if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
