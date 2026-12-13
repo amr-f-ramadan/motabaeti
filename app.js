@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.1.1";
+  var VERSION = "0.1.2";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -29,7 +29,7 @@
       s_lang: "اللغة", s_mode: "المظهر", m_auto: "مع الجهاز", m_light: "نهاري", m_dark: "ليلي",
       s_theme: "الثيم", th_aurora: "شفق", th_ocean: "محيط", th_sunset: "غروب", th_oasis: "واحة", th_graphite: "جرافيت",
       s_layout: "شكل شاشة اليوم", l_arc: "قوس", l_bar: "شريط",
-      s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
+      s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
       test_btn: "اختبار: ابعت 1 مل ميه لـ Health", test_sending: "بيبعت", test_ok: "الطلب اتسجل. هيتكتب في Health مع أول مزامنة جاية.",
@@ -50,7 +50,7 @@
       s_lang: "Language", s_mode: "Appearance", m_auto: "Auto", m_light: "Light", m_dark: "Dark",
       s_theme: "Theme", th_aurora: "Aurora", th_ocean: "Ocean", th_sunset: "Sunset", th_oasis: "Oasis", th_graphite: "Graphite",
       s_layout: "Today screen style", l_arc: "Arc", l_bar: "Bar",
-      s_goal: "Daily active burn goal", s_link: "Link to your data", token_ph: "Access key", save: "Save", clear: "Remove",
+      s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
       test_btn: "Test: send 1 mL of water to Health", test_sending: "Sending", test_ok: "Request saved. It is written to Health on the next sync.",
@@ -89,6 +89,13 @@
   };
   function svg(n, size, sw) {
     return '<svg aria-hidden="true" width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + "</svg>";
+  }
+
+  /* ---------- real screen height ---------- */
+  function standalone() { return window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); }
+  function fit() {
+    var h = Math.max(window.innerHeight || 0, standalone() && window.screen ? Math.min(screen.height, screen.width > screen.height ? screen.width : screen.height) : 0);
+    if (h) { root.style.setProperty("--app-h", h + "px"); }
   }
 
   /* ---------- look and language ---------- */
@@ -266,9 +273,9 @@
       c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
       c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>") +
       c('<label for="goal">' + t("s_goal") + "</label>", '<input class="field num" id="goal" type="number" inputmode="numeric" min="100" max="3000" step="50" value="' + esc(S.goal) + '">') +
-      c('<label for="tok">' + t("s_link") + "</label>", '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><input class="field secret" id="tok" type="text" inputmode="text" autocomplete="off" autocorrect="off" data-1p-ignore data-lpignore="true" autocapitalize="off" spellcheck="false" placeholder="' + t("token_ph") + '"><div class="btns"><button type="button" class="btn press" data-act="savetok">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + "</button></div>") +
+      c(t("s_link"), '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><form id="linkform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="tokuser">' + t("repo_lbl") + '</label><input class="field" id="tokuser" name="username" type="text" autocomplete="username" value="' + OWNER + "/" + REPO + '" readonly dir="ltr"><label class="note" for="tok">' + t("token_ph") + '</label><input class="field" id="tok" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + '</button></div></form><p class="note">' + t("keep_note") + "</p>") +
       c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : "")) +
-      '<p class="note" style="text-align:center">' + t("version", { v: VERSION }) + "</p>";
+      '<p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
   }
   function renderTabs() {
     var tabs = [["today", "today"], ["food", "food"], ["gym", "gym"], ["weight", "weight"]];
@@ -301,12 +308,16 @@
     }
     var act = el.getAttribute("data-act");
     if (act === "savetok") {
-      var val = ($("tok").value || "").trim();
-      if (val) { LS.set("mt.token", val); $("tok").value = ""; syncState = "idle"; render(); readLatest(); pullSettings(); }
+      saveToken();
     } else if (act === "cleartok") {
       LS.del("mt.token"); LS.del("mt.daily"); data = null; syncState = "idle"; render();
     } else if (act === "test") { sendTest(); }
   });
+  function saveToken() {
+    var val = ($("tok").value || "").trim();
+    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); }
+  }
+  document.addEventListener("submit", function (e) { if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); } });
   document.addEventListener("change", function (e) {
     if (e.target && e.target.id === "goal") {
       var n = Math.round(Number(e.target.value));
@@ -316,6 +327,7 @@
   if (media) { var onScheme = function () { if (S.mode === "auto") { applyLook(); } }; if (media.addEventListener) { media.addEventListener("change", onScheme); } else if (media.addListener) { media.addListener(onScheme); } }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { readLatest(); setTimeout(readLatest, 6000); } });
 
-  applyLook(); render(); readLatest(); pullSettings(); setTimeout(readLatest, 8000);
+  window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
+  fit(); applyLook(); render(); readLatest(); pullSettings(); setTimeout(readLatest, 8000);
   if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
