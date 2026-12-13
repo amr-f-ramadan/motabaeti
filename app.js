@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.1.2";
+  var VERSION = "0.2.0";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -34,6 +34,12 @@
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
       test_btn: "اختبار: ابعت 1 مل ميه لـ Health", test_sending: "بيبعت", test_ok: "الطلب اتسجل. هيتكتب في Health مع أول مزامنة جاية.",
       test_busy: "فيه طلب لسه مستني المزامنة. افتح التطبيق من أيقونته وجرب تاني.", test_fail: "الطلب ما اتبعتش: {m}",
+      eaten: "أكلت", left: "باقي لك", of_target: "من {n}", of_n: "من {n}", protein: "بروتين", g: "جم", remove: "امسح", pending_n: "فيه {n} وجبة مكتوبة بالوصف ومستنية تقدير السعرات.",
+      f_text: "وصف حر", f_grams: "بالجرام", f_meals: "وجباتي", f_what: "أكلت إيه؟", f_text_ph: "مثلا: طبق كشري وسط وكوباية عصير قصب", f_kcal_opt: "سعرات (لو عارفها)", f_prot_opt: "بروتين جم (لو عارفه)",
+      f_text_note: "لو سبت الأرقام فاضية، الوجبة هتتسجل وتفضل مستنية تقدير.", f_search: "دوّر على صنف", f_loading: "بيحمّل قايمة الأصناف", f_hint: "اكتب حرفين أو أكتر. القايمة فيها {n} صنف.", f_none: "مفيش صنف بالاسم ده.",
+      f_per100: "{k} سعرة و {p} جم بروتين لكل 100 جم", f_grams_lbl: "الكمية بالجرام", f_prev: "{k} سعرة، {p} جم بروتين", f_add: "ضيف للطبق", f_plate: "الطبق", f_logplate: "سجّل الطبق", f_mealname: "اسم الوجبة لو عايز تحفظها", f_savemeal: "احفظ الطبق كوجبة",
+      f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
+      s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
       version: "النسخة {v}"
     },
     en: {
@@ -55,6 +61,12 @@
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
       test_btn: "Test: send 1 mL of water to Health", test_sending: "Sending", test_ok: "Request saved. It is written to Health on the next sync.",
       test_busy: "A request is still waiting for sync. Open the app from its icon and try again.", test_fail: "Request not sent: {m}",
+      eaten: "Eaten", left: "Left", of_target: "of {n}", of_n: "of {n}", protein: "Protein", g: "g", remove: "Remove", pending_n: "{n} free-text meal(s) are waiting for a calorie estimate.",
+      f_text: "Free text", f_grams: "By grams", f_meals: "My meals", f_what: "What did you eat?", f_text_ph: "For example: a medium plate of koshari and a glass of juice", f_kcal_opt: "Calories (if known)", f_prot_opt: "Protein g (if known)",
+      f_text_note: "If you leave the numbers empty, the meal is logged and waits for an estimate.", f_search: "Search for a food", f_loading: "Loading the food list", f_hint: "Type two letters or more. The list has {n} foods.", f_none: "No food with that name.",
+      f_per100: "{k} kcal and {p} g protein per 100 g", f_grams_lbl: "Amount in grams", f_prev: "{k} kcal, {p} g protein", f_add: "Add to plate", f_plate: "Plate", f_logplate: "Log the plate", f_mealname: "Meal name, if you want to save it", f_savemeal: "Save plate as a meal",
+      f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
+      s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
       version: "Version {v}"
     }
   };
@@ -64,7 +76,7 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", goal: 800, updatedAt: 0 };
+  var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", goal: 800, kcalTarget: 0, protTarget: 0, updatedAt: 0 };
   var S = Object.assign({}, DEF, LS.get("mt.settings", {}));
   var data = LS.get("mt.daily", null);      // { file, rows:[{day,kcal}], at }
   var view = "today", syncState = "idle", syncErr = "", testMsg = null;
@@ -82,7 +94,7 @@
     food: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 2-3.2 5-3.2 8.5H17"/>',
     gym: '<path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/>',
     weight: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0M12 9.5l1.5-2"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
     back: '<path d="M9 5l7 7-7 7"/>', cloud: '<path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.2A3.4 3.4 0 0 1 17 18z"/>',
     alert: '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>'
@@ -177,14 +189,14 @@
     if (!token()) { return; }
     clearTimeout(pushTimer);
     pushTimer = setTimeout(function () {
-      putJson("app/settings.json", { lang: S.lang, mode: S.mode, theme: S.theme, layout: S.layout, goal: S.goal, updatedAt: S.updatedAt }, "app: settings").catch(function () {});
+      putJson("app/settings.json", { lang: S.lang, mode: S.mode, theme: S.theme, layout: S.layout, goal: S.goal, kcalTarget: S.kcalTarget, protTarget: S.protTarget, updatedAt: S.updatedAt }, "app: settings").catch(function () {});
     }, 2500);
   }
   function pullSettings() {
     if (!token()) { return; }
     gh("app/settings.json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (j && j.updatedAt > (S.updatedAt || 0)) {
-        ["lang", "mode", "theme", "layout", "goal"].forEach(function (k) { if (j[k] !== undefined) { S[k] = j[k]; } });
+        ["lang", "mode", "theme", "layout", "goal", "kcalTarget", "protTarget"].forEach(function (k) { if (j[k] !== undefined) { S[k] = j[k]; } });
         S.updatedAt = j.updatedAt; LS.set("mt.settings", S); applyLook(); softRender();
       }
     }).catch(function () {});
@@ -201,6 +213,120 @@
     }).catch(function (e) {
       testMsg = e && e.busy ? { cls: "warn", key: "test_busy" } : { cls: "warn", key: "test_fail", vars: { m: (e && e.message) || "network" } };
     }).then(render);
+  }
+
+  /* ---------- food ---------- */
+  var foods = LS.get("mt.foods", null), meals = LS.get("mt.meals", { items: [], updatedAt: 0 }), day = null;
+  var foodMode = "text", pick = -1, plate = [], foodMsg = "";
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function todayKey() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function num(x) { var n = parseFloat(String(x == null ? "" : x).replace(",", ".")); return isFinite(n) ? n : NaN; }
+  function has(x) { return typeof x === "number" && isFinite(x); }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function loadDay() { var k = todayKey(); if (!day || day.date !== k) { day = LS.get("mt.food." + k, { date: k, entries: [], updatedAt: 0 }); } return day; }
+  function totals() { var e = loadDay().entries, s = { kcal: 0, p: 0, c: 0, f: 0, pending: 0 }; e.forEach(function (x) { if (has(x.kcal)) { s.kcal += x.kcal; s.p += x.p || 0; s.c += x.c || 0; s.f += x.f || 0; } else { s.pending++; } }); return s; }
+  var dayTimer = 0, mealTimer = 0;
+  function saveDay() { day.updatedAt = Date.now(); LS.set("mt.food." + day.date, day); clearTimeout(dayTimer); var snap = day; dayTimer = setTimeout(function () { putJson("app/food/" + snap.date + ".json", snap, "app: food " + snap.date).catch(function () {}); }, 1500); }
+  function saveMeals() { meals.updatedAt = Date.now(); LS.set("mt.meals", meals); clearTimeout(mealTimer); mealTimer = setTimeout(function () { putJson("app/meals.json", meals, "app: meals").catch(function () {}); }, 1500); }
+  function pullFood() {
+    if (!token()) { return; }
+    var d = loadDay();
+    gh("app/food/" + d.date + ".json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.date === d.date && j.updatedAt > (d.updatedAt || 0)) { day = j; LS.set("mt.food." + j.date, j); softRender(); }
+      else if (d.entries.length && (!j || (j.updatedAt || 0) < d.updatedAt)) { putJson("app/food/" + d.date + ".json", d, "app: food " + d.date).catch(function () {}); }
+    }).catch(function () {});
+    gh("app/meals.json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.updatedAt > (meals.updatedAt || 0)) { meals = j; LS.set("mt.meals", j); softRender(); }
+    }).catch(function () {});
+    if (!foods) {
+      gh("app/foods.json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (j && j.items) { foods = j; LS.set("mt.foods", j); softRender(); }
+      }).catch(function () {});
+    }
+  }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim(); }
+  function fname(it) { return S.lang === "ar" ? (it[1] || it[0]) : it[0]; }
+  function search(q) {
+    var n = norm(q), out = [];
+    if (!foods || n.length < 2) { return out; }
+    for (var i = 0; i < foods.items.length && out.length < 8; i++) { var it = foods.items[i]; if (norm(it[1]).indexOf(n) >= 0 || norm(it[0]).indexOf(n) >= 0 || norm(it[2]).indexOf(n) >= 0) { out.push(i); } }
+    return out;
+  }
+  function resultsHtml(q) {
+    if (!foods) { return '<p class="note">' + t("f_loading") + "</p>"; }
+    if (pick >= 0) {
+      var it = foods.items[pick];
+      return '<div class="pick"><strong>' + esc(fname(it)) + '</strong><p class="note num">' + t("f_per100", { k: it[4], p: it[5] }) + '</p><label class="note" for="fg">' + t("f_grams_lbl") + '</label><input class="field num" id="fg" inputmode="decimal" value="100"><p class="note num" id="fprev">' + prevText(100) + '</p><div class="btns"><button type="button" class="btn press" data-act="addplate">' + t("f_add") + '</button><button type="button" class="btn ghost press" data-act="unpick">' + t("back") + "</button></div></div>";
+    }
+    var res = search(q);
+    if (norm(q).length < 2) { return '<p class="note">' + t("f_hint", { n: foods.items.length }) + "</p>"; }
+    if (!res.length) { return '<p class="note">' + t("f_none") + "</p>"; }
+    return '<ul class="list">' + res.map(function (i) { var it = foods.items[i]; return '<li><button type="button" class="rowbtn press" data-act="pick" data-i="' + i + '"><span>' + esc(fname(it)) + '</span><span class="note num">' + it[4] + " " + t("kcal") + "</span></button></li>"; }).join("") + "</ul>";
+  }
+  function prevText(g) { var it = foods.items[pick]; if (!it || !(g > 0)) { return ""; } return t("f_prev", { k: nf(it[4] * g / 100), p: r1(it[5] * g / 100) }); }
+  function plateHtml() {
+    if (!plate.length) { return ""; }
+    var k = 0, p = 0;
+    var rows = plate.map(function (x, i) { k += x.kcal; p += x.p; return '<li class="row"><span>' + esc(x.name) + ' <span class="note num">' + nf(x.grams) + " " + t("g") + '</span></span><span class="side2"><strong class="num">' + nf(x.kcal) + '</strong><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmplate" data-i="' + i + '">' + svg("x", 18, 2.4) + "</button></span></li>"; }).join("");
+    return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_plate") + '</h2><span class="note num">' + nf(k) + " " + t("kcal") + ", " + r1(p) + " " + t("g") + " " + t("protein") + '</span></div><ul class="list">' + rows + '</ul><button type="button" class="btn press" data-act="logplate">' + t("f_logplate") + '</button><label class="note" for="mname">' + t("f_mealname") + '</label><input class="field" id="mname" type="text" autocomplete="off"><button type="button" class="btn ghost press" data-act="savemeal">' + t("f_savemeal") + "</button></section>";
+  }
+  function logHtml() {
+    var e = loadDay().entries;
+    if (!e.length) { return '<section class="card g"><h2>' + t("f_today") + '</h2><p class="sub">' + t("f_empty") + "</p></section>"; }
+    var s = totals();
+    var rows = e.slice().reverse().map(function (x) {
+      var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
+      var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : '<span class="note warn">' + t("f_pending") + "</span>";
+      return '<li class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></li>";
+    }).join("");
+    return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_today") + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + "</ul></section>";
+  }
+  function foodView() {
+    var dateStr = new Date().toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
+    var h = head(dateStr, t("tab_food"));
+    if (!token()) { return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="settings">' + t("open_settings") + "</button></section>"; }
+    var tabs = '<div class="seg c3" role="group">' + [["text", t("f_text")], ["grams", t("f_grams")], ["meals", t("f_meals")]].map(function (o) { return '<button type="button" class="press" data-act="fmode" data-val="' + o[0] + '" aria-pressed="' + (foodMode === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
+    var body;
+    if (foodMode === "text") {
+      body = '<section class="card g"><label for="ftext"><strong>' + t("f_what") + '</strong></label><textarea class="field area" id="ftext" rows="3" placeholder="' + t("f_text_ph") + '"></textarea><div class="grid2"><div><label class="note" for="fk">' + t("f_kcal_opt") + '</label><input class="field num" id="fk" inputmode="decimal"></div><div><label class="note" for="fp">' + t("f_prot_opt") + '</label><input class="field num" id="fp" inputmode="decimal"></div></div><p class="note">' + t("f_text_note") + '</p><button type="button" class="btn press" data-act="logtext">' + t("add") + "</button></section>";
+    } else if (foodMode === "grams") {
+      body = '<section class="card g"><label class="note" for="fq">' + t("f_search") + '</label><input class="field" id="fq" type="search" autocomplete="off"' + (pick >= 0 ? ' style="display:none"' : "") + '><div id="fres">' + resultsHtml("") + "</div></section>" + plateHtml();
+    } else {
+      var ms = meals.items || [];
+      body = '<section class="card g"><h2>' + t("f_meals") + "</h2>" + (ms.length ? '<ul class="list">' + ms.map(function (m, i) { return '<li class="row"><button type="button" class="rowbtn press" data-act="logmeal" data-i="' + i + '"><span>' + esc(m.name) + '</span><span class="note num">' + nf(m.kcal) + " " + t("kcal") + ", " + r1(m.p) + " " + t("g") + '</span></button><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmmeal" data-i="' + i + '">' + svg("x", 18, 2.4) + "</button></li>"; }).join("") + "</ul>" : '<p class="sub">' + t("f_nomeals") + "</p>") + "</section>";
+    }
+    return h + tabs + (foodMsg ? '<p class="note ok" role="status" style="padding:0 6px">' + esc(foodMsg) + "</p>" : "") + body + logHtml();
+  }
+  function addEntry(x) { loadDay(); x.id = "e" + Date.now() + Math.floor(Math.random() * 1000); x.t = new Date().toISOString(); day.entries.push(x); saveDay(); }
+  function foodAct(act, el) {
+    foodMsg = "";
+    if (act === "fmode") { foodMode = el.getAttribute("data-val"); pick = -1; }
+    else if (act === "logtext") {
+      var txt = ($("ftext").value || "").trim(); if (!txt) { return; }
+      var k = num($("fk").value), p = num($("fp").value);
+      addEntry({ kind: "text", name: txt.slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 });
+      foodMsg = t(isFinite(k) ? "f_logged" : "f_logged_pending");
+    }
+    else if (act === "pick") { pick = Number(el.getAttribute("data-i")); }
+    else if (act === "unpick") { pick = -1; }
+    else if (act === "addplate") {
+      var g = num($("fg").value), it = foods.items[pick]; if (!(g > 0) || !it) { return; }
+      plate.push({ name: fname(it), en: it[0], grams: g, kcal: r1(it[4] * g / 100), p: r1(it[5] * g / 100), c: r1(it[6] * g / 100), f: r1(it[7] * g / 100) }); pick = -1;
+    }
+    else if (act === "rmplate") { plate.splice(Number(el.getAttribute("data-i")), 1); }
+    else if (act === "logplate") { plate.forEach(function (x) { addEntry({ kind: "g", name: x.name, en: x.en, grams: x.grams, kcal: x.kcal, p: x.p, c: x.c, f: x.f }); }); plate = []; foodMsg = t("f_logged"); }
+    else if (act === "savemeal") {
+      var nm = ($("mname").value || "").trim(); if (!nm || !plate.length) { return; }
+      var m = { id: "m" + Date.now(), name: nm.slice(0, 60), items: plate.slice(), kcal: 0, p: 0, c: 0, f: 0 };
+      plate.forEach(function (x) { m.kcal += x.kcal; m.p += x.p; m.c += x.c; m.f += x.f; });
+      m.kcal = r1(m.kcal); m.p = r1(m.p); m.c = r1(m.c); m.f = r1(m.f);
+      meals.items = (meals.items || []).concat([m]); saveMeals(); foodMsg = t("f_mealsaved");
+    }
+    else if (act === "logmeal") { var mm = meals.items[Number(el.getAttribute("data-i"))]; if (mm) { addEntry({ kind: "meal", name: mm.name, kcal: mm.kcal, p: mm.p, c: mm.c, f: mm.f }); foodMsg = t("f_logged"); } }
+    else if (act === "rmmeal") { meals.items.splice(Number(el.getAttribute("data-i")), 1); saveMeals(); }
+    else if (act === "rmentry") { loadDay(); var id = el.getAttribute("data-id"); day.entries = day.entries.filter(function (x) { return x.id !== id; }); saveDay(); }
+    else { return false; }
+    render(); return true;
   }
 
   /* ---------- views ---------- */
@@ -235,20 +361,25 @@
     var avg = past.length ? past.reduce(function (a, r) { return a + r.kcal; }, 0) / past.length : 0;
     var best = valid.reduce(function (a, r) { return Math.max(a, r.kcal); }, 0);
     var max = Math.max(1, best);
+    var ft = totals(), kt = Number(S.kcalTarget) || 0, pt = Number(S.protTarget) || 0;
+    var fp = kt ? Math.min(1, ft.kcal / kt) : 0, big = kt ? Math.max(0, kt - ft.kcal) : ft.kcal;
+    var lbl1 = t(kt ? "left" : "eaten"), lbl2 = kt ? t("kcal") + " " + t("of_target", { n: nf(kt) }) : t("kcal");
     var hero;
     if (S.layout === "bar") {
-      hero = '<section class="card hero g barhero"><div class="row" style="align-items:flex-end;min-height:0"><div><span class="big num">' + nf(todayK) + '</span> <span class="sub">' + t("kcal") + '</span></div><span class="note num">' + t("of_goal", { n: nf(goal) }) + '</span></div><div class="track" role="img" aria-label="' + t("burn_today") + " " + nf(todayK) + '"><i style="width:' + Math.round(p * 100) + '%"></i></div><p class="note">' + t("burn_today") + "</p></section>";
+      hero = '<section class="card hero g barhero"><div class="row" style="align-items:flex-end;min-height:0"><div><span class="big num">' + nf(big) + '</span> <span class="sub">' + lbl1 + '</span></div><span class="note num">' + lbl2 + '</span></div><div class="track" role="img" aria-label="' + lbl1 + " " + nf(big) + '"><i style="background:var(--eat);width:' + Math.round(fp * 100) + '%"></i></div><p class="note num">' + t("eaten") + " " + nf(ft.kcal) + " " + t("kcal") + "</p></section>";
     } else {
-      hero = '<section class="card hero g"><div class="arcbox"><svg role="img" aria-label="' + t("burn_today") + " " + nf(todayK) + '" viewBox="0 0 322 160"><path d="M 291 150 A 130 130 0 0 0 31 150" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>' + (p > 0.005 ? '<path class="arc-p" d="M 291 150 A 130 130 0 0 0 31 150" fill="none" stroke="var(--burn)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + (p * 408.4).toFixed(1) + ' 409"/>' : "") + '</svg><div class="mid"><div class="lbl">' + t("burn_today") + '</div><div class="big num">' + nf(todayK) + '</div><div class="lbl num">' + t("kcal") + " " + t("of_goal", { n: nf(goal) }) + "</div></div></div></section>";
+      hero = '<section class="card hero g"><div class="arcbox"><svg role="img" aria-label="' + lbl1 + " " + nf(big) + '" viewBox="0 0 322 160"><path d="M 291 150 A 130 130 0 0 0 31 150" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>' + (fp > 0.005 ? '<path class="arc-p" d="M 291 150 A 130 130 0 0 0 31 150" fill="none" stroke="var(--eat)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + (fp * 408.4).toFixed(1) + ' 409"/>' : "") + '</svg><div class="mid"><div class="lbl">' + lbl1 + '</div><div class="big num">' + nf(big) + '</div><div class="lbl num">' + lbl2 + "</div></div></div></section>";
     }
-    var tiles = '<div class="grid2"><section class="tile g"><div class="k">' + t("weekavg") + '</div><div class="v num">' + nf(avg) + " <small>" + t("kcal") + '</small></div></section><section class="tile g"><div class="k">' + t("best") + '</div><div class="v num">' + nf(best) + " <small>" + t("kcal") + "</small></div></section></div>";
+    var pbar = pt ? '<div class="track thin"><i style="background:var(--prot);width:' + Math.round(Math.min(1, ft.p / pt) * 100) + '%"></i></div>' : "";
+    var tiles = '<div class="grid2"><section class="tile g"><div class="k">' + t("protein") + '</div><div class="v num">' + nf(ft.p) + " <small>" + (pt ? t("of_n", { n: nf(pt) }) + " " : "") + t("g") + "</small></div>" + pbar + '</section><section class="tile g"><div class="k">' + t("burn_today") + '</div><div class="v num">' + nf(todayK) + " <small>" + t("of_n", { n: nf(goal) }) + '</small></div><div class="track thin"><i style="width:' + Math.round(p * 100) + '%"></i></div></section></div>';
+    var pend = ft.pending ? '<section class="card g"><p class="note warn">' + t("pending_n", { n: ft.pending }) + "</p></section>" : "";
     var bars = rows.map(function (r, i) {
       var d = dayDate(r.day), lbl = d ? d.toLocaleDateString(locale(), { weekday: "narrow" }) : "";
       var hgt = isFinite(r.kcal) ? Math.max(3, Math.round(r.kcal / max * 64)) : 3;
       return '<div' + (i === rows.length - 1 ? ' class="now"' : "") + '><i style="height:' + hgt + 'px" title="' + nf(r.kcal) + '"></i><span>' + esc(lbl) + "</span></div>";
     }).join("");
     var week = '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("week") + '</h2><span class="note num">' + t("avg", { n: nf(avg) }) + '</span></div><div class="week">' + bars + "</div></section>";
-    return h + warn + hero + tiles + week + soon("food");
+    return h + warn + hero + tiles + pend + week + logHtml();
   }
   function soon(k) { return '<section class="card g"><h2>' + t("soon_" + k + "_h") + '</h2><p class="sub">' + t("soon_" + k + "_p") + "</p></section>"; }
   function simpleView(k, title) {
@@ -272,7 +403,7 @@
       c(t("s_mode"), seg("mode", [["auto", t("m_auto")], ["light", t("m_light")], ["dark", t("m_dark")]], S.mode, 3)) +
       c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
       c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>") +
-      c('<label for="goal">' + t("s_goal") + "</label>", '<input class="field num" id="goal" type="number" inputmode="numeric" min="100" max="3000" step="50" value="' + esc(S.goal) + '">') +
+      c(t("s_targets"), '<p class="note">' + t("s_targets_note") + '</p><label class="note" for="kcalTarget">' + t("s_kcal") + '</label><input class="field num" id="kcalTarget" inputmode="numeric" value="' + esc(S.kcalTarget || "") + '"><label class="note" for="protTarget">' + t("s_prot") + '</label><input class="field num" id="protTarget" inputmode="numeric" value="' + esc(S.protTarget || "") + '"><label class="note" for="goal">' + t("s_goal") + '</label><input class="field num" id="goal" inputmode="numeric" value="' + esc(S.goal) + '">') +
       c(t("s_link"), '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><form id="linkform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="tokuser">' + t("repo_lbl") + '</label><input class="field" id="tokuser" name="username" type="text" autocomplete="username" value="' + OWNER + "/" + REPO + '" readonly dir="ltr"><label class="note" for="tok">' + t("token_ph") + '</label><input class="field" id="tok" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + '</button></div></form><p class="note">' + t("keep_note") + "</p>") +
       c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : "")) +
       '<p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
@@ -285,7 +416,7 @@
   }
   function renderHeadOnly() { var c = $("chip"); if (c) { c.innerHTML = syncChip(); } }
   function render() {
-    var html = view === "today" ? todayView() : view === "settings" ? settingsView() : view === "food" ? simpleView("food", t("tab_food")) : view === "gym" ? simpleView("gym", t("tab_gym")) : simpleView("weight", t("tab_weight"));
+    var html = view === "today" ? todayView() : view === "settings" ? settingsView() : view === "food" ? foodView() : view === "gym" ? simpleView("gym", t("tab_gym")) : simpleView("weight", t("tab_weight"));
     ["today", "food", "gym", "weight", "settings"].forEach(function (v) {
       var el = $("v-" + v);
       if (v === view) { el.innerHTML = html; el.classList.add("on"); } else { el.classList.remove("on"); el.innerHTML = ""; }
@@ -307,6 +438,7 @@
       return;
     }
     var act = el.getAttribute("data-act");
+    if (foodAct(act, el)) { return; }
     if (act === "savetok") {
       saveToken();
     } else if (act === "cleartok") {
@@ -315,19 +447,27 @@
   });
   function saveToken() {
     var val = ($("tok").value || "").trim();
-    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); }
+    if (val) { LS.set("mt.token", val); syncState = "idle"; if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } render(); readLatest(); pullSettings(); pullFood(); }
   }
   document.addEventListener("submit", function (e) { if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); } });
+  document.addEventListener("input", function (e) {
+    var id = e.target && e.target.id;
+    if (id === "fq") { $("fres").innerHTML = resultsHtml(e.target.value); }
+    else if (id === "fg") { $("fprev").textContent = prevText(num(e.target.value)); }
+  });
   document.addEventListener("change", function (e) {
-    if (e.target && e.target.id === "goal") {
-      var n = Math.round(Number(e.target.value));
+    var id = e.target && e.target.id;
+    if (id === "goal") {
+      var n = Math.round(num(e.target.value));
       if (isFinite(n) && n >= 100 && n <= 3000) { S.goal = n; saveSettings(); } else { e.target.value = S.goal; }
+    } else if (id === "kcalTarget" || id === "protTarget") {
+      var v = Math.round(num(e.target.value)); S[id] = isFinite(v) && v > 0 && v < 10000 ? v : 0; saveSettings();
     }
   });
   if (media) { var onScheme = function () { if (S.mode === "auto") { applyLook(); } }; if (media.addEventListener) { media.addEventListener("change", onScheme); } else if (media.addListener) { media.addListener(onScheme); } }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { readLatest(); setTimeout(readLatest, 6000); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { if (day && day.date !== todayKey()) { render(); } pullFood(); readLatest(); setTimeout(readLatest, 6000); } });
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
-  fit(); applyLook(); render(); readLatest(); pullSettings(); setTimeout(readLatest, 8000);
+  fit(); applyLook(); render(); readLatest(); pullSettings(); pullFood(); setTimeout(readLatest, 8000);
   if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
