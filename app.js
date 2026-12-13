@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.2.2";
+  var VERSION = "0.3.0";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -40,8 +40,11 @@
       f_per100: "{k} سعرة و {p} جم بروتين لكل 100 جم", f_grams_lbl: "الكمية بالجرام", f_prev: "{k} سعرة، {p} جم بروتين", f_add: "ضيف للطبق", f_plate: "الطبق", f_logplate: "سجّل الطبق", f_mealname: "اسم الوجبة لو عايز تحفظها", f_savemeal: "احفظ الطبق كوجبة",
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
-      macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "تقدير الوجبات المكتوبة", ai_key: "المفتاح", ai_intro: "التطبيق بيجرّب Claude الأول، ولو ما اشتغلش بيحوّل على Gemini. وصف الوجبة بيتبعت للخدمة اللي بتقدّر، والمفاتيح محفوظة على الجهاز ده بس.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "المفتاح محفوظ.", ai_off_claude: "الصق مفتاح Claude API من حساب Console.", ai_off_gemini: "الصق مفتاح Gemini API بتاعك.",
+      macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "مفاتيح AI", ai_key: "المفتاح", ai_intro: "الوجبات المكتوبة بالوصف بتتقدّر بأول مفتاح في القايمة، ولو فشل التطبيق بيجرّب اللي بعده. وصف الوجبة بيتبعت للخدمة اللي بتقدّر، والمفاتيح محفوظة على الجهاز ده بس.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "المفتاح محفوظ.", ai_off_claude: "الصق مفتاح Claude API من حساب Console.", ai_off_gemini: "الصق مفتاح Gemini API بتاعك.",
       ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
+      s_look: "المظهر واللغة", s_look_sub: "اللغة، نهاري وليلي، الثيم، شكل اليوم", s_goals_sub: "السعرات، البروتين، الحرق", s_data: "البيانات والمزامنة", s_data_on: "التطبيق مربوط", s_data_off: "لسه مش مربوط",
+      ai_count: "{n} مفتاح", ai_empty: "لسه مفيش مفاتيح. ضيف واحد من تحت.", ai_add: "ضيف مفتاح", ai_name: "الاسم", ai_save: "احفظ وجرّب", ai_try: "جرّب", ai_up: "قدّمه", ai_first: "الأول",
+      ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "متوافق مع OpenAI", ai_base: "عنوان الخدمة", ai_model: "اسم الموديل", ai_openai_note: "النوع ده لأي خدمة بتستخدم نفس شكل OpenAI. محتاج عنوان الخدمة واسم الموديل، وبعض الخدمات بتمنع الاتصال من المتصفح.",
       version: "النسخة {v}"
     },
     en: {
@@ -69,8 +72,11 @@
       f_per100: "{k} kcal and {p} g protein per 100 g", f_grams_lbl: "Amount in grams", f_prev: "{k} kcal, {p} g protein", f_add: "Add to plate", f_plate: "Plate", f_logplate: "Log the plate", f_mealname: "Meal name, if you want to save it", f_savemeal: "Save plate as a meal",
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
-      macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "Estimating free-text meals", ai_key: "Key", ai_intro: "The app tries Claude first and switches to Gemini if that fails. The meal text is sent to the service that estimates it, and keys are stored on this device only.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "Key saved.", ai_off_claude: "Paste a Claude API key from your Console account.", ai_off_gemini: "Paste your Gemini API key.",
+      macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "AI keys", ai_key: "Key", ai_intro: "Free-text meals are estimated with the first key in the list. If it fails, the app tries the next one. The meal text is sent to the service that estimates it, and keys are stored on this device only.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "Key saved.", ai_off_claude: "Paste a Claude API key from your Console account.", ai_off_gemini: "Paste your Gemini API key.",
       ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
+      s_look: "Appearance and language", s_look_sub: "Language, light and dark, theme, Today style", s_goals_sub: "Calories, protein, burn", s_data: "Data and sync", s_data_on: "The app is linked", s_data_off: "Not linked yet",
+      ai_count: "{n} key(s)", ai_empty: "No keys yet. Add one below.", ai_add: "Add a key", ai_name: "Name", ai_save: "Save and test", ai_try: "Test", ai_up: "Move up", ai_first: "first",
+      ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "OpenAI-compatible", ai_base: "Service address", ai_model: "Model name", ai_openai_note: "This type is for any service that uses the OpenAI format. It needs the service address and a model name, and some services block calls from a browser.",
       version: "Version {v}"
     }
   };
@@ -281,7 +287,7 @@
     var rows = e.slice().reverse().map(function (x) {
       var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
       var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : anyKey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
-      var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est === "claude" ? "Claude" : "Gemini" }) + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
+      var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
       return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_today") + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
@@ -289,7 +295,7 @@
   function foodView() {
     var dateStr = new Date().toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
     var h = head(dateStr, t("tab_food"));
-    if (!token()) { return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="settings">' + t("open_settings") + "</button></section>"; }
+    if (!token()) { return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="set-data">' + t("open_settings") + "</button></section>"; }
     var tabs = '<div class="seg c3" role="group">' + [["text", t("f_text")], ["grams", t("f_grams")], ["meals", t("f_meals")]].map(function (o) { return '<button type="button" class="press" data-act="fmode" data-val="' + o[0] + '" aria-pressed="' + (foodMode === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
     var body;
     if (foodMode === "text") {
@@ -336,26 +342,37 @@
     render(); return true;
   }
 
-  /* ---------- estimate free-text meals with the person's own keys: Claude first, Gemini as the fallback ---------- */
-  var GEM = "https://generativelanguage.googleapis.com/v1beta/", CLA = "https://api.anthropic.com/v1/", aiMsg = {}, estimating = {};
-  function gkey() { return LS.get("mt.gkey", ""); }
-  function ckey() { return LS.get("mt.ckey", ""); }
-  function anyKey() { return !!(ckey() || gkey()); }
+  /* ---------- estimate free-text meals with the person's own keys, tried in list order ---------- */
+  var GEM = "https://generativelanguage.googleapis.com/v1beta/", CLA = "https://api.anthropic.com/v1/", aiMsg = {}, estimating = {}, addType = "claude";
+  var ai = LS.get("mt.ai", null);
+  if (!ai) {
+    ai = [];
+    if (LS.get("mt.ckey", "")) { ai.push({ id: "p" + Date.now(), name: "Claude", type: "claude", key: LS.get("mt.ckey", "") }); }
+    if (LS.get("mt.gkey", "")) { ai.push({ id: "p" + (Date.now() + 1), name: "Gemini", type: "gemini", key: LS.get("mt.gkey", "") }); }
+    LS.set("mt.ai", ai); LS.del("mt.ckey"); LS.del("mt.gkey"); LS.del("mt.cmodel"); LS.del("mt.gmodel");
+  }
+  function saveAi() { LS.set("mt.ai", ai); }
+  function anyKey() { return ai.length > 0; }
   function call(url, headers, body) {
     return fetch(url, { method: body ? "POST" : "GET", cache: "no-store", headers: headers, body: body ? JSON.stringify(body) : undefined })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { throw { message: (j.error && j.error.message) || ("HTTP " + r.status) }; } return j; }); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { throw { message: (j.error && (j.error.message || j.error)) || ("HTTP " + r.status) }; } return j; }); });
   }
-  function gem(path, body) { return call(GEM + path, { "x-goog-api-key": gkey(), "Content-Type": "application/json" }, body); }
-  function cla(path, body) { return call(CLA + path, { "x-api-key": ckey(), "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body); }
+  function api(p, path, body) {
+    if (p.type === "claude") { return call(CLA + path, { "x-api-key": p.key, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body); }
+    if (p.type === "gemini") { return call(GEM + path, { "x-goog-api-key": p.key, "Content-Type": "application/json" }, body); }
+    return call(String(p.base || "https://api.openai.com/v1").replace(/\/+$/, "") + "/" + path, { "Authorization": "Bearer " + p.key, "Content-Type": "application/json" }, body);
+  }
   function rank(n) { var m = n.match(/(\d+)(?:[.-](\d)(?!\d))?/); return m ? parseFloat(m[1] + "." + (m[2] || "0")) : 0; }
-  function pickModel(prov) {
-    var slot = prov === "claude" ? "mt.cmodel" : "mt.gmodel", fallback = prov === "claude" ? "claude-haiku-5-5" : "gemini-3.5-flash", saved = LS.get(slot, "");
-    if (saved) { return Promise.resolve(saved); }
-    var list = prov === "claude"
-      ? cla("models?limit=100").then(function (j) { return (j.data || []).map(function (m) { return String(m.id || ""); }).filter(function (n) { return /haiku/.test(n); }); })
-      : gem("models?pageSize=200").then(function (j) { return (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); }).filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/lite|image|tts|audio|live|embedding|native/.test(n); }); });
+  function pickModel(p) {
+    if (p.model) { return Promise.resolve(p.model); }
+    if (p.auto) { return Promise.resolve(p.auto); }
+    if (p.type === "openai") { return Promise.reject({ message: "model name is missing" }); }
+    var fallback = p.type === "claude" ? "claude-haiku-5-5" : "gemini-3.5-flash";
+    var list = p.type === "claude"
+      ? api(p, "models?limit=100").then(function (j) { return (j.data || []).map(function (m) { return String(m.id || ""); }).filter(function (n) { return /haiku/.test(n); }); })
+      : api(p, "models?pageSize=200").then(function (j) { return (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); }).filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/lite|image|tts|audio|live|embedding|native/.test(n); }); });
     return list.then(function (names) { names.sort(function (a, b) { return rank(b) - rank(a) || a.length - b.length; }); return names[0] || fallback; })
-      .catch(function () { return fallback; }).then(function (n) { LS.set(slot, n); return n; });
+      .catch(function () { return fallback; }).then(function (n) { p.auto = n; saveAi(); return n; });
   }
   function findText(o) {
     if (!o || typeof o === "string") { return ""; }
@@ -364,16 +381,15 @@
     Object.keys(o).forEach(function (k) { if (k !== "text" && typeof o[k] === "object") { out += findText(o[k]); } });
     return out;
   }
-  function ask(prov, prompt) {
-    return pickModel(prov).then(function (model) {
-      return prov === "claude"
-        ? cla("messages", { model: model, max_tokens: 400, messages: [{ role: "user", content: prompt }] })
-        : gem("models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }] }] });
-    }).then(findText);
+  function ask(p, prompt) {
+    return pickModel(p).then(function (model) {
+      if (p.type === "claude") { return api(p, "messages", { model: model, max_tokens: 400, messages: [{ role: "user", content: prompt }] }).then(findText); }
+      if (p.type === "gemini") { return api(p, "models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }] }] }).then(findText); }
+      return api(p, "chat/completions", { model: model, messages: [{ role: "user", content: prompt }] }).then(function (j) { var c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return typeof c === "string" ? c : findText(c); });
+    });
   }
   function estimate(id) {
-    var e = loadDay().entries.filter(function (x) { return x.id === id; })[0];
-    var provs = [ckey() ? "claude" : "", gkey() ? "gemini" : ""].filter(Boolean);
+    var e = loadDay().entries.filter(function (x) { return x.id === id; })[0], provs = ai.slice();
     if (!e || !provs.length || estimating[id]) { return; }
     estimating[id] = true; delete e.err; softRender();
     var prompt = "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
@@ -381,23 +397,50 @@
     function attempt(i) {
       if (i >= provs.length) { return Promise.reject({ message: errs.join(" / ") }); }
       return ask(provs[i], prompt).then(function (txt) {
-        var m = txt.match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
+        var m = String(txt).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
         if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
         e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
-        e.est = provs[i]; e.note = String(o.assumptions || "").slice(0, 240); saveDay();
-      }).catch(function (err) { errs.push(provs[i] + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
+        e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); saveDay();
+      }).catch(function (err) { errs.push(provs[i].name + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }
     attempt(0).catch(function (err) { e.err = err.message; LS.set("mt.food." + day.date, day); }).then(function () { delete estimating[id]; softRender(); });
   }
-  function testKey(prov) {
-    aiMsg[prov] = { cls: "", key: "ai_testing" }; render(); LS.del(prov === "claude" ? "mt.cmodel" : "mt.gmodel");
-    (prov === "claude" ? cla("models?limit=100") : gem("models?pageSize=200")).then(function () { return pickModel(prov); })
-      .then(function (n) { return ask(prov, "Reply with the single word: ok").then(function () { aiMsg[prov] = { cls: "ok", key: "ai_ok", vars: { m: n } }; }); })
-      .catch(function (e) { aiMsg[prov] = { cls: "warn", key: "ai_fail", vars: { m: (e && e.message) || "network" } }; }).then(render);
+  function testKey(id) {
+    var p = ai.filter(function (x) { return x.id === id; })[0]; if (!p) { return; }
+    aiMsg[id] = { cls: "", key: "ai_testing" }; delete p.auto; render();
+    ask(p, "Reply with the single word: ok").then(function () { aiMsg[id] = { cls: "ok", key: "ai_ok", vars: { m: p.model || p.auto || "" } }; })
+      .catch(function (e) { aiMsg[id] = { cls: "warn", key: "ai_fail", vars: { m: String((e && e.message) || "network").slice(0, 200) } }; }).then(render);
   }
-  function keyCard(prov) {
-    var on = prov === "claude" ? !!ckey() : !!gkey(), m = aiMsg[prov];
-    return '<h3 class="h3">' + t("ai_" + prov) + '</h3><p class="note' + (on ? " ok" : "") + '">' + t(on ? "ai_on" : "ai_off_" + prov) + '</p><form class="aiform" data-prov="' + prov + '" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><input class="field" name="username" type="text" autocomplete="username" value="' + prov + '-api" readonly dir="ltr" aria-label="' + t("ai_" + prov) + '"><label class="note" for="k_' + prov + '">' + t("ai_key") + '</label><input class="field" id="k_' + prov + '" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="clearai" data-prov="' + prov + '"' + (on ? "" : " disabled") + ">" + t("clear") + '</button></div></form><button type="button" class="btn ghost press" data-act="testai" data-prov="' + prov + '"' + (on ? "" : " disabled") + ">" + t("ai_test") + "</button>" + (m ? '<p class="note ' + m.cls + '" role="status">' + esc(t(m.key, m.vars)) + "</p>" : "");
+  function aiView() {
+    var back = '<button type="button" class="circ g press flip" aria-label="' + t("back") + '" data-go="settings">' + svg("back", 20, 2.4) + "</button>";
+    var list = ai.length ? '<ul class="list">' + ai.map(function (p, i) {
+      var m = aiMsg[p.id];
+      return '<li><div class="row"><span><strong>' + esc(p.name) + '</strong> <span class="note">' + [p.name.toLowerCase() === t("ai_t_" + p.type).toLowerCase() ? "" : t("ai_t_" + p.type), i === 0 && ai.length > 1 ? t("ai_first") : ""].filter(Boolean).join(", ") + '</span></span><span class="side2">' + (i > 0 ? '<button type="button" class="mini ghost press" data-act="aiup" data-id="' + p.id + '">' + t("ai_up") + "</button>" : "") + '<button type="button" class="mini press" data-act="aitest" data-id="' + p.id + '">' + t("ai_try") + '</button><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="airm" data-id="' + p.id + '">' + svg("x", 18, 2.4) + "</button></span></div>" + (m ? '<div class="note ' + m.cls + '" role="status">' + esc(t(m.key, m.vars)) + "</div>" : "") + "</li>";
+    }).join("") + "</ul>" : '<p class="sub">' + t("ai_empty") + "</p>";
+    var types = '<div class="seg c3" role="group">' + ["claude", "gemini", "openai"].map(function (ty) { return '<button type="button" class="press" data-act="aitype" data-val="' + ty + '" aria-pressed="' + (addType === ty) + '">' + t("ai_t_" + ty) + "</button>"; }).join("") + "</div>";
+    var extra = addType === "openai" ? '<label class="note" for="aibase">' + t("ai_base") + '</label><input class="field" id="aibase" type="url" dir="ltr" autocapitalize="off" spellcheck="false" placeholder="https://api.openai.com/v1"><label class="note" for="aimodel">' + t("ai_model") + '</label><input class="field" id="aimodel" type="text" dir="ltr" autocapitalize="off" spellcheck="false">' : "";
+    var defName = addType === "claude" ? "Claude" : addType === "gemini" ? "Gemini" : "";
+    return head(t("settings"), t("s_ai"), back) +
+      '<section class="card g"><p class="note">' + t("ai_intro") + "</p>" + list + "</section>" +
+      '<section class="card g"><h2>' + t("ai_add") + "</h2>" + types + '<form id="aiadd" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="ainame">' + t("ai_name") + '</label><input class="field" id="ainame" name="username" type="text" autocomplete="username" value="' + defName + '">' + '<label class="note" for="aikey">' + t("ai_key") + '</label><input class="field" id="aikey" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr">' + extra + '<button type="submit" class="btn press">' + t("ai_save") + "</button></form>" + (addType === "openai" ? '<p class="note">' + t("ai_openai_note") + "</p>" : "") + "</section>";
+  }
+  function aiAct(act, el) {
+    var id = el.getAttribute("data-id"), i = -1;
+    ai.forEach(function (p, k) { if (p.id === id) { i = k; } });
+    if (act === "aitype") { addType = el.getAttribute("data-val"); }
+    else if (act === "aitest") { testKey(id); return true; }
+    else if (act === "airm" && i >= 0) { ai.splice(i, 1); delete aiMsg[id]; saveAi(); }
+    else if (act === "aiup" && i > 0) { var x = ai[i]; ai[i] = ai[i - 1]; ai[i - 1] = x; saveAi(); }
+    else { return false; }
+    render(); return true;
+  }
+  function aiAdd() {
+    var name = ($("ainame").value || "").trim(), key = ($("aikey").value || "").trim();
+    if (!key) { return; }
+    var p = { id: "p" + Date.now(), name: (name || t("ai_t_" + addType)).slice(0, 30), type: addType, key: key };
+    if (addType === "openai") { var b = ($("aibase").value || "").trim(), m = ($("aimodel").value || "").trim(); if (b) { p.base = b; } if (m) { p.model = m; } }
+    ai.push(p); saveAi(); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+    testKey(p.id);
   }
 
   /* ---------- views ---------- */
@@ -405,7 +448,7 @@
     return '<header class="head"><div><p>' + esc(sub) + "</p><h1>" + esc(title) + '</h1></div><div class="side">' + (side || "") + "</div></header>";
   }
   function syncChip() {
-    if (!token()) { return '<button type="button" class="chip g press" data-go="settings">' + svg("cloud", 16, 2.2) + "<span>" + t("link") + "</span></button>"; }
+    if (!token()) { return '<button type="button" class="chip g press" data-go="set-data">' + svg("cloud", 16, 2.2) + "<span>" + t("link") + "</span></button>"; }
     if (syncState === "busy") { return '<div class="chip g">' + svg("cloud", 16, 2.2) + "<span>" + t("syncing") + "</span></div>"; }
     if (syncState === "err" && syncErr !== "auth") { return '<div class="chip g">' + svg("alert", 16, 2.2) + "<span>" + t("offline") + "</span></div>"; }
     var ft = data && fileTime(data.file);
@@ -419,7 +462,7 @@
     var side = '<span id="chip">' + syncChip() + '</span><button type="button" class="circ g press" aria-label="' + t("settings") + '" data-go="settings">' + svg("gear", 22, 1.7) + "</button>";
     var h = head(dateStr, t("today"), side);
     if (!token()) {
-      return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="settings">' + t("open_settings") + "</button></section>" + soon("food");
+      return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="set-data">' + t("open_settings") + "</button></section>" + soon("food");
     }
     var warn = syncState === "err" ? '<section class="card g"><p class="note warn">' + t(syncErr === "auth" ? "err_auth" : "err_net") + "</p></section>" : "";
     if (!data || !data.rows || !data.rows.length) {
@@ -461,24 +504,35 @@
     return '<div class="seg c' + cols + '" role="group">' + opts.map(function (o) { return '<button type="button" class="press" data-set="' + name + '" data-val="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + esc(o[1]) + "</button>"; }).join("") + "</div>";
   }
   function settingsView() {
-    var back = '<button type="button" class="circ g press flip" aria-label="' + t("back") + '" data-go="today">' + svg("back", 20, 2.4) + "</button>";
-    var sw = THEMES.map(function (th) { return '<button type="button" class="press" data-set="theme" data-val="' + th + '" aria-pressed="' + (S.theme === th) + '"><i style="background:' + SWATCH[th] + '">' + svg("check", 20, 3) + "</i>" + t("th_" + th) + "</button>"; }).join("");
-    var arcArt = '<svg aria-hidden="true" width="96" height="52" viewBox="0 0 96 52" fill="none" stroke-linecap="round"><path d="M 84 46 A 36 36 0 0 0 12 46" stroke="var(--track)" stroke-width="8"/><path d="M 84 46 A 36 36 0 0 0 12 46" stroke="var(--burn)" stroke-width="8" stroke-dasharray="70 113"/></svg>';
-    var barArt = '<span aria-hidden="true" style="display:block;width:96px;height:52px;padding-top:20px"><span style="display:block;height:12px;border-radius:6px;background:var(--track)"><span style="display:block;width:62%;height:12px;border-radius:6px;background:var(--burn)"></span></span></span>';
-    var linked = !!token();
-    var ft = data && fileTime(data.file);
-    var last = ft ? ft.toLocaleString(locale(), { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : t("none");
+    if (view === "set-ai") { return aiView(); }
+    var main = view === "settings";
+    var back = '<button type="button" class="circ g press flip" aria-label="' + t("back") + '" data-go="' + (main ? "today" : "settings") + '">' + svg("back", 20, 2.4) + "</button>";
     var c = function (h, body) { return '<section class="card g"><h2>' + h + "</h2>" + body + "</section>"; };
-    return head(t("app"), t("settings"), back) +
-      c(t("s_lang"), seg("lang", [["ar", "العربية"], ["en", "English"]], S.lang, 2)) +
-      c(t("s_mode"), seg("mode", [["auto", t("m_auto")], ["light", t("m_light")], ["dark", t("m_dark")]], S.mode, 3)) +
-      c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
-      c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>") +
-      c(t("s_targets"), '<p class="note">' + t("s_targets_note") + '</p><label class="note" for="kcalTarget">' + t("s_kcal") + '</label><input class="field num" id="kcalTarget" inputmode="numeric" value="' + esc(S.kcalTarget || "") + '"><label class="note" for="protTarget">' + t("s_prot") + '</label><input class="field num" id="protTarget" inputmode="numeric" value="' + esc(S.protTarget || "") + '"><label class="note" for="goal">' + t("s_goal") + '</label><input class="field num" id="goal" inputmode="numeric" value="' + esc(S.goal) + '">') +
+    if (main) {
+      var row = function (go, title, sub) { return '<li><button type="button" class="rowbtn press" data-go="' + go + '"><span><strong>' + title + '</strong><span class="note" style="display:block">' + sub + '</span></span><span class="chev">' + svg("back", 18, 2.4) + "</span></button></li>"; };
+      return head(t("app"), t("settings"), back) + '<section class="card g" style="padding-block:6px"><ul class="list first">' +
+        row("set-look", t("s_look"), t("s_look_sub")) + row("set-goals", t("s_targets"), t("s_goals_sub")) + row("set-ai", t("s_ai"), t("ai_count", { n: ai.length })) + row("set-data", t("s_data"), t(token() ? "s_data_on" : "s_data_off")) +
+        '</ul></section><p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
+    }
+    if (view === "set-look") {
+      var sw = THEMES.map(function (th) { return '<button type="button" class="press" data-set="theme" data-val="' + th + '" aria-pressed="' + (S.theme === th) + '"><i style="background:' + SWATCH[th] + '">' + svg("check", 20, 3) + "</i>" + t("th_" + th) + "</button>"; }).join("");
+      var arcArt = '<svg aria-hidden="true" width="96" height="52" viewBox="0 0 96 52" fill="none" stroke-linecap="round"><path d="M 84 46 A 36 36 0 0 0 12 46" stroke="var(--track)" stroke-width="8"/><path d="M 84 46 A 36 36 0 0 0 12 46" stroke="var(--eat)" stroke-width="8" stroke-dasharray="70 113"/></svg>';
+      var barArt = '<span aria-hidden="true" style="display:block;width:96px;height:52px;padding-top:20px"><span style="display:block;height:12px;border-radius:6px;background:var(--track)"><span style="display:block;width:62%;height:12px;border-radius:6px;background:var(--eat)"></span></span></span>';
+      return head(t("settings"), t("s_look"), back) +
+        c(t("s_lang"), seg("lang", [["ar", "العربية"], ["en", "English"]], S.lang, 2)) +
+        c(t("s_mode"), seg("mode", [["auto", t("m_auto")], ["light", t("m_light")], ["dark", t("m_dark")]], S.mode, 3)) +
+        c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
+        c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>");
+    }
+    if (view === "set-goals") {
+      return head(t("settings"), t("s_targets"), back) +
+        c(t("s_targets"), '<p class="note">' + t("s_targets_note") + '</p><label class="note" for="kcalTarget">' + t("s_kcal") + '</label><input class="field num" id="kcalTarget" inputmode="numeric" value="' + esc(S.kcalTarget || "") + '"><label class="note" for="protTarget">' + t("s_prot") + '</label><input class="field num" id="protTarget" inputmode="numeric" value="' + esc(S.protTarget || "") + '"><label class="note" for="goal">' + t("s_goal") + '</label><input class="field num" id="goal" inputmode="numeric" value="' + esc(S.goal) + '">');
+    }
+    var linked = !!token(), ft = data && fileTime(data.file);
+    var last = ft ? ft.toLocaleString(locale(), { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : t("none");
+    return head(t("settings"), t("s_data"), back) +
       c(t("s_link"), '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><form id="linkform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="tokuser">' + t("repo_lbl") + '</label><input class="field" id="tokuser" name="username" type="text" autocomplete="username" value="' + OWNER + "/" + REPO + '" readonly dir="ltr"><label class="note" for="tok">' + t("token_ph") + '</label><input class="field" id="tok" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + '</button></div></form><p class="note">' + t("keep_note") + "</p>") +
-      c(t("s_ai"), '<p class="note">' + t("ai_intro") + "</p>" + keyCard("claude") + keyCard("gemini")) +
-      c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : "")) +
-      '<p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
+      c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : ""));
   }
   function renderTabs() {
     var tabs = [["today", "today"], ["food", "food"], ["gym", "gym"], ["weight", "weight"]];
@@ -488,15 +542,16 @@
   }
   function renderHeadOnly() { var c = $("chip"); if (c) { c.innerHTML = syncChip(); } }
   function render() {
-    var html = view === "today" ? todayView() : view === "settings" ? settingsView() : view === "food" ? foodView() : view === "gym" ? simpleView("gym", t("tab_gym")) : simpleView("weight", t("tab_weight"));
+    var isSet = view === "settings" || view.indexOf("set-") === 0;
+    var html = view === "today" ? todayView() : isSet ? settingsView() : view === "food" ? foodView() : view === "gym" ? simpleView("gym", t("tab_gym")) : simpleView("weight", t("tab_weight"));
     ["today", "food", "gym", "weight", "settings"].forEach(function (v) {
       var el = $("v-" + v);
-      if (v === view) { el.innerHTML = html; el.classList.add("on"); } else { el.classList.remove("on"); el.innerHTML = ""; }
+      if (v === view || (isSet && v === "settings")) { el.innerHTML = html; el.classList.add("on"); } else { el.classList.remove("on"); el.innerHTML = ""; }
     });
-    document.body.classList.toggle("sheet", view === "settings");
+    document.body.classList.toggle("sheet", isSet);
     renderTabs();
   }
-  function softRender() { var a = document.activeElement; if (view === "settings" && a && a.tagName === "INPUT") { return; } render(); }
+  function softRender() { var a = document.activeElement; if ((view === "settings" || view.indexOf("set-") === 0) && a && a.tagName === "INPUT") { return; } render(); }
   function go(v) { if (v === view) { return; } view = v; testMsg = null; render(); window.scrollTo(0, 0); }
 
   /* ---------- events ---------- */
@@ -516,8 +571,7 @@
     } else if (act === "cleartok") {
       LS.del("mt.token"); LS.del("mt.daily"); data = null; syncState = "idle"; render();
     } else if (act === "test") { sendTest(); }
-    else if (act === "testai") { testKey(el.getAttribute("data-prov")); }
-    else if (act === "clearai") { var cp = el.getAttribute("data-prov"); LS.del(cp === "claude" ? "mt.ckey" : "mt.gkey"); LS.del(cp === "claude" ? "mt.cmodel" : "mt.gmodel"); delete aiMsg[cp]; render(); }
+    else if (aiAct(act, el)) { return; }
   });
   function saveToken() {
     var val = ($("tok").value || "").trim();
@@ -525,7 +579,7 @@
   }
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); }
-    else if (e.target && e.target.classList && e.target.classList.contains("aiform")) { e.preventDefault(); var pv = e.target.getAttribute("data-prov"), v = ($("k_" + pv).value || "").trim(); if (v) { LS.set(pv === "claude" ? "mt.ckey" : "mt.gkey", v); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } testKey(pv); } }
+    else if (e.target && e.target.id === "aiadd") { e.preventDefault(); aiAdd(); }
   });
   document.addEventListener("input", function (e) {
     var id = e.target && e.target.id;

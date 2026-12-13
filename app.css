@@ -128,3 +128,8 @@ body.sheet nav.tabs, body.sheet .fab { display: none; }
 .list li > .note { padding: 0 0 10px; }
 .mini { min-height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: var(--btn); color: var(--btntext); font-size: 13px; font-weight: 700; }
 .h3 { margin: 6px 0 0; font-size: 15px; font-weight: 700; }
+.list.first li:first-child { border-top: 0; }
+.rowbtn strong { font-size: 16px; }
+.chev { color: var(--sub); display: flex; }
+[dir="rtl"] .chev svg { transform: scaleX(-1); }
+.mini.ghost { background: var(--pill); color: var(--text); }

@@ -1,5 +1,5 @@
 /* Shell cache: the app opens instantly from the saved copy, then refreshes it in the background. */
-var CACHE = "mt-shell-v6";
+var CACHE = "mt-shell-v7";
 var SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
