@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.4.4";
+  var VERSION = "0.4.5";
   if (window.__dbg) { window.__dbg("js"); }
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
@@ -168,7 +168,7 @@
   function waiting() { return Date.now() < waitUntil && !freshFile(); }
   function expectSync() {
     if (!token()) { return; }
-    waitFrom = Date.now() - 90000; waitUntil = Date.now() + 40000;
+    var n = new Date(); n.setSeconds(0, 0); waitFrom = n.getTime(); waitUntil = Date.now() + 40000; /* file names carry the minute only */
     clearTimeout(pollTimer);
     (function poll() { readLatest(); pollTimer = setTimeout(function () { if (waiting()) { poll(); } else { waitUntil = 0; renderHeadOnly(); } }, 3000); })();
   }
@@ -634,19 +634,30 @@
   document.addEventListener("focusout", function () { if (renderLater) { renderLater = false; setTimeout(softRender, 60); } });
   function go(v) { if (v === view) { return; } view = v; render(); window.scrollTo(0, 0); }
 
-  /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself ---------- */
-  var updating = false;
+  /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself.
+     The new version is downloaded whole, checked and saved first, and only then the page reloads, so the reload never waits on the network. ---------- */
+  var updating = false, SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
   function checkUpdate() {
-    if (updating || location.protocol !== "https:") { return; }
+    if (updating || !window.caches || (location.protocol !== "https:" && location.hostname !== "127.0.0.1")) { return; }
     fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === VERSION) { try { sessionStorage.removeItem("mt.upd"); } catch (e) {} return; }
       var tried = ""; try { tried = sessionStorage.getItem("mt.upd") || ""; } catch (e) {}
       if (tried === j.v) { return; }
-      var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) { return; }
-      updating = true; try { sessionStorage.setItem("mt.upd", j.v); } catch (e) {}
-      var wipe = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve();
-      wipe.catch(function () {}).then(function () { location.reload(); });
-    }).catch(function () {});
+      updating = true;
+      var mark = "?fresh=" + Date.now(); /* the worker lets these through to the network */
+      return Promise.all(SHELL.map(function (u) { return fetch(u + mark, { cache: "reload" }).then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return [u, r]; }); })).then(function (got) {
+        var js = got.filter(function (x) { return x[0] === "app.js"; })[0][1].clone();
+        return js.text().then(function (src) {
+          if (src.indexOf('var VERSION = "' + j.v + '"') < 0) { throw new Error("not published everywhere yet"); }
+          return caches.open("mt-shell");
+        }).then(function (c) { return Promise.all(got.map(function (x) { return c.put(x[0], x[1]); })); });
+      }).then(function () {
+        var a = document.activeElement;
+        if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) { updating = false; return; }
+        try { sessionStorage.setItem("mt.upd", j.v); } catch (e) {}
+        location.reload();
+      });
+    }).catch(function () { updating = false; });
   }
 
   /* ---------- events ---------- */
@@ -695,5 +706,5 @@
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
   fit(); applyLook(); render(); if (window.__dbg) { window.__dbg("rendered"); } checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth();
-  if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function () {}); }
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
