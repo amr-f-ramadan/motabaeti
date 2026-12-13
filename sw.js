@@ -1,5 +1,5 @@
 /* Shell cache: the app opens from the saved copy; the page itself checks version.json and reloads when a new version is out. */
-var CACHE = "mt-shell-v11";
+var CACHE = "mt-shell-v12";
 var SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 function fresh(url) { return fetch(url, { cache: "reload" }); }
 self.addEventListener("install", function (e) {

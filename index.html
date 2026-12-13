@@ -39,22 +39,6 @@
 <nav class="tabs g" id="tabs"></nav>
 <button type="button" class="fab g press" id="fab" data-go="food"></button>
 <noscript>التطبيق محتاج JavaScript.</noscript>
-<script>/* TEMP launch diagnostics: remove after the launcher order test */
-(function(){
-  var L; try { L = JSON.parse(localStorage.getItem("mt.dbg")||"[]"); } catch(e){ L=[]; }
-  var run = Date.now(), raf = 0, ticks = 0;
-  function log(e){ L.push([run, Date.now()-run, e, document.visibilityState, raf, document.hasFocus()?1:0]); if (L.length>200) { L=L.slice(-200); } try{ localStorage.setItem("mt.dbg", JSON.stringify(L)); }catch(x){} }
-  window.__dbg = log; log("html");
-  (function loop(){ raf++; requestAnimationFrame(loop); })();
-  document.addEventListener("visibilitychange", function(){ log("vis"); });
-  window.addEventListener("pageshow", function(e){ log("pageshow"+(e.persisted?"-bf":"")); });
-  window.addEventListener("load", function(){ log("load"); });
-  window.addEventListener("error", function(e){ log("err:"+(e.message||"")+"@"+String(e.filename||"").split("/").pop()+":"+e.lineno); }, true);
-  function up(){ try { var tk = JSON.parse(localStorage.getItem("mt.token")||'""'); if(!tk){ return; }
-    fetch("https://api.github.com/repos/amr-f-ramadan/health-sync/contents/app/debug/"+run+"-"+ticks+".json",{method:"PUT",cache:"no-store",headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+tk,"X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({message:"debug",content:btoa(JSON.stringify(L.slice(-70)))})}).then(function(r){ log("up"+r.status); }).catch(function(){ log("upfail"); }); } catch(e){} }
-  var iv = setInterval(function(){ ticks++; log("t"+ticks); if (ticks===4||ticks===12||ticks===25) { up(); } if (ticks>=25) { clearInterval(iv); } }, 1000);
-})();
-</script>
 <script src="app.js"></script>
 </body>
 </html>
