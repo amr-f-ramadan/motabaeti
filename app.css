@@ -113,3 +113,4 @@ nav.tabs button[aria-current="page"] { background: var(--pill); color: var(--tex
 .fab { position: fixed; z-index: 5; bottom: calc(var(--safe-b) + 12px); inset-inline-end: max(16px, calc(50% - 264px)); width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; padding: 0; }
 body.sheet nav.tabs, body.sheet .fab { display: none; }
 [dir="ltr"] .flip svg { transform: scaleX(-1); }
+.secret { -webkit-text-security: disc; }

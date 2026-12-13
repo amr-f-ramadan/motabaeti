@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.1.0";
+  var VERSION = "0.1.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -266,7 +266,7 @@
       c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
       c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>") +
       c('<label for="goal">' + t("s_goal") + "</label>", '<input class="field num" id="goal" type="number" inputmode="numeric" min="100" max="3000" step="50" value="' + esc(S.goal) + '">') +
-      c('<label for="tok">' + t("s_link") + "</label>", '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><input class="field" id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + t("token_ph") + '"><div class="btns"><button type="button" class="btn press" data-act="savetok">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + "</button></div>") +
+      c('<label for="tok">' + t("s_link") + "</label>", '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><input class="field secret" id="tok" type="text" inputmode="text" autocomplete="off" autocorrect="off" data-1p-ignore data-lpignore="true" autocapitalize="off" spellcheck="false" placeholder="' + t("token_ph") + '"><div class="btns"><button type="button" class="btn press" data-act="savetok">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + "</button></div>") +
       c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : "")) +
       '<p class="note" style="text-align:center">' + t("version", { v: VERSION }) + "</p>";
   }
