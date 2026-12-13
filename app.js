@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.2.1";
+  var VERSION = "0.2.2";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -40,8 +40,8 @@
       f_per100: "{k} سعرة و {p} جم بروتين لكل 100 جم", f_grams_lbl: "الكمية بالجرام", f_prev: "{k} سعرة، {p} جم بروتين", f_add: "ضيف للطبق", f_plate: "الطبق", f_logplate: "سجّل الطبق", f_mealname: "اسم الوجبة لو عايز تحفظها", f_savemeal: "احفظ الطبق كوجبة",
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
-      macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "تقدير الوجبات المكتوبة", ai_key: "مفتاح Gemini API", ai_on: "التقدير شغال. المفتاح محفوظ على الجهاز ده بس، ووصف الوجبة بيتبعت لجوجل عشان يتقدّر.", ai_off: "الصق مفتاح Gemini API بتاعك عشان الوجبات المكتوبة بالوصف تتقدّر لحظتها.",
-      ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
+      macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "تقدير الوجبات المكتوبة", ai_key: "المفتاح", ai_intro: "التطبيق بيجرّب Claude الأول، ولو ما اشتغلش بيحوّل على Gemini. وصف الوجبة بيتبعت للخدمة اللي بتقدّر، والمفاتيح محفوظة على الجهاز ده بس.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "المفتاح محفوظ.", ai_off_claude: "الصق مفتاح Claude API من حساب Console.", ai_off_gemini: "الصق مفتاح Gemini API بتاعك.",
+      ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
       version: "النسخة {v}"
     },
     en: {
@@ -69,8 +69,8 @@
       f_per100: "{k} kcal and {p} g protein per 100 g", f_grams_lbl: "Amount in grams", f_prev: "{k} kcal, {p} g protein", f_add: "Add to plate", f_plate: "Plate", f_logplate: "Log the plate", f_mealname: "Meal name, if you want to save it", f_savemeal: "Save plate as a meal",
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
-      macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "Estimating free-text meals", ai_key: "Gemini API key", ai_on: "Estimating is on. The key is stored on this device only, and the meal text is sent to Google to be estimated.", ai_off: "Paste your Gemini API key so free-text meals are estimated right away.",
-      ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "Estimate:", f_logged_ai: "Logged, estimating now.",
+      macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "Estimating free-text meals", ai_key: "Key", ai_intro: "The app tries Claude first and switches to Gemini if that fails. The meal text is sent to the service that estimates it, and keys are stored on this device only.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "Key saved.", ai_off_claude: "Paste a Claude API key from your Console account.", ai_off_gemini: "Paste your Gemini API key.",
+      ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
       version: "Version {v}"
     }
   };
@@ -280,8 +280,8 @@
     var s = totals();
     var rows = e.slice().reverse().map(function (x) {
       var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
-      var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : gkey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
-      var extra = (x.est === "ai" && x.note ? '<div class="note">' + t("ai_tag") + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
+      var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : anyKey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
+      var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est === "claude" ? "Claude" : "Gemini" }) + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
       return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_today") + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
@@ -310,8 +310,8 @@
       var txt = ($("ftext").value || "").trim(); if (!txt) { return; }
       var k = num($("fk").value), p = num($("fp").value);
       addEntry({ kind: "text", name: txt.slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 });
-      foodMsg = t(isFinite(k) ? "f_logged" : gkey() ? "f_logged_ai" : "f_logged_pending");
-      if (!isFinite(k) && gkey()) { var last = day.entries[day.entries.length - 1].id; setTimeout(function () { estimate(last); }, 50); }
+      foodMsg = t(isFinite(k) ? "f_logged" : anyKey() ? "f_logged_ai" : "f_logged_pending");
+      if (!isFinite(k) && anyKey()) { var last = day.entries[day.entries.length - 1].id; setTimeout(function () { estimate(last); }, 50); }
     }
     else if (act === "pick") { pick = Number(el.getAttribute("data-i")); }
     else if (act === "unpick") { pick = -1; }
@@ -336,51 +336,68 @@
     render(); return true;
   }
 
-  /* ---------- estimate free-text meals with the person's own Gemini key ---------- */
-  var GEM = "https://generativelanguage.googleapis.com/v1beta/", aiMsg = null, estimating = {};
+  /* ---------- estimate free-text meals with the person's own keys: Claude first, Gemini as the fallback ---------- */
+  var GEM = "https://generativelanguage.googleapis.com/v1beta/", CLA = "https://api.anthropic.com/v1/", aiMsg = {}, estimating = {};
   function gkey() { return LS.get("mt.gkey", ""); }
-  function gem(path, body) {
-    return fetch(GEM + path, { method: body ? "POST" : "GET", cache: "no-store", headers: { "x-goog-api-key": gkey(), "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
+  function ckey() { return LS.get("mt.ckey", ""); }
+  function anyKey() { return !!(ckey() || gkey()); }
+  function call(url, headers, body) {
+    return fetch(url, { method: body ? "POST" : "GET", cache: "no-store", headers: headers, body: body ? JSON.stringify(body) : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { throw { message: (j.error && j.error.message) || ("HTTP " + r.status) }; } return j; }); });
   }
-  function modelRank(n) { var m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; }
-  function pickModel() {
-    var saved = LS.get("mt.gmodel", "");
+  function gem(path, body) { return call(GEM + path, { "x-goog-api-key": gkey(), "Content-Type": "application/json" }, body); }
+  function cla(path, body) { return call(CLA + path, { "x-api-key": ckey(), "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body); }
+  function rank(n) { var m = n.match(/(\d+)(?:[.-](\d)(?!\d))?/); return m ? parseFloat(m[1] + "." + (m[2] || "0")) : 0; }
+  function pickModel(prov) {
+    var slot = prov === "claude" ? "mt.cmodel" : "mt.gmodel", fallback = prov === "claude" ? "claude-haiku-5-5" : "gemini-3.5-flash", saved = LS.get(slot, "");
     if (saved) { return Promise.resolve(saved); }
-    return gem("models?pageSize=200").then(function (j) {
-      var names = (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); })
-        .filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/lite|image|tts|audio|live|embedding|native/.test(n); });
-      names.sort(function (a, b) { return modelRank(b) - modelRank(a) || a.length - b.length; });
-      return names[0] || "gemini-3.5-flash";
-    }).catch(function () { return "gemini-3.5-flash"; }).then(function (n) { LS.set("mt.gmodel", n); return n; });
+    var list = prov === "claude"
+      ? cla("models?limit=100").then(function (j) { return (j.data || []).map(function (m) { return String(m.id || ""); }).filter(function (n) { return /haiku/.test(n); }); })
+      : gem("models?pageSize=200").then(function (j) { return (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); }).filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/lite|image|tts|audio|live|embedding|native/.test(n); }); });
+    return list.then(function (names) { names.sort(function (a, b) { return rank(b) - rank(a) || a.length - b.length; }); return names[0] || fallback; })
+      .catch(function () { return fallback; }).then(function (n) { LS.set(slot, n); return n; });
   }
   function findText(o) {
-    if (!o) { return ""; }
-    if (typeof o === "string") { return ""; }
+    if (!o || typeof o === "string") { return ""; }
     if (Array.isArray(o)) { return o.map(findText).join(""); }
     var out = typeof o.text === "string" ? o.text : "";
     Object.keys(o).forEach(function (k) { if (k !== "text" && typeof o[k] === "object") { out += findText(o[k]); } });
     return out;
   }
+  function ask(prov, prompt) {
+    return pickModel(prov).then(function (model) {
+      return prov === "claude"
+        ? cla("messages", { model: model, max_tokens: 400, messages: [{ role: "user", content: prompt }] })
+        : gem("models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }] }] });
+    }).then(findText);
+  }
   function estimate(id) {
     var e = loadDay().entries.filter(function (x) { return x.id === id; })[0];
-    if (!e || !gkey() || estimating[id]) { return; }
+    var provs = [ckey() ? "claude" : "", gkey() ? "gemini" : ""].filter(Boolean);
+    if (!e || !provs.length || estimating[id]) { return; }
     estimating[id] = true; delete e.err; softRender();
     var prompt = "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
-    pickModel().then(function (model) {
-      return gem("models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }] }] });
-    }).then(function (j) {
-      var m = findText(j).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
-      if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
-      e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
-      e.est = "ai"; e.note = String(o.assumptions || "").slice(0, 240); saveDay();
-    }).catch(function (err) { e.err = String((err && err.message) || "network").slice(0, 200); LS.set("mt.food." + day.date, day); })
-      .then(function () { delete estimating[id]; softRender(); });
+    var errs = [];
+    function attempt(i) {
+      if (i >= provs.length) { return Promise.reject({ message: errs.join(" / ") }); }
+      return ask(provs[i], prompt).then(function (txt) {
+        var m = txt.match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
+        if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
+        e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
+        e.est = provs[i]; e.note = String(o.assumptions || "").slice(0, 240); saveDay();
+      }).catch(function (err) { errs.push(provs[i] + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
+    }
+    attempt(0).catch(function (err) { e.err = err.message; LS.set("mt.food." + day.date, day); }).then(function () { delete estimating[id]; softRender(); });
   }
-  function testKey() {
-    aiMsg = { cls: "", key: "ai_testing" }; render(); LS.del("mt.gmodel");
-    gem("models?pageSize=200").then(function () { return pickModel(); }).then(function (n) { aiMsg = { cls: "ok", key: "ai_ok", vars: { m: n } }; })
-      .catch(function (e) { aiMsg = { cls: "warn", key: "ai_fail", vars: { m: (e && e.message) || "network" } }; }).then(render);
+  function testKey(prov) {
+    aiMsg[prov] = { cls: "", key: "ai_testing" }; render(); LS.del(prov === "claude" ? "mt.cmodel" : "mt.gmodel");
+    (prov === "claude" ? cla("models?limit=100") : gem("models?pageSize=200")).then(function () { return pickModel(prov); })
+      .then(function (n) { return ask(prov, "Reply with the single word: ok").then(function () { aiMsg[prov] = { cls: "ok", key: "ai_ok", vars: { m: n } }; }); })
+      .catch(function (e) { aiMsg[prov] = { cls: "warn", key: "ai_fail", vars: { m: (e && e.message) || "network" } }; }).then(render);
+  }
+  function keyCard(prov) {
+    var on = prov === "claude" ? !!ckey() : !!gkey(), m = aiMsg[prov];
+    return '<h3 class="h3">' + t("ai_" + prov) + '</h3><p class="note' + (on ? " ok" : "") + '">' + t(on ? "ai_on" : "ai_off_" + prov) + '</p><form class="aiform" data-prov="' + prov + '" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><input class="field" name="username" type="text" autocomplete="username" value="' + prov + '-api" readonly dir="ltr" aria-label="' + t("ai_" + prov) + '"><label class="note" for="k_' + prov + '">' + t("ai_key") + '</label><input class="field" id="k_' + prov + '" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="clearai" data-prov="' + prov + '"' + (on ? "" : " disabled") + ">" + t("clear") + '</button></div></form><button type="button" class="btn ghost press" data-act="testai" data-prov="' + prov + '"' + (on ? "" : " disabled") + ">" + t("ai_test") + "</button>" + (m ? '<p class="note ' + m.cls + '" role="status">' + esc(t(m.key, m.vars)) + "</p>" : "");
   }
 
   /* ---------- views ---------- */
@@ -459,7 +476,7 @@
       c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>") +
       c(t("s_targets"), '<p class="note">' + t("s_targets_note") + '</p><label class="note" for="kcalTarget">' + t("s_kcal") + '</label><input class="field num" id="kcalTarget" inputmode="numeric" value="' + esc(S.kcalTarget || "") + '"><label class="note" for="protTarget">' + t("s_prot") + '</label><input class="field num" id="protTarget" inputmode="numeric" value="' + esc(S.protTarget || "") + '"><label class="note" for="goal">' + t("s_goal") + '</label><input class="field num" id="goal" inputmode="numeric" value="' + esc(S.goal) + '">') +
       c(t("s_link"), '<p class="note' + (linked ? " ok" : "") + '">' + t(linked ? "link_on" : "link_off") + '</p><form id="linkform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><label class="note" for="tokuser">' + t("repo_lbl") + '</label><input class="field" id="tokuser" name="username" type="text" autocomplete="username" value="' + OWNER + "/" + REPO + '" readonly dir="ltr"><label class="note" for="tok">' + t("token_ph") + '</label><input class="field" id="tok" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="cleartok"' + (linked ? "" : " disabled") + ">" + t("clear") + '</button></div></form><p class="note">' + t("keep_note") + "</p>") +
-      c(t("s_ai"), '<p class="note' + (gkey() ? " ok" : "") + '">' + t(gkey() ? "ai_on" : "ai_off") + '</p><form id="aiform" autocomplete="on" style="display:flex;flex-direction:column;gap:10px"><input class="field" name="username" type="text" autocomplete="username" value="gemini-api" readonly dir="ltr" aria-label="' + t("s_ai") + '"><label class="note" for="gk">' + t("ai_key") + '</label><input class="field" id="gk" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" dir="ltr"><div class="btns"><button type="submit" class="btn press">' + t("save") + '</button><button type="button" class="btn ghost press" data-act="clearai"' + (gkey() ? "" : " disabled") + ">" + t("clear") + '</button></div></form><button type="button" class="btn ghost press" data-act="testai"' + (gkey() ? "" : " disabled") + ">" + t("ai_test") + "</button>" + (aiMsg ? '<p class="note ' + aiMsg.cls + '" role="status">' + esc(t(aiMsg.key, aiMsg.vars)) + "</p>" : "")) +
+      c(t("s_ai"), '<p class="note">' + t("ai_intro") + "</p>" + keyCard("claude") + keyCard("gemini")) +
       c(t("s_sync"), '<div class="row"><span>' + t("last_file") + '</span><span class="sub num">' + esc(last) + '</span></div><button type="button" class="btn ghost press" data-act="test"' + (linked ? "" : " disabled") + ">" + t("test_btn") + "</button>" + (testMsg ? '<p class="note ' + testMsg.cls + '" role="status">' + esc(t(testMsg.key, testMsg.vars)) + "</p>" : "")) +
       '<p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
   }
@@ -499,8 +516,8 @@
     } else if (act === "cleartok") {
       LS.del("mt.token"); LS.del("mt.daily"); data = null; syncState = "idle"; render();
     } else if (act === "test") { sendTest(); }
-    else if (act === "testai") { testKey(); }
-    else if (act === "clearai") { LS.del("mt.gkey"); LS.del("mt.gmodel"); aiMsg = null; render(); }
+    else if (act === "testai") { testKey(el.getAttribute("data-prov")); }
+    else if (act === "clearai") { var cp = el.getAttribute("data-prov"); LS.del(cp === "claude" ? "mt.ckey" : "mt.gkey"); LS.del(cp === "claude" ? "mt.cmodel" : "mt.gmodel"); delete aiMsg[cp]; render(); }
   });
   function saveToken() {
     var val = ($("tok").value || "").trim();
@@ -508,7 +525,7 @@
   }
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.id === "linkform") { e.preventDefault(); saveToken(); }
-    else if (e.target && e.target.id === "aiform") { e.preventDefault(); var v = ($("gk").value || "").trim(); if (v) { LS.set("mt.gkey", v); LS.del("mt.gmodel"); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } testKey(); } }
+    else if (e.target && e.target.classList && e.target.classList.contains("aiform")) { e.preventDefault(); var pv = e.target.getAttribute("data-prov"), v = ($("k_" + pv).value || "").trim(); if (v) { LS.set(pv === "claude" ? "mt.ckey" : "mt.gkey", v); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } testKey(pv); } }
   });
   document.addEventListener("input", function (e) {
     var id = e.target && e.target.id;
