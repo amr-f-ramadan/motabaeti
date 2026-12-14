@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.5.2";
+  var VERSION = "0.5.3";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -29,7 +29,7 @@
       s_lang: "اللغة", s_mode: "المظهر", m_auto: "مع الجهاز", m_light: "نهاري", m_dark: "ليلي",
       s_theme: "الثيم", th_aurora: "شفق", th_ocean: "محيط", th_sunset: "غروب", th_oasis: "واحة", th_graphite: "جرافيت",
       s_layout: "شكل شاشة اليوم", l_arc: "قوس", l_bar: "شريط",
-      s_week: "أول يوم في الأسبوع", w_auto: "تلقائي", w_sat: "السبت", w_sun: "الأحد", w_mon: "الاتنين", w_note: "التلقائي ماشي مع منطقة الموبايل: بيبدأ يوم {d} (المنطقة: {loc}).", w_note_x: "الموبايل ما بلّغش بداية الأسبوع، فالتلقائي بيبدأ يوم {d} حسب لغة التطبيق.",
+      s_week: "أول يوم في الأسبوع", w_auto: "تلقائي", w_sat: "السبت", w_sun: "الأحد", w_mon: "الاتنين", w_note: "التلقائي ماشي مع لغة ومنطقة الموبايل ({loc}): الأسبوع بيبدأ يوم {d}.", w_note_x: "الموبايل ما بلّغش بداية الأسبوع، فالتلقائي بيبدأ يوم {d} حسب لغة التطبيق.",
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
@@ -64,7 +64,7 @@
       s_lang: "Language", s_mode: "Appearance", m_auto: "Auto", m_light: "Light", m_dark: "Dark",
       s_theme: "Theme", th_aurora: "Aurora", th_ocean: "Ocean", th_sunset: "Sunset", th_oasis: "Oasis", th_graphite: "Graphite",
       s_layout: "Today screen style", l_arc: "Arc", l_bar: "Bar",
-      s_week: "First day of the week", w_auto: "Auto", w_sat: "Saturday", w_sun: "Sunday", w_mon: "Monday", w_note: "Auto follows the phone's region: the week starts on {d} (region: {loc}).", w_note_x: "The phone did not report a first day, so Auto starts on {d}, following the app language.",
+      s_week: "First day of the week", w_auto: "Auto", w_sat: "Saturday", w_sun: "Sunday", w_mon: "Monday", w_note: "Auto follows the phone's language and region ({loc}): the week starts on {d}.", w_note_x: "The phone did not report a first day, so Auto starts on {d}, following the app language.",
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
@@ -721,7 +721,7 @@
       return head(t("settings"), t("s_look"), back) +
         c(t("s_lang"), seg("lang", [["ar", "العربية"], ["en", "English"]], S.lang, 2)) +
         c(t("s_mode"), seg("mode", [["auto", t("m_auto")], ["light", t("m_light")], ["dark", t("m_dark")]], S.mode, 3)) +
-        c(t("s_week"), seg("week", [["auto", t("w_auto")], ["sat", dayName(6)], ["sun", dayName(0)], ["mon", dayName(1)]], S.week, 4) + (function () { var dw = deviceWeek(); return S.week === "auto" ? '<p class="note">' + esc(dw.day === null ? t("w_note_x", { d: dayName(weekStart()) }) : t("w_note", { d: dayName(dw.day), loc: "\u2066" + dw.loc + "\u2069" })) + "</p>" : ""; })()) +
+        c(t("s_week"), seg("week", [["auto", t("w_auto")], ["sat", dayName(6)], ["sun", dayName(0)], ["mon", dayName(1)]], S.week, 4) + (function () { var dw = deviceWeek(); return S.week === "auto" ? '<p class="note">' + esc(dw.day === null ? t("w_note_x", { d: dayName(weekStart()) }) : t("w_note", { d: dayName(dw.day), loc: "\u2066" + dw.loc.replace(/-/g, "\u2011") + "\u2069" })) + "</p>" : ""; })()) +
         c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
         c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>");
     }
