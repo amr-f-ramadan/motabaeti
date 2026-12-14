@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.6.0";
+  var VERSION = "0.6.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -494,7 +494,7 @@
   function pushHealth() {
     if (!token() || healthBusy) { return; }
     var st = healthState(), d = st.ready[0];
-    if (!d) { return; }
+    if (!d) { pushWorkout(); return; }
     var s = dayTotals(d), body = { id: "food-" + d.date, t: d.date + " 21:00", kcal: Math.round(s.kcal), p: r1(s.p), c: r1(s.c), f: r1(s.f) };
     if (![body.kcal, body.p, body.c, body.f].every(has)) { return; }
     healthBusy = true;
@@ -511,7 +511,32 @@
     }).catch(function (e) { if (e && e.message) { healthErr = e.message; } else if (!(e && e.skip)) { healthErr = "network"; } })
       .then(function () { healthBusy = false; softRender(); });
   }
+  /* A finished workout goes through the same single inbox slot: kind "workout" sends it to the health-workout shortcut via health-route. */
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function stamp(ms) { var d = new Date(ms); return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + " " + two(d.getHours()) + ":" + two(d.getMinutes()); }
+  function pushWorkout() {
+    if (!G || !token() || healthBusy) { return; }
+    var w = G.hList("wait")[0]; if (!w || !w.start || !w.end) { return; }
+    var body = { id: "workout-" + w.id, kind: "workout", t: stamp(w.start), min: Math.max(1, Math.round((w.end - w.start) / 60000)) };
+    healthBusy = true;
+    gh("inbox/pending.json").then(function (r) {
+      if (r.status !== 404) { throw { skip: true, message: r.status === 200 ? "" : "HTTP " + r.status }; }
+      G.hSet(w, "sending");
+      return gh("inbox/pending.json", { method: "PUT", body: JSON.stringify({ message: "inbox: workout " + w.id, content: b64(JSON.stringify(body)) }) }).then(function (r2) {
+        if (!r2.ok) { G.hSet(w, "wait"); throw { skip: true, message: "HTTP " + r2.status }; }
+        G.hSet(w, "queued"); healthErr = "";
+      });
+    }).catch(function (e) { if (e && e.message) { healthErr = e.message; } else if (!(e && e.skip)) { healthErr = "network"; } })
+      .then(function () { healthBusy = false; softRender(); });
+  }
   function checkUnsure() {
+    if (token() && G && !healthBusy && G.hList("sending").length) {
+      gh("inbox/pending.json").then(function (r) { return r.status === 200 ? r.json() : null; }).then(function (j) {
+        var id = j ? inboxId(j) : "";
+        G.hList("sending").forEach(function (w) { G.hSet(w, id === "workout-" + w.id ? "queued" : "unsure"); });
+        softRender();
+      }).catch(function () {});
+    }
     if (!token()) { return; }
     var u = healthState().unsure; if (!u.length) { return; }
     gh("inbox/pending.json").then(function (r) { return r.status === 200 ? r.json() : null; }).then(function (j) {
@@ -842,7 +867,7 @@
   /* training module (gym.js) gets the shared helpers */
   var G = window.MTGym ? window.MTGym({
     S: S, t: t, esc: esc, svg: svg, nf: nf, LS: LS, gh: gh, putJson: putJson, token: token, head: head, locale: locale, num: num,
-    render: render, softRender: softRender, go: go, getView: function () { return view; }
+    render: render, softRender: softRender, go: go, pushHealth: function () { pushHealth(); }, getView: function () { return view; }
   }) : null;
   if (G) { Object.assign(T.ar, G.strings.ar); Object.assign(T.en, G.strings.en); Object.assign(ICON, G.icons); }
 

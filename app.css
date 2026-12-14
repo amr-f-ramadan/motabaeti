@@ -185,7 +185,7 @@ button.chip { border-width: 1px; }
 .srow .field { height: 48px; text-align: center; padding: 0 6px; }
 .srow .sn { text-align: center; color: var(--sub); font-weight: 700; }
 .srow.ok .field { border-color: var(--ok); }
-.ck { width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--pill); color: var(--sub); display: flex; align-items: center; justify-content: center; padding: 0; }
+.ck { flex: none; width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--pill); color: var(--sub); display: flex; align-items: center; justify-content: center; padding: 0; }
 .ck[aria-pressed="true"] { background: var(--ok); color: #06140d; }
 .rest { flex-direction: row; align-items: center; justify-content: space-between; }
 .rest .big { font-size: 34px; font-weight: 800; line-height: 1.1; }

@@ -13,7 +13,7 @@ window.MTGym = function (A) {
       g_day_n: "يوم {n}", g_ex_of: "{d}، تمرين {i} من {n}", g_close: "اقفل التمرين", g_reps: "العدات", g_kg: "الوزن كجم", g_set_done: "خلصت المجموعة {n}", g_set_reps: "عدات المجموعة {n}", g_set_kg: "وزن المجموعة {n}",
       g_addset: "زوّد مجموعة", g_rmset: "شيل آخر مجموعة", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
       g_lasttime: "المرة اللي فاتت", g_never: "أول مرة تعمل التمرين ده", g_vs_best: "الحجم مقارنة بأعلى مرة", g_addex: "زوّد تمرين", g_rmex: "شيل التمرين ده", g_watch: "شوف الحركة", g_novideo: "فيديو الحركة لسه ما اتضافش.",
-      g_done_h: "خلصت التمرين", g_dur: "المدة", g_sets: "المجموعات", g_volume: "الحجم", g_save: "احفظ التمرين", g_back_live: "ارجع للتمرين", g_discard: "الغي التمرين من غير حفظ", g_sure: "دوس تاني للتأكيد", g_nosets: "مفيش مجموعات متسجلة لسه.",
+      g_done_h: "خلصت التمرين", g_dur: "المدة", g_sets: "المجموعات", g_volume: "الحجم", g_save: "احفظ التمرين", g_back_live: "ارجع للتمرين", g_discard: "الغي التمرين من غير حفظ", g_sure: "دوس تاني للتأكيد", g_nosets: "مفيش مجموعات متسجلة لسه.", g_hw: "اكتبه في Health", g_hw_note: "سيبه مقفول لو الساعة سجّلت التمرين، عشان ميتكتبش مرتين.", g_h_wait: "مستني يتبعت لـ Health", g_h_queued: "اتبعت لـ Health", g_h_unsure: "مش متأكد إنه وصل Health. بص في Health الأول.", g_h_arrived: "وصل خلاص", g_h_again: "ابعته تاني",
       g_search: "دوّر على تمرين", g_all: "الكل", g_pick_for: "اختار تمرين لـ {d}", g_results: "{n} تمرين", g_none: "مفيش تمارين بالبحث ده.",
       g_active: "النشطة", g_days_n: "{n} أيام", g_ex_n: "{n} تمرين", g_pname: "اسم الخطة", g_dname: "اسم اليوم", g_setactive: "خليها الخطة النشطة", g_isactive: "دي الخطة النشطة",
       g_addday: "زوّد يوم", g_delplan: "امسح الخطة", g_dupplan: "اعمل نسخة", g_copy: "{n} (نسخة)", g_delday: "امسح اليوم", g_noitems: "اليوم ده لسه فاضي. زوّد تمارين من المكتبة.",
@@ -32,7 +32,7 @@ window.MTGym = function (A) {
       g_day_n: "Day {n}", g_ex_of: "{d}, exercise {i} of {n}", g_close: "Close workout", g_reps: "Reps", g_kg: "Weight kg", g_set_done: "Set {n} done", g_set_reps: "Reps for set {n}", g_set_kg: "Weight for set {n}",
       g_addset: "Add a set", g_rmset: "Remove last set", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
       g_lasttime: "Last time", g_never: "First time doing this one", g_vs_best: "Volume compared with your best", g_addex: "Add exercise", g_rmex: "Remove this exercise", g_watch: "Watch how", g_novideo: "No demo video added yet.",
-      g_done_h: "Workout finished", g_dur: "Duration", g_sets: "Sets", g_volume: "Volume", g_save: "Save workout", g_back_live: "Back to the workout", g_discard: "Discard workout without saving", g_sure: "Tap again to confirm", g_nosets: "No sets logged yet.",
+      g_done_h: "Workout finished", g_dur: "Duration", g_sets: "Sets", g_volume: "Volume", g_save: "Save workout", g_back_live: "Back to the workout", g_discard: "Discard workout without saving", g_sure: "Tap again to confirm", g_nosets: "No sets logged yet.", g_hw: "Write it to Health", g_hw_note: "Leave it off if your watch recorded the workout, so it is not logged twice.", g_h_wait: "Waiting to go to Health", g_h_queued: "Sent to Health", g_h_unsure: "Not sure it reached Health. Check Health first.", g_h_arrived: "It arrived", g_h_again: "Send it again",
       g_search: "Search exercises", g_all: "All", g_pick_for: "Pick an exercise for {d}", g_results: "{n} exercises", g_none: "No exercises match.",
       g_active: "Active", g_days_n: "{n} days", g_ex_n: "{n} exercises", g_pname: "Plan name", g_dname: "Day name", g_setactive: "Make this the active plan", g_isactive: "This is the active plan",
       g_addday: "Add a day", g_delplan: "Delete plan", g_dupplan: "Duplicate", g_copy: "{n} (copy)", g_delday: "Delete day", g_noitems: "This day is empty. Add exercises from the library.",
@@ -58,6 +58,7 @@ window.MTGym = function (A) {
   var plans = LS.get("mt.gym.plans", null) || { updatedAt: 0, active: null, plans: [] };
   var sess = LS.get("mt.gym.sessions", []);
   var live = LS.get("mt.gym.live", null);
+  var hWant = !!LS.get("mt.gym.hwant", false);
   var pickDay = null, editPlan = null, editDay = null, exId = null, pickFor = null, libBack = "gym", sure = "", q = "", fGroup = "", fEquip = "", restTimer = 0;
 
   function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -85,6 +86,15 @@ window.MTGym = function (A) {
   function kgU() { return S().lang === "ar" ? "كجم" : "kg"; }
   function target(it) { return '<span dir="ltr">' + esc(it.sets + " × " + (it.reps || "")) + "</span>" + (it.kg ? sep() + '<span dir="ltr">' + esc(it.kg) + "</span> " + kgU() : ""); }
   function clock(ms) { var d = new Date(ms); return (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); }
+
+  function hLine(s) {
+    var st = s.health && s.health.state; if (!st) { return ""; }
+    if (st === "unsure") { return '<p class="note warn">' + t("g_h_unsure") + '</p><div class="minis"><button type="button" class="btn ghost press" data-act="g-hok" data-id="' + s.id + '">' + t("g_h_arrived") + '</button><button type="button" class="btn ghost press" data-act="g-hagain" data-id="' + s.id + '">' + t("g_h_again") + "</button></div>"; }
+    return '<p class="note">' + t(st === "queued" ? "g_h_queued" : "g_h_wait") + "</p>";
+  }
+  /* Workouts waiting for the phone's Health inbox, oldest first; the app sends one at a time through the same single slot as food. */
+  function hList(state) { return sess.filter(function (s) { return s.health && s.health.state === state; }); }
+  function hSet(s, state) { s.health = s.health || {}; s.health.state = state; s.health.at = Date.now(); s.synced = false; saveSessions(); pushSession(s); }
 
   /* ---------- saving and sync (private data repo: app/plans.json, app/workouts/<id>.json) ---------- */
   var planTimer = 0;
@@ -165,7 +175,7 @@ window.MTGym = function (A) {
     var ls = sess[sess.length - 1];
     if (ls) {
       var sets = 0, v = 0; ls.items.forEach(function (i) { sets += i.sets.length; v += vol(i.sets); });
-      body += '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("g_last") + '</h2><span class="note">' + esc(new Date(ls.start).toLocaleDateString(A.locale(), { weekday: "short", day: "numeric", month: "short" })) + "</span></div><p><strong>" + esc(ls.dayName) + '</strong></p><p class="note num">' + [t("g_min", { n: Math.max(1, Math.round((ls.end - ls.start) / 60000)) }), t("g_sets_n", { n: sets }), t("g_vol", { n: nf(v) })].join(sep()) + "</p></section>";
+      body += '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("g_last") + '</h2><span class="note">' + esc(new Date(ls.start).toLocaleDateString(A.locale(), { weekday: "short", day: "numeric", month: "short" })) + "</span></div><p><strong>" + esc(ls.dayName) + '</strong></p><p class="note num">' + [t("g_min", { n: Math.max(1, Math.round((ls.end - ls.start) / 60000)) }), t("g_sets_n", { n: sets }), t("g_vol", { n: nf(v) })].join(sep()) + "</p>" + hLine(ls) + "</section>";
     } else {
       body += '<section class="card g"><h2>' + t("g_last") + '</h2><p class="sub">' + t("g_nolast") + "</p></section>";
     }
@@ -219,6 +229,7 @@ window.MTGym = function (A) {
     var mins = Math.max(1, Math.round((Date.now() - live.start) / 60000));
     var h = A.head(live.dayName, t("g_done_h"));
     return h + '<section class="card hero g"><div class="row"><span class="note">' + t("g_dur") + '</span><strong class="num">' + t("g_min", { n: mins }) + '</strong></div><div class="row"><span class="note">' + t("g_sets") + '</span><strong class="num">' + sets + '</strong></div><div class="row"><span class="note">' + t("g_volume") + '</span><strong class="num">' + nf(v) + " " + (S().lang === "ar" ? "كجم" : "kg") + "</strong></div>" + (sets ? "" : '<p class="note warn">' + t("g_nosets") + "</p>") + "</section>" +
+      '<section class="card g"><div class="row"><span><strong>' + t("g_hw") + '</strong><br><span class="note">' + t("g_hw_note") + '</span></span><button type="button" class="ck press" data-act="g-hw" role="switch" aria-checked="' + hWant + '" aria-pressed="' + hWant + '" aria-label="' + esc(t("g_hw")) + '">' + svg("check", 22, 2.6) + "</button></div></section>" +
       '<button type="button" class="btn press" data-act="g-save"' + (sets ? "" : " disabled") + ">" + t("g_save") + "</button>" +
       '<button type="button" class="btn ghost press" data-act="g-backlive">' + t("g_back_live") + "</button>" +
       '<button type="button" class="btn ghost press warnb" data-act="g-discard">' + (sure === "discard" ? t("g_sure") : t("g_discard")) + "</button>";
@@ -351,13 +362,16 @@ window.MTGym = function (A) {
         if (!live.items.length) { live = null; saveLive(); A.go("gym"); return true; }
         break;
       case "g-finish": readSetInputs(); saveLive(); A.go("gym-done"); return true;
+      case "g-hw": hWant = !hWant; LS.set("mt.gym.hwant", hWant); break;
+      case "g-hok": case "g-hagain": var hs = sess.filter(function (x) { return x.id === id; })[0]; if (hs && hs.health) { hs.health.state = a === "g-hok" ? "queued" : "wait"; hs.synced = false; saveSessions(); pushSession(hs); A.pushHealth(); } break;
       case "g-backlive": A.go("gym-live"); return true;
       case "g-discard": if (sure !== "discard") { sure = "discard"; break; } sure = ""; live = null; saveLive(); A.go("gym"); return true;
       case "g-save":
         var out = { id: live.id, plan: live.plan, planName: live.planName, day: live.day, dayName: live.dayName, start: live.start, end: Date.now(),
           items: live.items.map(function (x) { return { ex: x.ex, sets: x.sets.filter(function (z) { return z.done; }).map(function (z) { return { reps: z.reps, kg: z.kg }; }) }; }).filter(function (x) { return x.sets.length; }) };
         if (!out.items.length) { return true; }
-        sess.push(out); saveSessions(); pushSession(out); live = null; saveLive(); A.go("gym"); return true;
+        if (hWant) { out.health = { state: "wait" }; }
+        sess.push(out); saveSessions(); pushSession(out); live = null; saveLive(); A.go("gym"); if (out.health) { A.pushHealth(); } return true;
       case "g-addex":
         if (view() === "gym-live") { readSetInputs(); saveLive(); pickFor = { kind: "live", label: live.dayName }; libBack = "gym-live"; }
         else if (d) { pickFor = { kind: "day", label: d.name }; libBack = "gym-day"; }
@@ -418,5 +432,5 @@ window.MTGym = function (A) {
     return false;
   }
 
-  return { strings: STR, icons: ICONS, render: render, act: act, input: input, change: change, sync: sync, isView: function (v) { return v === "gym" || v.indexOf("gym-") === 0; } };
+  return { hList: hList, hSet: hSet, strings: STR, icons: ICONS, render: render, act: act, input: input, change: change, sync: sync, isView: function (v) { return v === "gym" || v.indexOf("gym-") === 0; } };
 };
