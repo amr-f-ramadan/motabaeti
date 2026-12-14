@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.5.1";
+  var VERSION = "0.5.2";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -29,6 +29,7 @@
       s_lang: "اللغة", s_mode: "المظهر", m_auto: "مع الجهاز", m_light: "نهاري", m_dark: "ليلي",
       s_theme: "الثيم", th_aurora: "شفق", th_ocean: "محيط", th_sunset: "غروب", th_oasis: "واحة", th_graphite: "جرافيت",
       s_layout: "شكل شاشة اليوم", l_arc: "قوس", l_bar: "شريط",
+      s_week: "أول يوم في الأسبوع", w_auto: "تلقائي", w_sat: "السبت", w_sun: "الأحد", w_mon: "الاتنين", w_note: "التلقائي ماشي مع منطقة الموبايل: بيبدأ يوم {d} (المنطقة: {loc}).", w_note_x: "الموبايل ما بلّغش بداية الأسبوع، فالتلقائي بيبدأ يوم {d} حسب لغة التطبيق.",
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
@@ -63,6 +64,7 @@
       s_lang: "Language", s_mode: "Appearance", m_auto: "Auto", m_light: "Light", m_dark: "Dark",
       s_theme: "Theme", th_aurora: "Aurora", th_ocean: "Ocean", th_sunset: "Sunset", th_oasis: "Oasis", th_graphite: "Graphite",
       s_layout: "Today screen style", l_arc: "Arc", l_bar: "Bar",
+      s_week: "First day of the week", w_auto: "Auto", w_sat: "Saturday", w_sun: "Sunday", w_mon: "Monday", w_note: "Auto follows the phone's region: the week starts on {d} (region: {loc}).", w_note_x: "The phone did not report a first day, so Auto starts on {d}, following the app language.",
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
@@ -90,7 +92,7 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", goal: 800, kcalTarget: 0, protTarget: 0, updatedAt: 0 };
+  var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", week: "auto", goal: 800, kcalTarget: 0, protTarget: 0, updatedAt: 0 };
   var S = Object.assign({}, DEF, LS.get("mt.settings", {}));
   var data = LS.get("mt.daily", null);      // { file, rows:[{day,kcal}], at }
   var view = "today", syncState = "idle", syncErr = "";
@@ -234,14 +236,14 @@
     if (!token()) { return; }
     clearTimeout(pushTimer);
     pushTimer = setTimeout(function () {
-      putJson("app/settings.json", { lang: S.lang, mode: S.mode, theme: S.theme, layout: S.layout, goal: S.goal, kcalTarget: S.kcalTarget, protTarget: S.protTarget, updatedAt: S.updatedAt }, "app: settings").catch(function () {});
+      putJson("app/settings.json", { lang: S.lang, mode: S.mode, theme: S.theme, layout: S.layout, week: S.week, goal: S.goal, kcalTarget: S.kcalTarget, protTarget: S.protTarget, updatedAt: S.updatedAt }, "app: settings").catch(function () {});
     }, 2500);
   }
   function pullSettings() {
     if (!token()) { return; }
     gh("app/settings.json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (j && j.updatedAt > (S.updatedAt || 0)) {
-        ["lang", "mode", "theme", "layout", "goal", "kcalTarget", "protTarget"].forEach(function (k) { if (j[k] !== undefined) { S[k] = j[k]; } });
+        ["lang", "mode", "theme", "layout", "week", "goal", "kcalTarget", "protTarget"].forEach(function (k) { if (j[k] !== undefined) { S[k] = j[k]; } });
         S.updatedAt = j.updatedAt; LS.set("mt.settings", S); applyLook(); softRender();
       }
     }).catch(function () {});
@@ -363,6 +365,23 @@
     }
     return h + (st ? '<p class="note warn" style="padding:0 6px">' + esc(st) + "</p>" : "") + tabs + (foodMsg ? '<p class="note ok" role="status" style="padding:0 6px">' + esc(foodMsg) + "</p>" : "") + body + logHtml(cd) + calHtml();
   }
+  /* ---------- first day of the week: the user's choice, or what the phone's region says (0 = Sunday ... 6 = Saturday) ---------- */
+  var FIX = { sat: 6, sun: 0, mon: 1 };
+  function deviceWeek() {
+    var loc = "";
+    try { loc = (navigator.languages && navigator.languages[0]) || navigator.language || Intl.DateTimeFormat().resolvedOptions().locale || ""; } catch (e) {}
+    try {
+      var L = new Intl.Locale(loc), info = typeof L.getWeekInfo === "function" ? L.getWeekInfo() : L.weekInfo; /* firstDay: 1 = Monday ... 7 = Sunday */
+      if (info && info.firstDay >= 1 && info.firstDay <= 7) { return { day: info.firstDay % 7, loc: loc }; }
+    } catch (e) {}
+    return { day: null, loc: loc };
+  }
+  function weekStart() {
+    if (FIX.hasOwnProperty(S.week)) { return FIX[S.week]; }
+    var d = deviceWeek().day; return d === null ? (S.lang === "ar" ? 6 : 1) : d;
+  }
+  function dayName(n) { return new Date(2023, 0, 1 + n, 12).toLocaleDateString(locale(), { weekday: "long" }); } /* 1 Jan 2023 was a Sunday */
+
   /* ---------- calendar: choose the day the food tab shows ---------- */
   var calOpen = false, calMonth = "", calStill = false;
   function monthMarks(ym) {
@@ -381,7 +400,7 @@
     if (!calOpen) { return ""; }
     var today = todayKey(), sel = curDay().date, ym = calMonth || sel.slice(0, 7);
     var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1, first = new Date(y, mo, 1, 12), n = new Date(y, mo + 1, 0).getDate();
-    var start = S.lang === "ar" ? 6 : 1; /* the week starts on Saturday in Arabic and on Monday in English */
+    var start = weekStart();
     var lead = (first.getDay() - start + 7) % 7, marks = monthMarks(ym), i, wk = "", cells = "", any = { has: 0, hold: 0 };
     for (i = 0; i < 7; i++) { wk += "<span>" + new Date(2023, 0, 1 + ((start + i) % 7), 12).toLocaleDateString(locale(), { weekday: "narrow" }) + "</span>"; }
     for (i = 0; i < lead; i++) { cells += "<span></span>"; }
@@ -702,6 +721,7 @@
       return head(t("settings"), t("s_look"), back) +
         c(t("s_lang"), seg("lang", [["ar", "العربية"], ["en", "English"]], S.lang, 2)) +
         c(t("s_mode"), seg("mode", [["auto", t("m_auto")], ["light", t("m_light")], ["dark", t("m_dark")]], S.mode, 3)) +
+        c(t("s_week"), seg("week", [["auto", t("w_auto")], ["sat", dayName(6)], ["sun", dayName(0)], ["mon", dayName(1)]], S.week, 4) + (function () { var dw = deviceWeek(); return S.week === "auto" ? '<p class="note">' + esc(dw.day === null ? t("w_note_x", { d: dayName(weekStart()) }) : t("w_note", { d: dayName(dw.day), loc: "\u2066" + dw.loc + "\u2069" })) + "</p>" : ""; })()) +
         c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
         c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>");
     }
