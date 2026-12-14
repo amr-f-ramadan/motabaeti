@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.5.4";
+  var VERSION = "0.5.5";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -614,7 +614,7 @@
       .catch(function (e) { aiMsg[id] = { cls: "warn", key: "ai_fail", vars: { m: String((e && e.message) || "network").slice(0, 200) } }; }).then(render);
   }
   function aiView() {
-    var back = '<button type="button" class="circ g press flip" aria-label="' + t("back") + '" data-go="settings">' + svg("back", 20, 2.4) + "</button>";
+    var back = '<button type="button" class="circ g press bk" aria-label="' + t("back") + '" data-go="settings">' + svg("back", 20, 2.4) + "</button>";
     var list = ai.length ? '<ul class="list">' + ai.map(function (p, i) {
       var m = aiMsg[p.id];
       return '<li><div class="row"><span><strong>' + esc(p.name) + '</strong> <span class="note">' + [p.name.toLowerCase() === t("ai_t_" + p.type).toLowerCase() ? "" : t("ai_t_" + p.type), i === 0 && ai.length > 1 ? t("ai_first") : ""].filter(Boolean).join(", ") + '</span></span><span class="side2">' + (i > 0 ? '<button type="button" class="mini ghost press" data-act="aiup" data-id="' + p.id + '">' + t("ai_up") + "</button>" : "") + '<button type="button" class="mini press" data-act="aitest" data-id="' + p.id + '">' + t("ai_try") + '</button><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="airm" data-id="' + p.id + '">' + svg("x", 18, 2.4) + "</button></span></div>" + (m ? '<div class="note ' + m.cls + '" role="status">' + esc(t(m.key, m.vars)) + "</div>" : "") + "</li>";
@@ -711,7 +711,7 @@
   function settingsView() {
     if (view === "set-ai") { return aiView(); }
     var main = view === "settings";
-    var back = '<button type="button" class="circ g press flip" aria-label="' + t("back") + '" data-go="' + (main ? "today" : "settings") + '">' + svg("back", 20, 2.4) + "</button>";
+    var back = '<button type="button" class="circ g press bk" aria-label="' + t("back") + '" data-go="' + (main ? "today" : "settings") + '">' + svg("back", 20, 2.4) + "</button>";
     var c = function (h, body) { return '<section class="card g"><h2>' + h + "</h2>" + body + "</section>"; };
     if (main) {
       var row = function (go, title, sub) { return '<li><button type="button" class="rowbtn press" data-go="' + go + '"><span><strong>' + title + '</strong><span class="note" style="display:block">' + sub + '</span></span><span class="chev">' + svg("back", 18, 2.4) + "</span></button></li>"; };

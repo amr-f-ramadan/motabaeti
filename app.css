@@ -121,6 +121,8 @@ nav.tabs button[aria-current="page"] { background: var(--pill); color: var(--tex
 .fab { position: fixed; z-index: 5; top: calc(var(--app-h, 100vh) - 64px - var(--bar-b)); inset-inline-end: max(16px, calc(50% - 264px)); width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; padding: 0; }
 body.sheet nav.tabs, body.sheet .fab { display: none; }
 [dir="ltr"] .flip svg { transform: scaleX(-1); }
+/* back button: points left in Arabic and right in English */
+[dir="rtl"] .bk svg { transform: scaleX(-1); }
 .secret { -webkit-text-security: disc; }
 .area { height: 96px; padding: 12px 14px; resize: none; line-height: 1.5; font: inherit; font-size: 16px; color: inherit; }
 .list { list-style: none; margin: 0; padding: 0; }
