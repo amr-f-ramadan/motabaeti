@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.4.6";
+  var VERSION = "0.5.0";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -32,6 +32,8 @@
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
+      d_prev: "اليوم اللي قبله", d_next: "اليوم اللي بعده", d_today: "ارجع للنهارده", f_day: "اللي اتسجل في اليوم ده", f_empty_day: "مفيش أكل متسجل في اليوم ده.",
+      h_sent_note: "اليوم ده اتبعت لـ Health ({k} سعر). التعديل هنا مش هيوصل هناك.", h_grace_note: "هيتبعت لـ Health النهارده بعد 12 الضهر. كمّل اللي ناقص قبلها.", h_hold_note: "اليوم واقف ومش هيتبعت لـ Health لحد ما الوجبات اللي من غير تقدير تتقدّر أو تتمسح.", h_grace: "امبارح مستني لبعد 12 الضهر عشان تلحق تكمّله", h_now: "ابعته دلوقتي",
       h_title: "الأكل في Health", h_note: "لما اليوم يخلص، مجموعه بيتبعت لـ Health مرة واحدة: سعرات وبروتين وكارب ودهون. بيتكتب مع أول مزامنة من الأيقونة بعد كده.", h_last: "آخر يوم اتبعت", h_wait: "أيام مستنية دورها", h_kcal: "{k} سعر",
       h_held: "{d}: فيه {n} وجبة من غير تقدير، فاليوم واقف.", h_anyway: "ابعت من غيرهم", h_unsure: "{d}: الإرسال اتقطع ومش معروف وصل ولا لأ. بص في Health الأول.", h_again: "ابعت تاني", h_arrived: "وصل، سيبه", h_err: "آخر محاولة ما اتبعتش: {m}",
       eaten: "أكلت", left: "باقي لك", of_target: "من {n}", of_n: "من {n}", protein: "بروتين", g: "جم", remove: "امسح", pending_n: "فيه {n} وجبة مكتوبة بالوصف ومستنية تقدير السعرات.",
@@ -64,6 +66,8 @@
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
+      d_prev: "Previous day", d_next: "Next day", d_today: "Back to today", f_day: "Logged on this day", f_empty_day: "Nothing logged on this day.",
+      h_sent_note: "This day was sent to Health ({k} kcal). Changes made here will not reach it.", h_grace_note: "It goes to Health today after 12 noon. Add what is missing before then.", h_hold_note: "This day is on hold and will not go to Health until the meals without an estimate are estimated or removed.", h_grace: "Yesterday waits until after 12 noon so you can complete it", h_now: "Send it now",
       h_title: "Food in Health", h_note: "When a day ends its totals go to Health once: energy, protein, carbs and fat. They are written on the next sync from the icon.", h_last: "Last day sent", h_wait: "Days waiting their turn", h_kcal: "{k} kcal",
       h_held: "{d}: {n} meal(s) have no estimate, so the day is on hold.", h_anyway: "Send without them", h_unsure: "{d}: sending was interrupted and it is unknown whether it arrived. Check Health first.", h_again: "Send again", h_arrived: "It arrived, leave it", h_err: "Last attempt was not sent: {m}",
       eaten: "Eaten", left: "Left", of_target: "of {n}", of_n: "of {n}", protein: "Protein", g: "g", remove: "Remove", pending_n: "{n} free-text meal(s) are waiting for a calorie estimate.",
@@ -158,18 +162,37 @@
     return new Date(Number(m[3]), MONTHS[m[2].toLowerCase()], Number(m[1]));
   }
   function fileTime(name) {
-    var m = String(name).match(/^(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})/);
-    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
+    var m = String(name).match(/^(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})(\d{2})?\./);
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) : null;
   }
   var reading = false;
-  var waitFrom = 0, waitUntil = 0, pollTimer = 0;
-  function freshFile() { var ft = data && fileTime(data.file); return !!ft && ft.getTime() >= waitFrom; }
+  var waitFrom = 0, waitOpen = 0, waitUntil = 0, pollTimer = 0, pruneTimer = 0, lastList = null, pruning = false;
+  function freshFile() { /* a name with seconds is compared to the moment the app opened; an older name carries the minute only */
+    var ft = data && fileTime(data.file); if (!ft) { return false; }
+    return ft.getTime() >= (/_\d{6}\./.test(data.file) ? waitOpen - 5000 : waitFrom);
+  }
   function waiting() { return Date.now() < waitUntil && !freshFile(); }
   function expectSync() {
     if (!token()) { return; }
-    var n = new Date(); n.setSeconds(0, 0); waitFrom = n.getTime(); waitUntil = Date.now() + 40000; /* file names carry the minute only */
+    var n = new Date(); waitOpen = n.getTime(); n.setSeconds(0, 0); waitFrom = n.getTime(); waitUntil = waitOpen + 40000;
+    clearTimeout(pruneTimer); pruneTimer = setTimeout(pruneDaily, 50000);
     clearTimeout(pollTimer);
     (function poll() { readLatest(); pollTimer = setTimeout(function () { if (waiting()) { poll(); } else { waitUntil = 0; renderHeadOnly(); } }, 3000); })();
+  }
+  /* Sync files older than 14 days are removed; every file already carries the last 7 days, and the newest file always stays. */
+  function pruneDaily() {
+    if (pruning || !token() || !lastList || Date.now() - (LS.get("mt.prune", 0) || 0) < 6 * 3600 * 1000) { return; }
+    var cut = new Date(); cut.setDate(cut.getDate() - 14); var ck = dkey(cut);
+    var files = lastList.filter(function (e) { return e && e.sha && /^\d{4}-\d{2}-\d{2}_\d{4,6}\.json$/.test(e.name); }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    var old = files.slice(0, -1).filter(function (e) { return e.name.slice(0, 10) < ck; }).slice(0, 25);
+    LS.set("mt.prune", Date.now());
+    if (!old.length) { return; }
+    pruning = true;
+    (function next(i) {
+      if (i >= old.length) { pruning = false; return; }
+      gh("daily/" + old[i].name, { method: "DELETE", body: JSON.stringify({ message: "cleanup: sync file older than 14 days", sha: old[i].sha }) })
+        .then(function (r) { if (r.ok || r.status === 404) { next(i + 1); } else { pruning = false; } }).catch(function () { pruning = false; });
+    })(0);
   }
   function readLatest() {
     if (!token() || reading) { return; }
@@ -181,6 +204,7 @@
       if (!r.ok) { throw { message: "HTTP " + r.status }; }
       return r.json();
     }).then(function (list) {
+      lastList = Array.isArray(list) ? list : null;
       var names = (Array.isArray(list) ? list : []).map(function (e) { return e.name; }).filter(function (n) { return /^\d{4}-\d{2}-\d{2}_\d{4,6}\.json$/.test(n); }).sort();
       if (!names.length) { data = null; LS.del("mt.daily"); return null; }
       var last = names[names.length - 1];
@@ -226,21 +250,43 @@
   var foods = LS.get("mt.foods", null), meals = LS.get("mt.meals", { items: [], updatedAt: 0 }), day = null;
   var foodMode = "text", pick = -1, plate = [], foodMsg = "";
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function todayKey() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function dkey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function todayKey() { return dkey(new Date()); }
+  function shiftKey(k, n) { var d = new Date(k + "T12:00:00"); d.setDate(d.getDate() + n); return dkey(d); }
   function num(x) { var n = parseFloat(String(x == null ? "" : x).replace(",", ".")); return isFinite(n) ? n : NaN; }
   function has(x) { return typeof x === "number" && isFinite(x); }
   function r1(n) { return Math.round(n * 10) / 10; }
   function loadDay() { var k = todayKey(); if (!day || day.date !== k) { day = LS.get("mt.food." + k, { date: k, entries: [], updatedAt: 0 }); } return day; }
+  /* The food tab can show an earlier day; everything it adds, removes or estimates goes to the day on screen. */
+  var viewDate = "", other = null;
+  function curDay() {
+    if (!viewDate || viewDate >= todayKey()) { viewDate = ""; return loadDay(); }
+    if (!other || other.date !== viewDate) { other = LS.get("mt.food." + viewDate, { date: viewDate, entries: [], updatedAt: 0 }); }
+    return other;
+  }
+  function storeDay(d) { LS.set("mt.food." + d.date, d); if (day && day.date === d.date) { day = d; } if (other && other.date === d.date) { other = d; } }
   function dayTotals(d) { var s = { kcal: 0, p: 0, c: 0, f: 0, pending: 0, n: 0 }; ((d && d.entries) || []).forEach(function (x) { if (has(x.kcal)) { s.kcal += x.kcal; s.p += x.p || 0; s.c += x.c || 0; s.f += x.f || 0; s.n++; } else { s.pending++; } }); return s; }
   function totals() { return dayTotals(loadDay()); }
-  var dayTimer = 0, mealTimer = 0;
-  function saveDay() { day.updatedAt = Date.now(); LS.set("mt.food." + day.date, day); clearTimeout(dayTimer); var snap = day; dayTimer = setTimeout(function () { putJson("app/food/" + snap.date + ".json", snap, "app: food " + snap.date).catch(function () {}); }, 1500); }
+  var dayTimer = {}, mealTimer = 0;
+  function saveDay(d) {
+    d = d || day;
+    var kept = LS.get("mt.food." + d.date, null); if (kept && kept.health && !d.health) { d.health = kept.health; } /* never lose the mark that a day went to Health */
+    d.updatedAt = Date.now(); storeDay(d);
+    clearTimeout(dayTimer[d.date]); dayTimer[d.date] = setTimeout(function () { putJson("app/food/" + d.date + ".json", d, "app: food " + d.date).catch(function () {}); }, 1500);
+  }
+  function pullDay(date) {
+    if (!token()) { return; }
+    gh("app/food/" + date + ".json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var d = LS.get("mt.food." + date, null);
+      if (j && j.date === date && j.updatedAt > ((d && d.updatedAt) || 0)) { if (d && d.health && !j.health) { j.health = d.health; } storeDay(j); if (other && other.date === date) { other = j; } softRender(); }
+    }).catch(function () {});
+  }
   function saveMeals() { meals.updatedAt = Date.now(); LS.set("mt.meals", meals); clearTimeout(mealTimer); mealTimer = setTimeout(function () { putJson("app/meals.json", meals, "app: meals").catch(function () {}); }, 1500); }
   function pullFood() {
     if (!token()) { return; }
     var d = loadDay();
     gh("app/food/" + d.date + ".json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (j && j.date === d.date && j.updatedAt > (d.updatedAt || 0)) { day = j; LS.set("mt.food." + j.date, j); softRender(); }
+      if (j && j.date === d.date && j.updatedAt > (d.updatedAt || 0)) { if (d.health && !j.health) { j.health = d.health; } storeDay(j); day = j; softRender(); }
       else if (d.entries.length && (!j || (j.updatedAt || 0) < d.updatedAt)) { putJson("app/food/" + d.date + ".json", d, "app: food " + d.date).catch(function () {}); }
     }).catch(function () {});
     gh("app/meals.json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -278,20 +324,22 @@
     var rows = plate.map(function (x, i) { k += x.kcal; p += x.p; return '<li class="row"><span>' + esc(x.name) + ' <span class="note num">' + nf(x.grams) + " " + t("g") + '</span></span><span class="side2"><strong class="num">' + nf(x.kcal) + '</strong><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmplate" data-i="' + i + '">' + svg("x", 18, 2.4) + "</button></span></li>"; }).join("");
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_plate") + '</h2><span class="note num">' + nf(k) + " " + t("kcal") + ", " + r1(p) + " " + t("g") + " " + t("protein") + '</span></div><ul class="list">' + rows + '</ul><button type="button" class="btn press" data-act="logplate">' + t("f_logplate") + '</button><label class="note" for="mname">' + t("f_mealname") + '</label><input class="field" id="mname" type="text" autocomplete="off"><button type="button" class="btn ghost press" data-act="savemeal">' + t("f_savemeal") + "</button></section>";
   }
-  function logHtml() {
-    var e = loadDay().entries;
-    if (!e.length) { return '<section class="card g"><h2>' + t("f_today") + '</h2><p class="sub">' + t("f_empty") + "</p></section>"; }
-    var s = totals();
+  function logHtml(d) {
+    d = d || loadDay();
+    var e = d.entries, isToday = d.date === todayKey(), title = t(isToday ? "f_today" : "f_day");
+    if (!e.length) { return '<section class="card g"><h2>' + title + '</h2><p class="sub">' + t(isToday ? "f_empty" : "f_empty_day") + "</p></section>"; }
+    var s = dayTotals(d);
     var rows = e.slice().reverse().map(function (x) {
       var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
       var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : anyKey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
       var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
       return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
-    return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("f_today") + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
+    return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + title + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
   }
   function foodView() {
-    var dateStr = new Date().toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
+    var cd = curDay(), past = cd.date !== todayKey();
+    var dateStr = new Date(cd.date + "T12:00:00").toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
     var h = head(dateStr, t("tab_food"));
     if (!token()) { return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="set-data">' + t("open_settings") + "</button></section>"; }
     var tabs = '<div class="seg c3" role="group">' + [["text", t("f_text")], ["grams", t("f_grams")], ["meals", t("f_meals")]].map(function (o) { return '<button type="button" class="press" data-act="fmode" data-val="' + o[0] + '" aria-pressed="' + (foodMode === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
@@ -304,18 +352,30 @@
       var ms = meals.items || [];
       body = '<section class="card g"><h2>' + t("f_meals") + "</h2>" + (ms.length ? '<ul class="list">' + ms.map(function (m, i) { return '<li class="row"><button type="button" class="rowbtn press" data-act="logmeal" data-i="' + i + '"><span>' + esc(m.name) + '</span><span class="note num">' + nf(m.kcal) + " " + t("kcal") + ", " + r1(m.p) + " " + t("g") + '</span></button><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmmeal" data-i="' + i + '">' + svg("x", 18, 2.4) + "</button></li>"; }).join("") + "</ul>" : '<p class="sub">' + t("f_nomeals") + "</p>") + "</section>";
     }
-    return h + tabs + (foodMsg ? '<p class="note ok" role="status" style="padding:0 6px">' + esc(foodMsg) + "</p>" : "") + body + logHtml();
+    var nav = '<div class="daynav"><button type="button" class="mini ghost press" data-act="dprev">' + t("d_prev") + "</button>" + (past ? '<button type="button" class="mini ghost press" data-act="dnext">' + t("d_next") + '</button><button type="button" class="mini press" data-act="dtoday">' + t("d_today") + "</button>" : "") + "</div>";
+    var st = "";
+    if (past) {
+      var tot = dayTotals(cd);
+      if (cd.health && !cd.health.none) { st = t("h_sent_note", { k: nf(cd.health.kcal) }); }
+      else if (!cd.health && tot.pending && !cd.sendAnyway) { st = t("h_hold_note"); }
+      else if (!cd.health && tot.n && !graceOver(cd)) { st = t("h_grace_note"); }
+    }
+    return h + nav + (st ? '<p class="note warn" style="padding:0 6px">' + esc(st) + "</p>" : "") + tabs + (foodMsg ? '<p class="note ok" role="status" style="padding:0 6px">' + esc(foodMsg) + "</p>" : "") + body + logHtml(cd);
   }
-  function addEntry(x) { loadDay(); x.id = "e" + Date.now() + Math.floor(Math.random() * 1000); x.t = new Date().toISOString(); day.entries.push(x); saveDay(); }
+  function addEntry(x) { var d = curDay(); x.id = "e" + Date.now() + Math.floor(Math.random() * 1000); x.t = (d.date === todayKey() ? new Date() : new Date(d.date + "T12:00:00")).toISOString(); d.entries.push(x); saveDay(d); return x.id; }
   function foodAct(act, el) {
     foodMsg = "";
     if (act === "fmode") { foodMode = el.getAttribute("data-val"); pick = -1; }
+    else if (act === "dprev" || act === "dnext" || act === "dtoday") {
+      viewDate = act === "dtoday" ? "" : shiftKey(curDay().date, act === "dprev" ? -1 : 1); pick = -1;
+      if (viewDate && viewDate < todayKey()) { pullDay(viewDate); }
+    }
     else if (act === "logtext") {
       var txt = ($("ftext").value || "").trim(); if (!txt) { return; }
       var k = num($("fk").value), p = num($("fp").value);
-      addEntry({ kind: "text", name: txt.slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 });
+      var last = addEntry({ kind: "text", name: txt.slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 }), ld = curDay();
       foodMsg = t(isFinite(k) ? "f_logged" : anyKey() ? "f_logged_ai" : "f_logged_pending");
-      if (!isFinite(k) && anyKey()) { var last = day.entries[day.entries.length - 1].id; setTimeout(function () { estimate(last); }, 50); }
+      if (!isFinite(k) && anyKey()) { setTimeout(function () { estimate(last, ld); }, 50); }
     }
     else if (act === "pick") { pick = Number(el.getAttribute("data-i")); }
     else if (act === "unpick") { pick = -1; }
@@ -334,8 +394,8 @@
     }
     else if (act === "logmeal") { var mm = meals.items[Number(el.getAttribute("data-i"))]; if (mm) { addEntry({ kind: "meal", name: mm.name, kcal: mm.kcal, p: mm.p, c: mm.c, f: mm.f }); foodMsg = t("f_logged"); } }
     else if (act === "rmmeal") { meals.items.splice(Number(el.getAttribute("data-i")), 1); saveMeals(); }
-    else if (act === "estimate") { estimate(el.getAttribute("data-id")); return true; }
-    else if (act === "rmentry") { loadDay(); var id = el.getAttribute("data-id"); day.entries = day.entries.filter(function (x) { return x.id !== id; }); saveDay(); }
+    else if (act === "estimate") { estimate(el.getAttribute("data-id"), view === "food" ? curDay() : loadDay()); return true; }
+    else if (act === "rmentry") { var rd = view === "food" ? curDay() : loadDay(), id = el.getAttribute("data-id"); rd.entries = rd.entries.filter(function (x) { return x.id !== id; }); saveDay(rd); }
     else { return false; }
     render(); return true;
   }
@@ -355,18 +415,20 @@
     return out.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   }
   function healthState() {
-    var st = { ready: [], held: [], unsure: [], last: null };
+    var st = { ready: [], held: [], unsure: [], grace: [], last: null };
     closedDays().forEach(function (d) {
       var s = dayTotals(d);
       if (d.health) {
         if (d.health.state === "sending") { st.unsure.push(d); }
         else if (!d.health.none && (!st.last || d.date > st.last.date)) { st.last = d; }
       } else if (s.pending && !d.sendAnyway) { st.held.push({ d: d, n: s.pending }); }
-      else if (s.n) { st.ready.push(d); }
+      else if (s.n) { (graceOver(d) ? st.ready : st.grace).push(d); }
     });
     return st;
   }
-  function keepDay(d) { d.updatedAt = Date.now(); LS.set("mt.food." + d.date, d); if (day && day.date === d.date) { day = d; } return putJson("app/food/" + d.date + ".json", d, "app: food " + d.date).catch(function () {}); }
+  /* Yesterday is held until 12 noon so a late meal can still be added before the day goes to Health, which cannot be corrected later. */
+  function graceOver(d) { return !!d.sendNow || d.date < shiftKey(todayKey(), -1) || new Date().getHours() >= 12; }
+  function keepDay(d) { d.updatedAt = Date.now(); storeDay(d); return putJson("app/food/" + d.date + ".json", d, "app: food " + d.date).catch(function () {}); }
   function inboxId(j) { try { return JSON.parse(decodeURIComponent(escape(atob(String(j.content || "").replace(/\s/g, ""))))).id || ""; } catch (e) { return ""; } }
   function pushHealth() {
     if (!token() || healthBusy) { return; }
@@ -379,9 +441,9 @@
       if (r.status === 200) { throw { skip: true }; }
       if (r.status !== 404) { throw { skip: true, message: "HTTP " + r.status }; }
       d.health = { state: "sending", at: Date.now(), kcal: body.kcal, p: body.p, c: body.c, f: body.f, skipped: s.pending };
-      LS.set("mt.food." + d.date, d);
+      storeDay(d);
       return gh("inbox/pending.json", { method: "PUT", body: JSON.stringify({ message: "inbox: food " + d.date, content: b64(JSON.stringify(body)) }) }).then(function (r2) {
-        if (!r2.ok) { delete d.health; LS.set("mt.food." + d.date, d); throw { skip: true, message: "HTTP " + r2.status }; }
+        if (!r2.ok) { delete d.health; storeDay(d); throw { skip: true, message: "HTTP " + r2.status }; }
         d.health.state = "queued"; healthErr = "";
         return keepDay(d);
       });
@@ -398,11 +460,12 @@
     }).catch(function () {});
   }
   function healthAct(act, el) {
-    if (act !== "hanyway" && act !== "hagain" && act !== "harrived") { return false; }
+    if (act !== "hanyway" && act !== "hagain" && act !== "harrived" && act !== "hnow") { return false; }
     var date = el.getAttribute("data-d"), d = closedDays().filter(function (x) { return x.date === date; })[0];
     if (!d) { return true; }
     if (act === "hanyway") { if (dayTotals(d).n) { d.sendAnyway = true; } else { d.health = { state: "queued", none: true, at: Date.now(), skipped: dayTotals(d).pending }; } }
     else if (act === "hagain") { delete d.health; }
+    else if (act === "hnow") { d.sendNow = true; }
     else { d.health.state = "queued"; }
     keepDay(d); render(); pushHealth();
     return true;
@@ -412,6 +475,7 @@
     var st = healthState();
     var h = '<p class="note">' + t("h_note") + '</p><div class="row"><span>' + t("h_last") + '</span><span class="sub num">' + (st.last ? esc(dayLabel(st.last.date)) + ", " + t("h_kcal", { k: nf(st.last.health.kcal) }) : t("none")) + "</span></div>";
     if (st.ready.length) { h += '<div class="row"><span>' + t("h_wait") + '</span><span class="sub num">' + st.ready.length + "</span></div>"; }
+    st.grace.forEach(function (d) { h += '<p class="note">' + esc(t("h_grace")) + '</p><button type="button" class="btn ghost press" data-act="hnow" data-d="' + d.date + '">' + t("h_now") + "</button>"; });
     st.held.forEach(function (x) { h += '<p class="note warn">' + esc(t("h_held", { d: dayLabel(x.d.date), n: x.n })) + '</p><button type="button" class="btn ghost press" data-act="hanyway" data-d="' + x.d.date + '">' + t("h_anyway") + "</button>"; });
     st.unsure.forEach(function (d) { h += '<p class="note warn">' + esc(t("h_unsure", { d: dayLabel(d.date) })) + '</p><div class="btns"><button type="button" class="btn ghost press" data-act="harrived" data-d="' + d.date + '">' + t("h_arrived") + '</button><button type="button" class="btn ghost press" data-act="hagain" data-d="' + d.date + '">' + t("h_again") + "</button></div>"; });
     if (healthErr) { h += '<p class="note warn" role="status">' + esc(t("h_err", { m: healthErr })) + "</p>"; }
@@ -464,8 +528,9 @@
       return api(p, "chat/completions", { model: model, messages: [{ role: "user", content: prompt }] }).then(function (j) { var c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return typeof c === "string" ? c : findText(c); });
     });
   }
-  function estimate(id) {
-    var e = loadDay().entries.filter(function (x) { return x.id === id; })[0], provs = ai.slice();
+  function estimate(id, d) {
+    d = d || loadDay();
+    var e = d.entries.filter(function (x) { return x.id === id; })[0], provs = ai.slice();
     if (!e || !provs.length || estimating[id]) { return; }
     estimating[id] = true; delete e.err; softRender();
     var prompt = "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
@@ -476,10 +541,10 @@
         var m = String(txt).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
         if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
         e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
-        e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); saveDay();
+        e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); saveDay(d);
       }).catch(function (err) { errs.push(provs[i].name + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }
-    attempt(0).catch(function (err) { e.err = err.message; LS.set("mt.food." + day.date, day); }).then(function () { delete estimating[id]; softRender(); });
+    attempt(0).catch(function (err) { e.err = err.message; storeDay(d); }).then(function () { delete estimating[id]; softRender(); });
   }
   function testKey(id) {
     var p = ai.filter(function (x) { return x.id === id; })[0]; if (!p) { return; }
@@ -631,7 +696,7 @@
   var renderLater = false;
   function softRender() { var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) { renderLater = true; return; } render(); }
   document.addEventListener("focusout", function () { if (renderLater) { renderLater = false; setTimeout(softRender, 60); } });
-  function go(v) { if (v === view) { return; } view = v; render(); window.scrollTo(0, 0); }
+  function go(v) { if (v === view) { return; } if (v !== "food") { viewDate = ""; } view = v; render(); window.scrollTo(0, 0); }
 
   /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself.
      The new version is downloaded whole, checked and saved first, and only then the page reloads, so the reload never waits on the network. ---------- */

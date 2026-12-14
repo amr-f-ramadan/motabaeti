@@ -137,3 +137,4 @@ body.sheet nav.tabs, body.sheet .fab { display: none; }
 .chev { color: var(--sub); display: flex; }
 [dir="rtl"] .chev svg { transform: scaleX(-1); }
 .mini.ghost { background: var(--pill); color: var(--text); }
+.daynav { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 2px; }
