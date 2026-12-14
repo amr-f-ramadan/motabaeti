@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.7.4";
+  var VERSION = "0.7.5";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -29,7 +29,7 @@
       s_lang: "اللغة", s_mode: "المظهر", m_auto: "مع الجهاز", m_light: "نهاري", m_dark: "ليلي",
       s_theme: "الثيم", th_aurora: "شفق", th_ocean: "محيط", th_sunset: "غروب", th_oasis: "واحة", th_graphite: "جرافيت",
       s_layout: "شكل شاشة اليوم", l_arc: "قوس", l_bar: "شريط",
-      s_week: "أول يوم في الأسبوع", w_auto: "تلقائي", w_sat: "السبت", w_sun: "الأحد", w_mon: "الاتنين", w_note: "التلقائي ماشي مع لغة ومنطقة الموبايل ({loc}): الأسبوع بيبدأ يوم {d}.", w_note_x: "الموبايل ما بلّغش بداية الأسبوع، فالتلقائي بيبدأ يوم {d} حسب لغة التطبيق.",
+      s_week: "أول يوم في الأسبوع", w_auto: "تلقائي", w_sat: "السبت", w_sun: "الأحد", w_mon: "الاتنين", w_note: "التلقائي ماشي مع لغة ومنطقة الموبايل: الأسبوع بيبدأ يوم {d}.", w_note_x: "الموبايل ما بلّغش بداية الأسبوع، فالتلقائي بيبدأ يوم {d} حسب لغة التطبيق.",
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
@@ -44,7 +44,7 @@
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
       macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "مفاتيح AI", ai_key: "المفتاح", ai_intro: "الوجبات المكتوبة بالوصف بتتقدّر بأول مفتاح في القايمة، ولو فشل التطبيق بيجرّب اللي بعده. وصف الوجبة بيتبعت للخدمة اللي بتقدّر، والمفاتيح محفوظة على الجهاز ده بس.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "المفتاح محفوظ.", ai_off_claude: "الصق مفتاح Claude API من حساب Console.", ai_off_gemini: "الصق مفتاح Gemini API بتاعك.",
-      ai_fb: "{f} ما ردّش، فالتقدير ده جه من {m}. السبب اللي رجع:", s_gym: "التمرين", s_gym_sub: "الدروب سيت: {p}% من الوزن الأصلي كل مرة", s_drop: "الدروب سيت", s_drop_note: "كل دروب بينزل النسبة دي من وزن المجموعة الأصلي: الأول بينزل {p}%، التاني {p2}%، وهكذا. ده الاقتراح بس، وتقدر تكتب أي وزن.", s_drop_lbl: "النزلة في كل دروب", s_drop_ex: "مثال من {w} كجم: {list}", ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
+      ai_fb: "{f} ما ردّش، فالتقدير ده جه من {m}. السبب اللي رجع:", ai_resting: "كل الموديلات خلص رصيدها، بجرب الأول تاني", ai_skipped: "موديل اتعدّى عشان الرصيد خلص", s_gym: "التمرين", s_gym_sub: "الدروب سيت: {p}% من الوزن الأصلي كل مرة", s_drop: "الدروب سيت", s_drop_note: "كل دروب بينزل النسبة دي من وزن المجموعة الأصلي: الأول بينزل {p}%، التاني {p2}%، وهكذا. ده الاقتراح بس، وتقدر تكتب أي وزن.", s_drop_lbl: "النزلة في كل دروب", s_drop_ex: "مثال من {w} كجم: {list}", ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
       s_look: "المظهر واللغة", s_look_sub: "اللغة، نهاري وليلي، الثيم، شكل اليوم", s_goals_sub: "السعرات، البروتين، الحرق", s_data: "البيانات والمزامنة", s_data_on: "التطبيق مربوط", s_data_off: "لسه مش مربوط",
       ai_count: "{n} مفتاح", ai_empty: "لسه مفيش مفاتيح. ضيف واحد من تحت.", ai_add: "ضيف مفتاح", ai_name: "الاسم", ai_save: "احفظ وجرّب", ai_try: "جرّب", ai_up: "قدّمه", ai_first: "الأول",
       ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "متوافق مع OpenAI", ai_base: "عنوان الخدمة", ai_model: "اسم الموديل", ai_openai_note: "النوع ده لأي خدمة بتستخدم نفس شكل OpenAI. محتاج عنوان الخدمة واسم الموديل، وبعض الخدمات بتمنع الاتصال من المتصفح.",
@@ -64,7 +64,7 @@
       s_lang: "Language", s_mode: "Appearance", m_auto: "Auto", m_light: "Light", m_dark: "Dark",
       s_theme: "Theme", th_aurora: "Aurora", th_ocean: "Ocean", th_sunset: "Sunset", th_oasis: "Oasis", th_graphite: "Graphite",
       s_layout: "Today screen style", l_arc: "Arc", l_bar: "Bar",
-      s_week: "First day of the week", w_auto: "Auto", w_sat: "Saturday", w_sun: "Sunday", w_mon: "Monday", w_note: "Auto follows the phone's language and region ({loc}): the week starts on {d}.", w_note_x: "The phone did not report a first day, so Auto starts on {d}, following the app language.",
+      s_week: "First day of the week", w_auto: "Auto", w_sat: "Saturday", w_sun: "Sunday", w_mon: "Monday", w_note: "Auto follows the phone's language and region: the week starts on {d}.", w_note_x: "The phone did not report a first day, so Auto starts on {d}, following the app language.",
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
@@ -79,7 +79,7 @@
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
       macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "AI keys", ai_key: "Key", ai_intro: "Free-text meals are estimated with the first key in the list. If it fails, the app tries the next one. The meal text is sent to the service that estimates it, and keys are stored on this device only.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "Key saved.", ai_off_claude: "Paste a Claude API key from your Console account.", ai_off_gemini: "Paste your Gemini API key.",
-      ai_fb: "{f} did not answer, so this estimate came from {m}. The reason it gave:", s_gym: "Training", s_gym_sub: "Drop sets: {p}% of the original weight each time", s_drop: "Drop sets", s_drop_note: "Each drop takes this share off the set's original weight: the first drop {p}%, the second {p2}%, and so on. It is only a suggestion; you can type any weight.", s_drop_lbl: "Drop per step", s_drop_ex: "Example from {w} kg: {list}", ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
+      ai_fb: "{f} did not answer, so this estimate came from {m}. The reason it gave:", ai_resting: "every model is out of quota, trying the first one again", ai_skipped: "models skipped, out of quota", s_gym: "Training", s_gym_sub: "Drop sets: {p}% of the original weight each time", s_drop: "Drop sets", s_drop_note: "Each drop takes this share off the set's original weight: the first drop {p}%, the second {p2}%, and so on. It is only a suggestion; you can type any weight.", s_drop_lbl: "Drop per step", s_drop_ex: "Example from {w} kg: {list}", ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
       s_look: "Appearance and language", s_look_sub: "Language, light and dark, theme, Today style", s_goals_sub: "Calories, protein, burn", s_data: "Data and sync", s_data_on: "The app is linked", s_data_off: "Not linked yet",
       ai_count: "{n} key(s)", ai_empty: "No keys yet. Add one below.", ai_add: "Add a key", ai_name: "Name", ai_save: "Save and test", ai_try: "Test", ai_up: "Move up", ai_first: "first",
       ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "OpenAI-compatible", ai_base: "Service address", ai_model: "Model name", ai_openai_note: "This type is for any service that uses the OpenAI format. It needs the service address and a model name, and some services block calls from a browser.",
@@ -413,9 +413,9 @@
     var prompt = "Transcribe this voice note word for word. The speaker usually talks in Egyptian Arabic and sometimes uses English words. Write the Egyptian Arabic in Arabic letters exactly as it is spoken (do not turn it into Modern Standard Arabic), keep English words in Latin letters, and write numbers as digits. Leave out filler sounds and hesitations (like آآ or ممم), false starts and words repeated by mistake, but keep every food, drink, amount and detail. Reply with the transcript only, with no quotes and no other text. If there is no speech, reply with an empty message.";
     function attempt(i) {
       if (i >= keys.length) { return Promise.reject({ message: errs.join(" / ") }); }
-      return pickModel(keys[i]).then(function (model) {
+      return run(keys[i], function (model) {
         return api(keys[i], "models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "audio/wav", data: b64 } }] }] }).then(findText);
-      }).catch(function (e) { errs.push(keys[i].name + ": " + String((e && e.message) || "network").slice(0, 160)); return attempt(i + 1); });
+      }).then(function (res) { return res.v; }).catch(function (e) { errs.push(keys[i].name + ": " + String((e && e.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }
     attempt(0).then(function (txt) {
       txt = String(txt || "").trim();
@@ -695,7 +695,7 @@
   function anyKey() { return ai.length > 0; }
   function call(url, headers, body) {
     return fetch(url, { method: body ? "POST" : "GET", cache: "no-store", headers: headers, body: body ? JSON.stringify(body) : undefined })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { throw { message: (j.error && (j.error.message || j.error)) || ("HTTP " + r.status) }; } return j; }); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { throw { message: (j.error && (j.error.message || j.error)) || ("HTTP " + r.status), status: r.status, code: String((j.error && (j.error.status || j.error.type)) || ""), detail: j.error && j.error.details ? JSON.stringify(j.error.details).slice(0, 2000) : "" }; } return j; }); });
   }
   function api(p, path, body) {
     if (p.type === "claude") { return call(CLA + path, { "x-api-key": p.key, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body); }
@@ -703,16 +703,58 @@
     return call(String(p.base || "https://api.openai.com/v1").replace(/\/+$/, "") + "/" + path, { "Authorization": "Bearer " + p.key, "Content-Type": "application/json" }, body);
   }
   function rank(n) { var m = n.match(/(\d+)(?:[.-](\d)(?!\d))?/); return m ? parseFloat(m[1] + "." + (m[2] || "0")) : 0; }
-  function pickModel(p) {
-    if (p.model) { return Promise.resolve(p.model); }
-    if (p.auto) { return Promise.resolve(p.auto); }
+  /* every key gets a list of models to try, best first. When a model is out of quota or busy, the request goes to the next model of the same key, then to the next key.
+     A model that ran out of quota rests: until the daily reset (midnight Pacific time, when Google resets free-tier daily quotas) if the error names a daily limit, otherwise for a minute. */
+  function lite(n) { return /lite/.test(n) ? 1 : 0; }
+  function chainOf(p) {
+    if (p.model) { return Promise.resolve([p.model]); }
     if (p.type === "openai") { return Promise.reject({ message: "model name is missing" }); }
-    var fallback = p.type === "claude" ? "claude-haiku-5-5" : "gemini-3.5-flash";
+    if (p.chain && p.chain.length && Date.now() - (p.chainAt || 0) < 864e5) { return Promise.resolve(p.chain); }
+    var fallback = p.type === "claude" ? ["claude-haiku-5-5"] : ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
     var list = p.type === "claude"
       ? api(p, "models?limit=100").then(function (j) { return (j.data || []).map(function (m) { return String(m.id || ""); }).filter(function (n) { return /haiku/.test(n); }); })
-      : api(p, "models?pageSize=200").then(function (j) { return (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); }).filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/lite|image|tts|audio|live|embedding|native/.test(n); }); });
-    return list.then(function (names) { names.sort(function (a, b) { return rank(b) - rank(a) || a.length - b.length; }); return names[0] || fallback; })
-      .catch(function () { return fallback; }).then(function (n) { p.auto = n; saveAi(); return n; });
+      : api(p, "models?pageSize=200").then(function (j) { return (j.models || []).filter(function (m) { return !m.supportedGenerationMethods || m.supportedGenerationMethods.indexOf("generateContent") >= 0; }).map(function (m) { return String(m.name || "").replace(/^models\//, ""); }).filter(function (n) { return /^gemini-[\d.]+-flash/.test(n) && !/image|tts|audio|live|embedding|native/.test(n); }); });
+    return list.then(function (names) {
+      names.sort(function (a, b) { return rank(b) - rank(a) || lite(a) - lite(b) || a.length - b.length; });
+      if (!names.length) { return fallback; }
+      p.chain = names.slice(0, 8); p.chainAt = Date.now(); delete p.auto; saveAi(); return p.chain;
+    }).catch(function () { return fallback; });
+  }
+  function coolKey(p, m) { return p.id + "|" + m; }
+  function cooling() { var c = LS.get("mt.ai.cool", {}), now = Date.now(), out = {}; Object.keys(c).forEach(function (k) { if (c[k] > now) { out[k] = c[k]; } }); return out; }
+  function nextPacificMidnight() {
+    var now = new Date(), f = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour12: false, hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(now);
+    var g = function (k) { return Number((f.filter(function (x) { return x.type === k; })[0] || {}).value) || 0; };
+    var passed = ((g("hour") % 24) * 3600 + g("minute") * 60 + g("second")) * 1000;
+    return now.getTime() + 864e5 - passed + 60000;
+  }
+  function rest(p, m, err) {
+    var c = cooling(), msg = String((err && err.message) || "") + " " + String((err && err.detail) || "");
+    c[coolKey(p, m)] = /per ?day|PerDay|daily/i.test(msg) ? nextPacificMidnight() : Date.now() + 60000;
+    LS.set("mt.ai.cool", c);
+  }
+  function quota(e) { return !!e && (e.status === 429 || /RESOURCE_EXHAUSTED|rate_limit|quota/i.test(String(e.code) + " " + String(e.message))); }
+  function busy(e) { return !!e && (e.status === 503 || e.status === 500 || e.status === 529 || /UNAVAILABLE|overloaded|INTERNAL/i.test(String(e.code) + " " + String(e.message))); }
+  function gone(e) { return !!e && (e.status === 404 || /NOT_FOUND|not_found_error/i.test(String(e.code))); }
+  /* run(p, fn): fn(model) does one request. Resolves { v: answer, model, skipped: ["model: reason", ...] } */
+  function run(p, fn) {
+    return chainOf(p).then(function (names) {
+      var c = cooling(), skipped = [], tried = 0;
+      var order = names.filter(function (m) { return !c[coolKey(p, m)]; });
+      if (!order.length) { order = names.slice(0, 1); skipped.push(t("ai_resting")); }
+      function step(k) {
+        if (k >= order.length) { return Promise.reject({ message: skipped.join(" / ") || "no model" }); }
+        var m = order[k]; tried++;
+        return fn(m).then(function (v) { return { v: v, model: m, skipped: skipped }; }, function (e) {
+          var why = String((e && e.message) || "network").slice(0, 140);
+          if (quota(e)) { rest(p, m, e); skipped.push(m + ": " + why); return step(k + 1); }
+          if (busy(e)) { skipped.push(m + ": " + why); return step(k + 1); }
+          if (gone(e) && !p.model) { p.chain = (p.chain || []).filter(function (x) { return x !== m; }); saveAi(); skipped.push(m + ": " + why); return step(k + 1); }
+          throw { message: (skipped.length ? skipped.join(" / ") + " / " : "") + m + ": " + why };
+        });
+      }
+      return step(0);
+    });
   }
   function findText(o) {
     if (!o || typeof o === "string") { return ""; }
@@ -722,7 +764,7 @@
     return out;
   }
   function ask(p, prompt, img) {
-    return pickModel(p).then(function (model) {
+    return run(p, function (model) {
       if (p.type === "claude") { return api(p, "messages", { model: model, max_tokens: 600, messages: [{ role: "user", content: img ? [{ type: "image", source: { type: "base64", media_type: img.mime, data: img.b64 } }, { type: "text", text: prompt }] : prompt }] }).then(findText); }
       if (p.type === "gemini") { return api(p, "models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: img ? [{ inline_data: { mime_type: img.mime, data: img.b64 } }, { text: prompt }] : [{ text: prompt }] }] }).then(findText); }
       return api(p, "chat/completions", { model: model, messages: [{ role: "user", content: img ? [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: "data:" + img.mime + ";base64," + img.b64 } }] : prompt }] }).then(function (j) { var c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return typeof c === "string" ? c : findText(c); });
@@ -736,13 +778,15 @@
     estimating[id] = true; delete e.err; softRender();
     var img = pics[id] || null, desc = e.named === false ? "" : (e.said || e.name);
     if (!e.said && e.named !== false) { e.said = e.name; }
-    var shape = "Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"title\": \"a short name for the whole meal in Egyptian Arabic, 2 to 5 words, like فطار بيض وبطاطس\", \"items\": [{\"name\": \"the food in Egyptian Arabic\", \"qty\": \"the amount in Egyptian Arabic, like 4 بيضات or طبق صغير or 150 جرام\", \"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number}], \"assumptions\": \"one short sentence in Egyptian Arabic naming the sizes you assumed\"}. Make one item per separate food or drink the person had (each egg dish, bread, cheese, drink and so on is its own item; oil or sugar used in a food belongs to that food). Ignore filler words, hesitations and repeated words in the description.";
+    var en = S.lang === "en", LN = en ? "English" : "Egyptian Arabic";
+    var shape = "Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"title\": \"a short name for the whole meal in " + LN + ", 2 to 5 words, like " + (en ? "Eggs and potato breakfast" : "فطار بيض وبطاطس") + "\", \"items\": [{\"name\": \"the food in " + LN + "\", \"qty\": \"the amount in " + LN + ", like " + (en ? "4 eggs or a small plate or 150 g" : "4 بيضات or طبق صغير or 150 جرام") + "\", \"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number}], \"assumptions\": \"one short sentence in " + LN + " naming the sizes you assumed\"}. Write every text field in " + LN + " even if the person wrote or spoke another language. Make one item per separate food or drink the person had (each egg dish, bread, cheese, drink and so on is its own item; oil or sugar used in a food belongs to that food). Ignore filler words, hesitations and repeated words in the description.";
     var prompt = img ? "You estimate nutrition for one meal shown in the attached photo. The person ate what is in the photo" + (desc ? " and described it (in Egyptian Arabic or English) like this: " + desc + ". Trust the description for anything the photo cannot show, such as hidden ingredients, oil, sugar or how much of the plate they ate." : ".") + " Use typical Egyptian home or restaurant portions to judge sizes. " + shape
       : "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English, often spoken and transcribed. Use typical Egyptian home or restaurant portions when sizes are not given. " + shape + " Meal: " + desc;
     var errs = [];
     function attempt(i) {
       if (i >= provs.length) { return Promise.reject({ message: errs.join(" / ") }); }
-      return ask(provs[i], prompt, img).then(function (txt) {
+      return ask(provs[i], prompt, img).then(function (res) {
+        var txt = res.v; res.skipped.forEach(function (x) { errs.push(provs[i].name + " " + x); });
         var m = String(txt).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
         var its = o && Array.isArray(o.items) ? o.items.filter(function (q) { return q && q.name && has(Number(q.kcal)); }).slice(0, 20).map(function (q) {
           return { n: String(q.name).slice(0, 60), q: String(q.qty || "").slice(0, 40), k: r1(Number(q.kcal)), p: r1(Number(q.protein_g) || 0), c: r1(Number(q.carbs_g) || 0), f: r1(Number(q.fat_g) || 0) };
@@ -750,15 +794,15 @@
         if (!its.length && !(o && has(Number(o.kcal)))) { throw { message: "no numbers in the reply" }; }
         if (its.length) { e.items = its; sumItems(e); } else { delete e.items; e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0); }
         var ttl = o.title || o.name; if (ttl) { e.name = String(ttl).slice(0, 120); } delete e.named; delete e.said;
-        e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); if (errs.length) { e.fb = errs.join(" / ").slice(0, 300); } else { delete e.fb; } saveDay(d);
+        e.est = provs[i].name + " (" + res.model + ")"; e.note = String(o.assumptions || "").slice(0, 240); if (errs.length) { e.fb = errs.join(" / ").slice(0, 300); } else { delete e.fb; } saveDay(d);
       }).catch(function (err) { errs.push(provs[i].name + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }
     attempt(0).then(function () { delete pics[id]; }).catch(function (err) { e.err = err.message; storeDay(d); }).then(function () { delete estimating[id]; softRender(); });
   }
   function testKey(id) {
     var p = ai.filter(function (x) { return x.id === id; })[0]; if (!p) { return; }
-    aiMsg[id] = { cls: "", key: "ai_testing" }; delete p.auto; render();
-    ask(p, "Reply with the single word: ok").then(function () { aiMsg[id] = { cls: "ok", key: "ai_ok", vars: { m: p.model || p.auto || "" } }; })
+    aiMsg[id] = { cls: "", key: "ai_testing" }; delete p.auto; delete p.chain; delete p.chainAt; render();
+    ask(p, "Reply with the single word: ok").then(function (res) { aiMsg[id] = { cls: "ok", key: "ai_ok", vars: { m: res.model + (res.skipped.length ? " (" + res.skipped.length + " " + t("ai_skipped") + ")" : "") } }; })
       .catch(function (e) { aiMsg[id] = { cls: "warn", key: "ai_fail", vars: { m: String((e && e.message) || "network").slice(0, 200) } }; }).then(render);
   }
   function aiView() {

@@ -11,7 +11,7 @@ window.MTGym = function (A) {
       g_last: "آخر تمرين", g_nolast: "لسه ما سجلتش تمارين هنا. أول تمرين تخلصه هيظهر بأرقامه.", g_min: "{n} دقيقة", g_sets_n: "{n} مجموعة", g_vol: "حجم {n} كجم",
       g_lib: "مكتبة التمارين", g_lib_sub: "{n} تمرين بالعربي والإنجليزي", g_plans: "خططي", g_plans_sub: "اعمل وعدّل وامسح الخطط",
       g_day_n: "يوم {n}", g_ex_of: "{d}، تمرين {i} من {n}", g_close: "اقفل التمرين", g_reps: "العدات", g_kg: "الوزن كجم", g_set_done: "خلصت المجموعة {n}", g_set_reps: "عدات المجموعة {n}", g_set_kg: "وزن المجموعة {n}",
-      g_addset: "زوّد مجموعة", g_rmset: "شيل مجموعة", g_rmdrop: "شيل دروب", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
+      g_addset: "زوّد مجموعة", g_rmset: "شيل مجموعة", g_in_en: "بالإنجليزي", g_in_de: "بالألماني", g_rmdrop: "شيل دروب", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
       g_lasttime: "المرة اللي فاتت", g_never: "أول مرة تعمل التمرين ده", g_vs_best: "الحجم مقارنة بأعلى مرة", g_addex: "زوّد تمرين", g_rmex: "شيل التمرين ده", g_watch: "شوف الحركة", g_novideo: "فيديو الحركة لسه ما اتضافش.",
       g_done_h: "خلصت التمرين", g_dur: "المدة", g_sets: "المجموعات", g_volume: "الحجم", g_save: "احفظ التمرين", g_back_live: "ارجع للتمرين", g_discard: "الغي التمرين من غير حفظ", g_sure: "دوس تاني للتأكيد", g_nosets: "مفيش مجموعات متسجلة لسه.", g_hw: "اكتبه في Health", g_ss: "سوبر سيت", g_ss_link: "سوبر سيت مع اللي بعدها", g_ss_now: "سوبر سيت: {n}", g_ss_note: "مفيش راحة بين تمارين السوبر سيت. الراحة بعد آخر تمرين فيه.", g_ss_next: "بعدها على طول: {n}", g_drop: "دروب", g_add_drop: "زوّد دروب سيت للمجموعة {n}", g_rm_drop: "شيل الدروب", g_drops_t: "دروب في آخر مجموعة", g_drop_reps: "عدّات الدروب {n}", g_drop_kg: "وزن الدروب {n}", g_drop_done: "خلّص الدروب {n}", g_hw_note: "سيبه مقفول لو الساعة سجّلت التمرين، عشان ميتكتبش مرتين.", g_h_wait: "مستني يتبعت لـ Health", g_h_queued: "اتبعت لـ Health", g_h_unsure: "مش متأكد إنه وصل Health. بص في Health الأول.", g_h_arrived: "وصل خلاص", g_h_again: "ابعته تاني",
       g_search: "دوّر على تمرين", g_all: "الكل", g_pick_for: "اختار تمرين لـ {d}", g_results: "{n} تمرين", g_none: "مفيش تمارين بالبحث ده.",
@@ -30,7 +30,7 @@ window.MTGym = function (A) {
       g_last: "Last workout", g_nolast: "No workouts logged here yet. Your first finished workout will show up with its numbers.", g_min: "{n} min", g_sets_n: "{n} sets", g_vol: "volume {n} kg",
       g_lib: "Exercise library", g_lib_sub: "{n} exercises in Arabic and English", g_plans: "My plans", g_plans_sub: "Make, edit and delete plans",
       g_day_n: "Day {n}", g_ex_of: "{d}, exercise {i} of {n}", g_close: "Close workout", g_reps: "Reps", g_kg: "Weight kg", g_set_done: "Set {n} done", g_set_reps: "Reps for set {n}", g_set_kg: "Weight for set {n}",
-      g_addset: "Add a set", g_rmset: "Remove set", g_rmdrop: "Remove drop", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
+      g_addset: "Add a set", g_rmset: "Remove set", g_in_en: "In English", g_in_de: "In German", g_rmdrop: "Remove drop", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
       g_lasttime: "Last time", g_never: "First time doing this one", g_vs_best: "Volume compared with your best", g_addex: "Add exercise", g_rmex: "Remove this exercise", g_watch: "Watch how", g_novideo: "No demo video added yet.",
       g_done_h: "Workout finished", g_dur: "Duration", g_sets: "Sets", g_volume: "Volume", g_save: "Save workout", g_back_live: "Back to the workout", g_discard: "Discard workout without saving", g_sure: "Tap again to confirm", g_nosets: "No sets logged yet.", g_hw: "Write it to Health", g_ss: "Superset", g_ss_link: "Superset with the next one", g_ss_now: "Superset: {n}", g_ss_note: "No rest between superset exercises. Rest comes after the last one.", g_ss_next: "Straight after: {n}", g_drop: "Drop", g_add_drop: "Add a drop set to set {n}", g_rm_drop: "Remove drop", g_drops_t: "Drops on the last set", g_drop_reps: "Drop {n} reps", g_drop_kg: "Drop {n} weight", g_drop_done: "Finish drop {n}", g_hw_note: "Leave it off if your watch recorded the workout, so it is not logged twice.", g_h_wait: "Waiting to go to Health", g_h_queued: "Sent to Health", g_h_unsure: "Not sure it reached Health. Check Health first.", g_h_arrived: "It arrived", g_h_again: "Send it again",
       g_search: "Search exercises", g_all: "All", g_pick_for: "Pick an exercise for {d}", g_results: "{n} exercises", g_none: "No exercises match.",
@@ -77,6 +77,12 @@ window.MTGym = function (A) {
   }
   function ex(id) { return (lib && lib.by[id]) || null; }
   function exName(id) { var x = ex(id); return x ? (S().lang === "ar" ? x.ar : x.en) : id; }
+  /* plan and day names: an optional name for the other language (name_en / name_ar) is used when the app is in that language */
+  function nm(o) { if (!o) { return ""; } var l = S().lang; return (l === "en" && o.name_en) || (l === "ar" && o.name_ar) || o.name || ""; }
+  /* renaming changes the name for the language the app is in now; the other language keeps its own name */
+  function setNm(o, v) { v = v.slice(0, 60); if (S().lang === "en" && o.name_en) { o.name_en = v; } else if (S().lang === "ar" && o.name_ar) { o.name_ar = v; } else { o.name = v; } }
+  function dayOfIds(pid, did) { var p = plan(pid); return p ? dayOf(p, did) : null; }
+  function liveDay(w) { return nm(dayOfIds(w.plan, w.day)) || (S().lang === "en" && w.dayNameEn) || w.dayName || ""; }
   function exAlt(id) { var x = ex(id); return x ? (S().lang === "ar" ? x.en : x.ar) : ""; }
   function plan(id) { return plans.plans.filter(function (p) { return p.id === id; })[0] || null; }
   function activePlan() { return plan(plans.active) || null; }
@@ -166,21 +172,21 @@ window.MTGym = function (A) {
     var h = A.head(dateStr, t("tab_gym")), body = "";
     if (live) {
       var done = 0; live.items.forEach(function (i) { i.sets.forEach(function (s) { if (s.done) { done++; } }); });
-      body += '<section class="card hero g"><p class="note">' + t("g_running") + "</p><h2>" + esc(live.dayName) + '</h2><p class="sub">' + esc(t("g_started", { t: clock(live.start), n: done })) + '</p><button type="button" class="btn press" data-act="g-resume">' + svg("play", 18, 2.2) + "&nbsp;" + t("g_resume") + "</button></section>";
+      body += '<section class="card hero g"><p class="note">' + t("g_running") + "</p><h2>" + esc(liveDay(live)) + '</h2><p class="sub">' + esc(t("g_started", { t: clock(live.start), n: done })) + '</p><button type="button" class="btn press" data-act="g-resume">' + svg("play", 18, 2.2) + "&nbsp;" + t("g_resume") + "</button></section>";
     } else if (!plans.plans.length) {
       body += '<section class="card hero g"><h2>' + t("g_noplan_h") + '</h2><p class="sub">' + t("g_noplan_p") + '</p><button type="button" class="btn press" data-act="g-newplan">' + t("g_newplan") + "</button></section>";
     } else if (!activePlan()) {
-      body += '<section class="card hero g"><h2>' + t("g_pickplan") + '</h2><ul class="list first">' + plans.plans.map(function (p) { return '<li><button type="button" class="rowbtn press" data-act="g-activate" data-id="' + p.id + '"><strong>' + esc(p.name) + '</strong><span class="note">' + t("g_days_n", { n: p.days.length }) + "</span></button></li>"; }).join("") + "</ul></section>";
+      body += '<section class="card hero g"><h2>' + t("g_pickplan") + '</h2><ul class="list first">' + plans.plans.map(function (p) { return '<li><button type="button" class="rowbtn press" data-act="g-activate" data-id="' + p.id + '"><strong>' + esc(nm(p)) + '</strong><span class="note">' + t("g_days_n", { n: p.days.length }) + "</span></button></li>"; }).join("") + "</ul></section>";
     } else {
       var p = activePlan(), d = nextDay(p);
-      var chips = p.days.length > 1 ? '<div class="chips" role="group">' + p.days.map(function (x) { return '<button type="button" class="chipb press" data-act="g-pickday" data-id="' + x.id + '" aria-pressed="' + (d && x.id === d.id) + '">' + esc(x.name) + "</button>"; }).join("") + "</div>" : "";
+      var chips = p.days.length > 1 ? '<div class="chips" role="group">' + p.days.map(function (x) { return '<button type="button" class="chipb press" data-act="g-pickday" data-id="' + x.id + '" aria-pressed="' + (d && x.id === d.id) + '">' + esc(nm(x)) + "</button>"; }).join("") + "</div>" : "";
       var items = d && d.items.length ? '<ul class="list first">' + d.items.map(function (it, k) { return '<li class="row"><span>' + (it.link || (k > 0 && d.items[k - 1].link) ? '<span class="ssi" title="' + esc(t("g_ss")) + '">' + svg("link", 14, 2.4) + "</span> " : "") + esc(exName(it.ex)) + '</span><span class="note num">' + target(it) + "</span></li>"; }).join("") + "</ul>" : '<p class="sub">' + t("g_noitems") + "</p>";
-      body += '<section class="card hero g"><p class="note">' + esc(t("g_today")) + sep() + esc(p.name) + "</p><h2>" + esc(d ? d.name : "") + "</h2>" + chips + items + '<button type="button" class="btn press" data-act="g-start" data-id="' + (d ? d.id : "") + '"' + (d && d.items.length ? "" : " disabled") + ">" + svg("play", 18, 2.2) + "&nbsp;" + t("g_start") + "</button></section>";
+      body += '<section class="card hero g"><p class="note">' + esc(t("g_today")) + sep() + esc(nm(p)) + "</p><h2>" + esc(nm(d)) + "</h2>" + chips + items + '<button type="button" class="btn press" data-act="g-start" data-id="' + (d ? d.id : "") + '"' + (d && d.items.length ? "" : " disabled") + ">" + svg("play", 18, 2.2) + "&nbsp;" + t("g_start") + "</button></section>";
     }
     var ls = sess[sess.length - 1];
     if (ls) {
       var sets = 0, v = 0; ls.items.forEach(function (i) { sets += i.sets.length; v += vol(i.sets); });
-      body += '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("g_last") + '</h2><span class="note">' + esc(new Date(ls.start).toLocaleDateString(A.locale(), { weekday: "short", day: "numeric", month: "short" })) + "</span></div><p><strong>" + esc(ls.dayName) + '</strong></p><p class="note num">' + [t("g_min", { n: Math.max(1, Math.round((ls.end - ls.start) / 60000)) }), t("g_sets_n", { n: sets }), t("g_vol", { n: nf(v) })].join(sep()) + "</p>" + hLine(ls) + "</section>";
+      body += '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("g_last") + '</h2><span class="note">' + esc(new Date(ls.start).toLocaleDateString(A.locale(), { weekday: "short", day: "numeric", month: "short" })) + "</span></div><p><strong>" + esc(liveDay(ls)) + '</strong></p><p class="note num">' + [t("g_min", { n: Math.max(1, Math.round((ls.end - ls.start) / 60000)) }), t("g_sets_n", { n: sets }), t("g_vol", { n: nf(v) })].join(sep()) + "</p>" + hLine(ls) + "</section>";
     } else {
       body += '<section class="card g"><h2>' + t("g_last") + '</h2><p class="sub">' + t("g_nolast") + "</p></section>";
     }
@@ -192,7 +198,7 @@ window.MTGym = function (A) {
     if (!live) { return mainView(); }
     loadLib();
     var n = live.items.length, cur = Math.min(live.cur, n - 1), it = live.items[cur];
-    var h = A.head(t("g_ex_of", { d: live.dayName, i: cur + 1, n: n }), it ? exName(it.ex) : "", '<button type="button" class="circ g press" aria-label="' + t("g_close") + '" data-act="g-leave">' + svg("x", 20, 2.4) + "</button>");
+    var h = A.head(t("g_ex_of", { d: liveDay(live), i: cur + 1, n: n }), it ? exName(it.ex) : "", '<button type="button" class="circ g press" aria-label="' + t("g_close") + '" data-act="g-leave">' + svg("x", 20, 2.4) + "</button>");
     var chips = '<div class="chips" role="group">' + live.items.map(function (x, i) {
       var all = x.sets.length && x.sets.every(function (s) { return s.done; });
       var inSS = x.link || (i > 0 && live.items[i - 1].link);
@@ -200,7 +206,7 @@ window.MTGym = function (A) {
     }).join("") + "</div>";
     if (!it) { return h + chips; }
     var x = ex(it.ex), last = lastSets(it.ex), unit = S().lang === "ar" ? "كجم" : "kg";
-    var top = '<p class="note">' + esc(exAlt(it.ex)) + (x && x.video ? ' <a class="lnk" href="' + esc(x.video) + '" target="_blank" rel="noopener">' + svg("video", 16, 2) + " " + t("g_watch") + "</a>" : "") + "</p>";
+    var top = '<p class="note">' + (x && x.video ? ' <a class="lnk" href="' + esc(x.video) + '" target="_blank" rel="noopener">' + svg("video", 16, 2) + " " + t("g_watch") + "</a>" : "") + "</p>";
     var g = grp(live.items, cur), ssb = "";
     if (g.b > g.a) {
       var names = []; for (var gi = g.a; gi <= g.b; gi++) { names.push(gi === cur ? "<strong>" + esc(exName(live.items[gi].ex)) + "</strong>" : esc(exName(live.items[gi].ex))); }
@@ -245,7 +251,7 @@ window.MTGym = function (A) {
     if (!live) { return mainView(); }
     var sets = 0, v = 0; live.items.forEach(function (i) { i.sets.forEach(function (s) { if (s.done) { sets++; v += (Number(s.reps) || 0) * (Number(s.kg) || 0) + vol((s.drops || []).filter(function (q) { return q.done; })); } }); });
     var mins = Math.max(1, Math.round((Date.now() - live.start) / 60000));
-    var h = A.head(live.dayName, t("g_done_h"));
+    var h = A.head(liveDay(live), t("g_done_h"));
     return h + '<section class="card hero g"><div class="row"><span class="note">' + t("g_dur") + '</span><strong class="num">' + t("g_min", { n: mins }) + '</strong></div><div class="row"><span class="note">' + t("g_sets") + '</span><strong class="num">' + sets + '</strong></div><div class="row"><span class="note">' + t("g_volume") + '</span><strong class="num">' + nf(v) + " " + (S().lang === "ar" ? "كجم" : "kg") + "</strong></div>" + (sets ? "" : '<p class="note warn">' + t("g_nosets") + "</p>") + "</section>" +
       '<section class="card g"><div class="row"><span><strong>' + t("g_hw") + '</strong><br><span class="note">' + t("g_hw_note") + '</span></span><button type="button" class="ck press" data-act="g-hw" role="switch" aria-checked="' + hWant + '" aria-pressed="' + hWant + '" aria-label="' + esc(t("g_hw")) + '">' + svg("check", 22, 2.6) + "</button></div></section>" +
       '<button type="button" class="btn press" data-act="g-save"' + (sets ? "" : " disabled") + ">" + t("g_save") + "</button>" +
@@ -264,7 +270,7 @@ window.MTGym = function (A) {
     });
     if (!hits.length) { return '<p class="sub">' + t("g_none") + "</p>"; }
     return '<p class="note">' + t("g_results", { n: hits.length }) + '</p><ul class="list first">' + hits.map(function (x) {
-      return '<li><button type="button" class="rowbtn press" data-act="g-ex" data-id="' + x.id + '"><span><strong>' + esc(S().lang === "ar" ? x.ar : x.en) + '</strong><br><span class="note">' + esc(S().lang === "ar" ? x.en : x.ar) + sep() + esc(lbl(x.m)) + sep() + esc(lbl(x.eq)) + "</span></span>" + (pickFor ? '<span class="gi add">' + svg("plus", 18, 2.4) + "</span>" : '<span class="chev">' + svg("back", 18, 2.4) + "</span>") + "</button></li>";
+      return '<li><button type="button" class="rowbtn press" data-act="g-ex" data-id="' + x.id + '"><span><strong>' + esc(S().lang === "ar" ? x.ar : x.en) + '</strong><br><span class="note">' + esc(lbl(x.m)) + sep() + esc(lbl(x.eq)) + "</span></span>" + (pickFor ? '<span class="gi add">' + svg("plus", 18, 2.4) + "</span>" : '<span class="chev">' + svg("back", 18, 2.4) + "</span>") + "</button></li>";
     }).join("") + "</ul>";
   }
   function libView() {
@@ -279,9 +285,9 @@ window.MTGym = function (A) {
   function exView() {
     loadLib();
     var x = ex(exId);
-    var h = A.head(x ? (S().lang === "ar" ? x.en : x.ar) : "", x ? (S().lang === "ar" ? x.ar : x.en) : "", back("gym-lib"));
+    var h = A.head(t("g_lib"), x ? exName(x.id) : "", back("gym-lib"));
     if (!x) { return h; }
-    return h + '<section class="card g"><div class="row"><span class="note">' + t("g_primary") + "</span><strong>" + esc(lbl(x.m)) + "</strong></div>" + (x.m2 && x.m2.length ? '<div class="row"><span class="note">' + t("g_secondary") + "</span><span>" + esc(x.m2.map(lbl).join(sep())) + "</span></div>" : "") + '<div class="row"><span class="note">' + t("g_equip") + "</span><strong>" + esc(lbl(x.eq)) + "</strong></div>" + (x.de ? '<div class="row"><span class="note">Deutsch</span><span dir="ltr">' + esc(x.de) + "</span></div>" : "") + "</section>" +
+    return h + '<section class="card g"><div class="row"><span class="note">' + t("g_primary") + "</span><strong>" + esc(lbl(x.m)) + "</strong></div>" + (x.m2 && x.m2.length ? '<div class="row"><span class="note">' + t("g_secondary") + "</span><span>" + esc(x.m2.map(lbl).join(sep())) + "</span></div>" : "") + '<div class="row"><span class="note">' + t("g_equip") + "</span><strong>" + esc(lbl(x.eq)) + "</strong></div>" + (S().lang === "ar" ? '<div class="row"><span class="note">' + t("g_in_en") + '</span><span dir="ltr">' + esc(x.en) + "</span></div>" : "") + (x.de ? '<div class="row"><span class="note">' + t("g_in_de") + '</span><span dir="ltr">' + esc(x.de) + "</span></div>" : "") + "</section>" +
       (x.video ? '<a class="btn press" href="' + esc(x.video) + '" target="_blank" rel="noopener">' + svg("video", 20, 2) + "&nbsp;" + t("g_watch") + "</a>" : '<section class="card g"><p class="note">' + t("g_novideo") + "</p></section>") +
       (pickFor ? '<button type="button" class="btn press" data-act="g-pick" data-id="' + x.id + '">' + t("g_addex") + "</button>" : "");
   }
@@ -289,24 +295,24 @@ window.MTGym = function (A) {
   function plansView() {
     var h = A.head(t("tab_gym"), t("g_plans"), back("gym"));
     var list = plans.plans.length ? '<ul class="list first">' + plans.plans.map(function (p) {
-      return '<li><button type="button" class="rowbtn press" data-act="g-plan" data-id="' + p.id + '"><span><strong>' + esc(p.name) + "</strong>" + (p.id === plans.active ? ' <span class="tag">' + t("g_active") + "</span>" : "") + '<br><span class="note">' + t("g_days_n", { n: p.days.length }) + (p.by ? sep() + esc(t("g_from", { p: p.by })) : "") + '</span></span><span class="chev">' + svg("back", 18, 2.4) + "</span></button></li>";
+      return '<li><button type="button" class="rowbtn press" data-act="g-plan" data-id="' + p.id + '"><span><strong>' + esc(nm(p)) + "</strong>" + (p.id === plans.active ? ' <span class="tag">' + t("g_active") + "</span>" : "") + '<br><span class="note">' + t("g_days_n", { n: p.days.length }) + (p.by ? sep() + esc(t("g_from", { p: p.by })) : "") + '</span></span><span class="chev">' + svg("back", 18, 2.4) + "</span></button></li>";
     }).join("") + "</ul>" : '<p class="sub">' + t("g_noplan_p") + "</p>";
     return h + '<section class="card g">' + list + '</section><button type="button" class="btn press" data-act="g-newplan">' + svg("plus", 20, 2.4) + "&nbsp;" + t("g_newplan") + "</button>";
   }
   function planView() {
     var p = plan(editPlan); if (!p) { return plansView(); }
-    var h = A.head(t("g_plans"), p.name, back("gym-plans"));
+    var h = A.head(t("g_plans"), nm(p), back("gym-plans"));
     var days = p.days.length ? '<ul class="list first">' + p.days.map(function (d, i) {
-      return '<li class="row"><button type="button" class="rowbtn press" data-act="g-day" data-id="' + d.id + '"><span><strong>' + esc(d.name) + '</strong><br><span class="note">' + t("g_ex_n", { n: d.items.length }) + '</span></span><span class="chev">' + svg("back", 18, 2.4) + '</span></button><span class="side2"><button type="button" class="x press" aria-label="' + t("g_up") + '" data-act="g-dayup" data-i="' + i + '"' + (i ? "" : " disabled") + ">" + svg("up", 18, 2.4) + '</button><button type="button" class="x press" aria-label="' + t("g_down") + '" data-act="g-daydown" data-i="' + i + '"' + (i < p.days.length - 1 ? "" : " disabled") + ">" + svg("down", 18, 2.4) + "</button></span></li>";
+      return '<li class="row"><button type="button" class="rowbtn press" data-act="g-day" data-id="' + d.id + '"><span><strong>' + esc(nm(d)) + '</strong><br><span class="note">' + t("g_ex_n", { n: d.items.length }) + '</span></span><span class="chev">' + svg("back", 18, 2.4) + '</span></button><span class="side2"><button type="button" class="x press" aria-label="' + t("g_up") + '" data-act="g-dayup" data-i="' + i + '"' + (i ? "" : " disabled") + ">" + svg("up", 18, 2.4) + '</button><button type="button" class="x press" aria-label="' + t("g_down") + '" data-act="g-daydown" data-i="' + i + '"' + (i < p.days.length - 1 ? "" : " disabled") + ">" + svg("down", 18, 2.4) + "</button></span></li>";
     }).join("") + "</ul>" : "";
-    return h + '<section class="card g"><label class="note" for="g-pname">' + t("g_pname") + '</label><input class="field" id="g-pname" value="' + esc(p.name) + '" maxlength="60">' + (p.id === plans.active ? '<p class="note ok">' + t("g_isactive") + "</p>" : '<button type="button" class="btn ghost press" data-act="g-activate" data-id="' + p.id + '">' + t("g_setactive") + "</button>") + "</section>" +
+    return h + '<section class="card g"><label class="note" for="g-pname">' + t("g_pname") + '</label><input class="field" id="g-pname" value="' + esc(nm(p)) + '" maxlength="60">' + (p.id === plans.active ? '<p class="note ok">' + t("g_isactive") + "</p>" : '<button type="button" class="btn ghost press" data-act="g-activate" data-id="' + p.id + '">' + t("g_setactive") + "</button>") + "</section>" +
       '<section class="card g">' + days + '<button type="button" class="btn ghost press" data-act="g-addday">' + svg("plus", 20, 2.4) + "&nbsp;" + t("g_addday") + "</button></section>" +
       '<div class="btns"><button type="button" class="btn ghost press" data-act="g-dupplan">' + t("g_dupplan") + '</button><button type="button" class="btn ghost press warnb" data-act="g-delplan">' + (sure === "delplan" ? t("g_sure") : t("g_delplan")) + "</button></div>";
   }
   function dayView() {
     var p = plan(editPlan), d = dayOf(p, editDay); if (!d) { return planView(); }
     loadLib();
-    var h = A.head(p.name, d.name, back("gym-plan"));
+    var h = A.head(nm(p), nm(d), back("gym-plan"));
     var items = d.items.length ? '<ul class="list first ditems">' + d.items.map(function (it, i) {
       var rest = RESTS.map(function (s) { return '<option value="' + s + '"' + (Number(it.rest) === s ? " selected" : "") + ">" + t("g_sec", { n: s }) + "</option>"; }).join("");
       return '<li><div class="row"><strong>' + esc(exName(it.ex)) + '</strong><span class="side2"><button type="button" class="x press" aria-label="' + t("g_up") + '" data-act="g-up" data-i="' + i + '"' + (i ? "" : " disabled") + ">" + svg("up", 18, 2.4) + '</button><button type="button" class="x press" aria-label="' + t("g_down") + '" data-act="g-down" data-i="' + i + '"' + (i < d.items.length - 1 ? "" : " disabled") + ">" + svg("down", 18, 2.4) + '</button><button type="button" class="x press" aria-label="' + t("g_remove") + '" data-act="g-rm" data-i="' + i + '">' + svg("trash", 18, 2) + "</button></span></div>" +
@@ -317,7 +323,7 @@ window.MTGym = function (A) {
         '<div class="ed2"><div><span class="note">' + t("g_drops_t") + '</span><div class="step"><button type="button" class="x press" aria-label="−" data-act="g-dropm" data-i="' + i + '">' + svg("minus", 16, 2.6) + '</button><strong class="num">' + (it.drops || 0) + '</strong><button type="button" class="x press" aria-label="+" data-act="g-dropp" data-i="' + i + '">' + svg("plus", 16, 2.6) + "</button></div></div>" +
         (i < d.items.length - 1 ? '<button type="button" class="mini ghost press sst" data-act="g-plink" data-i="' + i + '" aria-pressed="' + !!it.link + '">' + svg("link", 14, 2.4) + " " + t("g_ss_link") + "</button>" : "") + "</div></li>";
     }).join("") + "</ul>" : '<p class="sub">' + t("g_noitems") + "</p>";
-    return h + '<section class="card g"><label class="note" for="g-dname">' + t("g_dname") + '</label><input class="field" id="g-dname" value="' + esc(d.name) + '" maxlength="60"></section>' +
+    return h + '<section class="card g"><label class="note" for="g-dname">' + t("g_dname") + '</label><input class="field" id="g-dname" value="' + esc(nm(d)) + '" maxlength="60"></section>' +
       '<section class="card g">' + items + '<button type="button" class="btn ghost press" data-act="g-addex">' + svg("plus", 20, 2.4) + "&nbsp;" + t("g_addex") + "</button></section>" +
       '<button type="button" class="btn ghost press warnb" data-act="g-delday">' + (sure === "delday" ? t("g_sure") : t("g_delday")) + "</button>";
   }
@@ -331,7 +337,7 @@ window.MTGym = function (A) {
 
   /* ---------- actions ---------- */
   function startDay(p, d) {
-    live = { id: "w" + new Date().toISOString().replace(/\D/g, "").slice(0, 14), plan: p.id, planName: p.name, day: d.id, dayName: d.name, start: Date.now(), cur: 0, rest: 0,
+    live = { id: "w" + new Date().toISOString().replace(/\D/g, "").slice(0, 14), plan: p.id, planName: p.name, day: d.id, dayName: d.name, dayNameEn: d.name_en || "", start: Date.now(), cur: 0, rest: 0,
       items: d.items.map(function (it) { var s = []; for (var i = 0; i < Math.max(1, it.sets || 1); i++) { s.push({ reps: null, kg: null, done: false }); } if (it.drops > 0) { s[s.length - 1].drops = []; for (var j = 0; j < Math.min(3, it.drops); j++) { s[s.length - 1].drops.push({ reps: null, kg: null, done: false }); } } return { ex: it.ex, reps: it.reps || "", kg: it.kg == null ? null : it.kg, rest: it.rest || 90, link: !!it.link, sets: s }; }) };
     pickDay = null; saveLive();
   }
@@ -446,14 +452,14 @@ window.MTGym = function (A) {
       case "g-backlive": A.go("gym-live"); return true;
       case "g-discard": if (sure !== "discard") { sure = "discard"; break; } sure = ""; live = null; saveLive(); A.go("gym"); return true;
       case "g-save":
-        var out = { id: live.id, plan: live.plan, planName: live.planName, day: live.day, dayName: live.dayName, start: live.start, end: Date.now(),
+        var out = { id: live.id, plan: live.plan, planName: live.planName, day: live.day, dayName: live.dayName, dayNameEn: live.dayNameEn || "", start: live.start, end: Date.now(),
           items: live.items.map(function (x) { var o = { ex: x.ex, sets: x.sets.filter(function (z) { return z.done; }).map(function (z) { var r = { reps: z.reps, kg: z.kg }, dz = (z.drops || []).filter(function (q) { return q.done; }).map(function (q) { return { reps: q.reps, kg: q.kg }; }); if (dz.length) { r.drops = dz; } return r; }) }; if (x.link) { o.link = true; } return o; }).filter(function (x) { return x.sets.length; }) };
         if (!out.items.length) { return true; }
         if (hWant) { out.health = { state: "wait" }; }
         sess.push(out); saveSessions(); pushSession(out); live = null; saveLive(); A.go("gym"); if (out.health) { A.pushHealth(); } return true;
       case "g-addex":
-        if (view() === "gym-live") { readSetInputs(); saveLive(); pickFor = { kind: "live", label: live.dayName }; libBack = "gym-live"; }
-        else if (d) { pickFor = { kind: "day", label: d.name }; libBack = "gym-day"; }
+        if (view() === "gym-live") { readSetInputs(); saveLive(); pickFor = { kind: "live", label: liveDay(live) }; libBack = "gym-live"; }
+        else if (d) { pickFor = { kind: "day", label: nm(d) }; libBack = "gym-day"; }
         q = ""; A.go("gym-lib"); return true;
       case "g-fm": fGroup = id || ""; break;
       case "g-fe": fEquip = id || ""; break;
@@ -464,7 +470,7 @@ window.MTGym = function (A) {
       case "g-day": editDay = id; A.go("gym-day"); return true;
       case "g-addday": if (p) { var nd = { id: uid("d"), name: t("g_newday_name", { n: p.days.length + 1 }), items: [] }; p.days.push(nd); savePlans(); editDay = nd.id; A.go("gym-day"); } return true;
       case "g-dayup": case "g-daydown": if (p) { var j = a === "g-dayup" ? i - 1 : i + 1; if (j >= 0 && j < p.days.length) { var tmp = p.days[i]; p.days[i] = p.days[j]; p.days[j] = tmp; savePlans(); } } break;
-      case "g-dupplan": if (p) { var cp = JSON.parse(JSON.stringify(p)); cp.id = uid("p"); cp.name = t("g_copy", { n: p.name }); delete cp.by; cp.days.forEach(function (x) { x.id = uid("d"); }); plans.plans.push(cp); savePlans(); editPlan = cp.id; } break;
+      case "g-dupplan": if (p) { var cp = JSON.parse(JSON.stringify(p)); cp.id = uid("p"); cp.name = t("g_copy", { n: nm(p) }); delete cp.by; delete cp.name_en; delete cp.name_ar; cp.days.forEach(function (x) { x.id = uid("d"); }); plans.plans.push(cp); savePlans(); editPlan = cp.id; } break;
       case "g-delplan":
         if (sure !== "delplan") { sure = "delplan"; break; }
         sure = ""; plans.plans = plans.plans.filter(function (x) { return x.id !== editPlan; }); if (plans.active === editPlan) { plans.active = plans.plans.length ? plans.plans[0].id : null; } savePlans(); A.go("gym-plans"); return true;
@@ -503,8 +509,8 @@ window.MTGym = function (A) {
   function change(e) {
     var el = e.target; if (!el) { return false; }
     var p = plan(editPlan), d = dayOf(p, editDay);
-    if (el.id === "g-pname" && p) { var v = el.value.trim(); if (v) { p.name = v.slice(0, 60); savePlans(); } return true; }
-    if (el.id === "g-dname" && d) { var w = el.value.trim(); if (w) { d.name = w.slice(0, 60); savePlans(); } return true; }
+    if (el.id === "g-pname" && p) { var v = el.value.trim(); if (v) { setNm(p, v); savePlans(); } return true; }
+    if (el.id === "g-dname" && d) { var w = el.value.trim(); if (w) { setNm(d, w); savePlans(); } return true; }
     if (el.hasAttribute && el.hasAttribute("data-gitem") && d) {
       var it = d.items[Number(el.getAttribute("data-gitem"))], k = el.getAttribute("data-k"); if (!it) { return true; }
       if (k === "reps") { it.reps = el.value.trim().slice(0, 12); }
