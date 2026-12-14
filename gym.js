@@ -11,7 +11,7 @@ window.MTGym = function (A) {
       g_last: "آخر تمرين", g_nolast: "لسه ما سجلتش تمارين هنا. أول تمرين تخلصه هيظهر بأرقامه.", g_min: "{n} دقيقة", g_sets_n: "{n} مجموعة", g_vol: "حجم {n} كجم",
       g_lib: "مكتبة التمارين", g_lib_sub: "{n} تمرين بالعربي والإنجليزي", g_plans: "خططي", g_plans_sub: "اعمل وعدّل وامسح الخطط",
       g_day_n: "يوم {n}", g_ex_of: "{d}، تمرين {i} من {n}", g_close: "اقفل التمرين", g_reps: "العدات", g_kg: "الوزن كجم", g_set_done: "خلصت المجموعة {n}", g_set_reps: "عدات المجموعة {n}", g_set_kg: "وزن المجموعة {n}",
-      g_addset: "زوّد مجموعة", g_rmset: "شيل مجموعة", g_in_en: "بالإنجليزي", g_in_de: "بالألماني", g_rmdrop: "شيل دروب", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
+      g_addset: "زوّد مجموعة", g_rmset: "شيل مجموعة", g_k: "{n} سعر اتحرقوا في التمرين (من الساعة)", g_k_part: "{n} سعر لحد دلوقتي، الرقم هيتأكد بعد ساعة من آخر التمرين", g_k_wait: "السعرات هتظهر هنا بعد المزامنة الجاية", g_k_none: "مفيش سعرات متسجلة من الساعة في وقت التمرين ده، غالبًا ماكنتش لابسها", g_k_miss: "السعرات مش متاحة: المزامنة ما حصلتش في خلال 24 ساعة من التمرين", g_in_en: "بالإنجليزي", g_in_de: "بالألماني", g_rmdrop: "شيل دروب", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
       g_lasttime: "المرة اللي فاتت", g_never: "أول مرة تعمل التمرين ده", g_vs_best: "الحجم مقارنة بأعلى مرة", g_addex: "زوّد تمرين", g_rmex: "شيل التمرين ده", g_watch: "شوف الحركة", g_novideo: "فيديو الحركة لسه ما اتضافش.",
       g_done_h: "خلصت التمرين", g_dur: "المدة", g_sets: "المجموعات", g_volume: "الحجم", g_save: "احفظ التمرين", g_back_live: "ارجع للتمرين", g_discard: "الغي التمرين من غير حفظ", g_sure: "دوس تاني للتأكيد", g_nosets: "مفيش مجموعات متسجلة لسه.", g_hw: "اكتبه في Health", g_ss: "سوبر سيت", g_ss_link: "سوبر سيت مع اللي بعدها", g_ss_now: "سوبر سيت: {n}", g_ss_note: "مفيش راحة بين تمارين السوبر سيت. الراحة بعد آخر تمرين فيه.", g_ss_next: "بعدها على طول: {n}", g_drop: "دروب", g_add_drop: "زوّد دروب سيت للمجموعة {n}", g_rm_drop: "شيل الدروب", g_drops_t: "دروب في آخر مجموعة", g_drop_reps: "عدّات الدروب {n}", g_drop_kg: "وزن الدروب {n}", g_drop_done: "خلّص الدروب {n}", g_hw_note: "سيبه مقفول لو الساعة سجّلت التمرين، عشان ميتكتبش مرتين.", g_h_wait: "مستني يتبعت لـ Health", g_h_queued: "اتبعت لـ Health", g_h_unsure: "مش متأكد إنه وصل Health. بص في Health الأول.", g_h_arrived: "وصل خلاص", g_h_again: "ابعته تاني",
       g_search: "دوّر على تمرين", g_all: "الكل", g_pick_for: "اختار تمرين لـ {d}", g_results: "{n} تمرين", g_none: "مفيش تمارين بالبحث ده.",
@@ -30,7 +30,7 @@ window.MTGym = function (A) {
       g_last: "Last workout", g_nolast: "No workouts logged here yet. Your first finished workout will show up with its numbers.", g_min: "{n} min", g_sets_n: "{n} sets", g_vol: "volume {n} kg",
       g_lib: "Exercise library", g_lib_sub: "{n} exercises in Arabic and English", g_plans: "My plans", g_plans_sub: "Make, edit and delete plans",
       g_day_n: "Day {n}", g_ex_of: "{d}, exercise {i} of {n}", g_close: "Close workout", g_reps: "Reps", g_kg: "Weight kg", g_set_done: "Set {n} done", g_set_reps: "Reps for set {n}", g_set_kg: "Weight for set {n}",
-      g_addset: "Add a set", g_rmset: "Remove set", g_in_en: "In English", g_in_de: "In German", g_rmdrop: "Remove drop", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
+      g_addset: "Add a set", g_rmset: "Remove set", g_k: "{n} kcal burned during the workout (from the watch)", g_k_part: "{n} kcal so far, final an hour after the workout ends", g_k_wait: "Calories show up here after the next sync", g_k_none: "No calories were recorded by the watch during this workout, you were probably not wearing it", g_k_miss: "Calories unavailable: no sync within 24 hours of the workout", g_in_en: "In English", g_in_de: "In German", g_rmdrop: "Remove drop", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
       g_lasttime: "Last time", g_never: "First time doing this one", g_vs_best: "Volume compared with your best", g_addex: "Add exercise", g_rmex: "Remove this exercise", g_watch: "Watch how", g_novideo: "No demo video added yet.",
       g_done_h: "Workout finished", g_dur: "Duration", g_sets: "Sets", g_volume: "Volume", g_save: "Save workout", g_back_live: "Back to the workout", g_discard: "Discard workout without saving", g_sure: "Tap again to confirm", g_nosets: "No sets logged yet.", g_hw: "Write it to Health", g_ss: "Superset", g_ss_link: "Superset with the next one", g_ss_now: "Superset: {n}", g_ss_note: "No rest between superset exercises. Rest comes after the last one.", g_ss_next: "Straight after: {n}", g_drop: "Drop", g_add_drop: "Add a drop set to set {n}", g_rm_drop: "Remove drop", g_drops_t: "Drops on the last set", g_drop_reps: "Drop {n} reps", g_drop_kg: "Drop {n} weight", g_drop_done: "Finish drop {n}", g_hw_note: "Leave it off if your watch recorded the workout, so it is not logged twice.", g_h_wait: "Waiting to go to Health", g_h_queued: "Sent to Health", g_h_unsure: "Not sure it reached Health. Check Health first.", g_h_arrived: "It arrived", g_h_again: "Send it again",
       g_search: "Search exercises", g_all: "All", g_pick_for: "Pick an exercise for {d}", g_results: "{n} exercises", g_none: "No exercises match.",
@@ -48,6 +48,7 @@ window.MTGym = function (A) {
     book: '<path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/>',
     up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', minus: '<path d="M5 12h14"/>', trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
     link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>', drop: '<path d="M12 4v14M6 12l6 6 6-6"/>',
+    flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 9 11.5 6 12 3z"/>',
     video: '<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>'
   };
   var GROUPS = [["chest", ["Chest"]], ["back", ["Back", "Lats", "LowerBack", "Traps"]], ["shoulders", ["Shoulders", "FrontDelts", "RearDelts"]], ["biceps", ["Biceps", "Forearms"]], ["triceps", ["Triceps"]], ["legs", ["Quadriceps", "Hamstrings", "Glutes", "Calves"]], ["core", ["Core", "UpperAbs", "LowerAbs", "Obliques"]], ["full", ["FullBody"]]];
@@ -98,6 +99,30 @@ window.MTGym = function (A) {
   function target(it) { return '<span dir="ltr">' + esc(it.sets + " × " + (it.reps || "")) + "</span>" + (it.kg ? sep() + '<span dir="ltr">' + esc(it.kg) + "</span> " + kgU() : "") + (it.drops ? sep() + t("g_drop") + ' <span dir="ltr">×' + it.drops + "</span>" : ""); }
   function clock(ms) { var d = new Date(ms); return (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); }
 
+  /* calories of a workout = the Active Energy the phone recorded minute by minute between its start and end (from the Apple Watch, or the phone itself).
+     The sync file carries the last 24 hours grouped by minute; the number is final once the sync ran an hour after the workout ended. */
+  function kLine(s) {
+    if (s.kcal == null) { return s.kcalMiss ? '<p class="note">' + t("g_k_miss") + "</p>" : (s.end && Date.now() - s.end < 864e5 ? '<p class="note">' + t("g_k_wait") + "</p>" : ""); }
+    if (s.kcalNone) { return '<p class="note warn">' + t("g_k_none") + "</p>"; }
+    return '<p class="note num">' + svg("flame", 15, 2) + "&nbsp;" + t(s.kcalFinal ? "g_k" : "g_k_part", { n: nf(s.kcal) }) + "</p>";
+  }
+  function onMinutes(mins, fileAt) {
+    if (!mins || !mins.length || !fileAt) { return; }
+    var from = fileAt - 864e5 + 60000, changed = false;
+    sess.forEach(function (s) {
+      if (!s.start || !s.end || s.kcalFinal || s.kcalMiss) { return; }
+      if (s.end > fileAt) { return; }
+      if (s.start < from) { if (s.kcal == null) { s.kcalMiss = true; changed = true; pushSession(s); } return; }
+      var a = Math.floor(s.start / 60000) * 60000, sum = 0, n = 0;
+      mins.forEach(function (m) { if (m.t >= a && m.t < s.end) { sum += m.k; n++; } });
+      var fin = fileAt - s.end >= 3600000, k = Math.round(sum);
+      if (!fin && (!n || sum < 1)) { return; }
+      if (s.kcal === k && !!s.kcalFinal === fin) { return; }
+      s.kcal = k; s.kcalAt = fileAt; if (fin) { s.kcalFinal = true; } if (!n || sum < 1) { s.kcalNone = fin; } else { delete s.kcalNone; }
+      changed = true; pushSession(s);
+    });
+    if (changed) { saveSessions(); A.softRender(); }
+  }
   function hLine(s) {
     var st = s.health && s.health.state; if (!st) { return ""; }
     if (st === "unsure") { return '<p class="note warn">' + t("g_h_unsure") + '</p><div class="minis"><button type="button" class="btn ghost press" data-act="g-hok" data-id="' + s.id + '">' + t("g_h_arrived") + '</button><button type="button" class="btn ghost press" data-act="g-hagain" data-id="' + s.id + '">' + t("g_h_again") + "</button></div>"; }
@@ -186,7 +211,7 @@ window.MTGym = function (A) {
     var ls = sess[sess.length - 1];
     if (ls) {
       var sets = 0, v = 0; ls.items.forEach(function (i) { sets += i.sets.length; v += vol(i.sets); });
-      body += '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("g_last") + '</h2><span class="note">' + esc(new Date(ls.start).toLocaleDateString(A.locale(), { weekday: "short", day: "numeric", month: "short" })) + "</span></div><p><strong>" + esc(liveDay(ls)) + '</strong></p><p class="note num">' + [t("g_min", { n: Math.max(1, Math.round((ls.end - ls.start) / 60000)) }), t("g_sets_n", { n: sets }), t("g_vol", { n: nf(v) })].join(sep()) + "</p>" + hLine(ls) + "</section>";
+      body += '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("g_last") + '</h2><span class="note">' + esc(new Date(ls.start).toLocaleDateString(A.locale(), { weekday: "short", day: "numeric", month: "short" })) + "</span></div><p><strong>" + esc(liveDay(ls)) + '</strong></p><p class="note num">' + [t("g_min", { n: Math.max(1, Math.round((ls.end - ls.start) / 60000)) }), t("g_sets_n", { n: sets }), t("g_vol", { n: nf(v) })].join(sep()) + "</p>" + kLine(ls) + hLine(ls) + "</section>";
     } else {
       body += '<section class="card g"><h2>' + t("g_last") + '</h2><p class="sub">' + t("g_nolast") + "</p></section>";
     }
@@ -521,5 +546,5 @@ window.MTGym = function (A) {
     return false;
   }
 
-  return { hList: hList, hSet: hSet, strings: STR, icons: ICONS, render: render, act: act, input: input, change: change, sync: sync, isView: function (v) { return v === "gym" || v.indexOf("gym-") === 0; } };
+  return { onMinutes: onMinutes, hList: hList, hSet: hSet, strings: STR, icons: ICONS, render: render, act: act, input: input, change: change, sync: sync, isView: function (v) { return v === "gym" || v.indexOf("gym-") === 0; } };
 };

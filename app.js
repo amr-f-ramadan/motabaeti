@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.7.5";
+  var VERSION = "0.7.6";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -158,8 +158,28 @@
     });
   }
   function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
+  /* a sync file holds one block per metric: "metric=<name> values=<one per line> samples=<one date per line>" */
+  function metricBlock(txt, name) {
+    var parts = String(txt).split("successfully downloaded")[0].split(/metric=/);
+    for (var i = 1; i < parts.length; i++) { var nm = parts[i].match(/^(\S+)/); if (nm && nm[1] === name) { return parts[i]; } }
+    return null;
+  }
+  function minuteStamp(s) {
+    var d = dayDate(s), m = String(s).split(" at ")[1]; if (!d || !m) { return null; }
+    var tm = m.match(/(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?\s*([AaPp]\.?\s?[Mm]\.?)?/); if (!tm) { return null; }
+    var h = Number(tm[1]); if (tm[3]) { var pm = /p/i.test(tm[3]); h = h % 12 + (pm ? 12 : 0); }
+    d.setHours(h, Number(tm[2]), 0, 0); return d.getTime();
+  }
+  function parseMinutes(txt) {
+    var b = metricBlock(txt, "active_min"), m = b && b.match(/values=([\s\S]*?)\s*samples=([\s\S]*)$/);
+    if (!m) { return []; }
+    var vals = m[1].trim().split(/\r?\n/), dates = m[2].trim().split(/\r?\n/), out = [];
+    vals.forEach(function (v, i) { var k = Number(String(v).trim()), ts = minuteStamp(dates[i] || ""); if (ts != null && isFinite(k)) { out.push({ t: ts, k: k }); } });
+    return out;
+  }
   function parseDaily(txt) {
-    var m = String(txt).split("successfully downloaded")[0].match(/values=([\s\S]*?)\s*samples=([\s\S]*)$/);
+    var blk = /metric=/.test(txt) ? metricBlock(txt, "active_kcal") : String(txt);
+    var m = blk && String(blk).split("successfully downloaded")[0].match(/values=([\s\S]*?)\s*samples=([\s\S]*)$/);
     if (!m) { return null; }
     var vals = m[1].trim().split(/\r?\n/).map(function (x) { return Number(x.trim()); });
     var dates = m[2].trim().split(/\r?\n/).map(function (x) { return x.trim().split(" at ")[0]; });
@@ -222,6 +242,7 @@
       return gh("daily/" + last, { raw: true }).then(function (r) { if (!r.ok) { throw { message: "HTTP " + r.status }; } return r.text(); }).then(function (txt) {
         var rows = parseDaily(txt);
         if (rows && rows.length) { data = { file: last, rows: rows, at: Date.now() }; LS.set("mt.daily", data); }
+        var ft = fileTime(last); if (G && G.onMinutes && ft) { G.onMinutes(parseMinutes(txt), ft.getTime()); }
       });
     }).then(function () { syncState = "ok"; syncErr = ""; }).catch(function (e) {
       syncState = "err"; syncErr = e && e.auth ? "auth" : "net";
