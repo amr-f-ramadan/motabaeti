@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.5.0";
+  var VERSION = "0.5.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -32,7 +32,7 @@
       s_goal: "هدف الحرق النشط في اليوم", s_link: "الربط ببياناتك", repo_lbl: "مستودع البيانات", keep_note: "لو الموبايل عرض يحفظ المفتاح في كلمات السر ووافقت، هيعرض يملاه لوحده لو مسحت التطبيق ورجعته.", token_ph: "مفتاح الوصول", save: "احفظ", clear: "امسح",
       link_on: "التطبيق مربوط. المفتاح محفوظ على الجهاز ده بس.", link_off: "الصق مفتاح الوصول بتاع مستودع البيانات. بيتحفظ على الجهاز ده بس.",
       s_sync: "المزامنة مع Health", last_file: "آخر ملف من الساعة", none: "مفيش",
-      d_prev: "اليوم اللي قبله", d_next: "اليوم اللي بعده", d_today: "ارجع للنهارده", f_day: "اللي اتسجل في اليوم ده", f_empty_day: "مفيش أكل متسجل في اليوم ده.",
+      cal_open: "اختار اليوم", cal_prev: "الشهر اللي قبله", cal_next: "الشهر اللي بعده", cal_has: "فيه أكل متسجل", cal_hold: "واقف مستني تقدير", f_day: "اللي اتسجل في اليوم ده", f_empty_day: "مفيش أكل متسجل في اليوم ده.",
       h_sent_note: "اليوم ده اتبعت لـ Health ({k} سعر). التعديل هنا مش هيوصل هناك.", h_grace_note: "هيتبعت لـ Health النهارده بعد 12 الضهر. كمّل اللي ناقص قبلها.", h_hold_note: "اليوم واقف ومش هيتبعت لـ Health لحد ما الوجبات اللي من غير تقدير تتقدّر أو تتمسح.", h_grace: "امبارح مستني لبعد 12 الضهر عشان تلحق تكمّله", h_now: "ابعته دلوقتي",
       h_title: "الأكل في Health", h_note: "لما اليوم يخلص، مجموعه بيتبعت لـ Health مرة واحدة: سعرات وبروتين وكارب ودهون. بيتكتب مع أول مزامنة من الأيقونة بعد كده.", h_last: "آخر يوم اتبعت", h_wait: "أيام مستنية دورها", h_kcal: "{k} سعر",
       h_held: "{d}: فيه {n} وجبة من غير تقدير، فاليوم واقف.", h_anyway: "ابعت من غيرهم", h_unsure: "{d}: الإرسال اتقطع ومش معروف وصل ولا لأ. بص في Health الأول.", h_again: "ابعت تاني", h_arrived: "وصل، سيبه", h_err: "آخر محاولة ما اتبعتش: {m}",
@@ -66,7 +66,7 @@
       s_goal: "Daily active burn goal", s_link: "Link to your data", repo_lbl: "Data repository", keep_note: "If the phone offers to save the key in Passwords and you accept, it can fill it in again after you delete and re-add the app.", token_ph: "Access key", save: "Save", clear: "Remove",
       link_on: "The app is linked. The key is stored on this device only.", link_off: "Paste the access key for your data repository. It is stored on this device only.",
       s_sync: "Sync with Health", last_file: "Latest file from the watch", none: "None",
-      d_prev: "Previous day", d_next: "Next day", d_today: "Back to today", f_day: "Logged on this day", f_empty_day: "Nothing logged on this day.",
+      cal_open: "Choose the day", cal_prev: "Previous month", cal_next: "Next month", cal_has: "Food logged", cal_hold: "On hold, waiting for an estimate", f_day: "Logged on this day", f_empty_day: "Nothing logged on this day.",
       h_sent_note: "This day was sent to Health ({k} kcal). Changes made here will not reach it.", h_grace_note: "It goes to Health today after 12 noon. Add what is missing before then.", h_hold_note: "This day is on hold and will not go to Health until the meals without an estimate are estimated or removed.", h_grace: "Yesterday waits until after 12 noon so you can complete it", h_now: "Send it now",
       h_title: "Food in Health", h_note: "When a day ends its totals go to Health once: energy, protein, carbs and fat. They are written on the next sync from the icon.", h_last: "Last day sent", h_wait: "Days waiting their turn", h_kcal: "{k} kcal",
       h_held: "{d}: {n} meal(s) have no estimate, so the day is on hold.", h_anyway: "Send without them", h_unsure: "{d}: sending was interrupted and it is unknown whether it arrived. Check Health first.", h_again: "Send again", h_arrived: "It arrived, leave it", h_err: "Last attempt was not sent: {m}",
@@ -111,7 +111,8 @@
     plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
     back: '<path d="M9 5l7 7-7 7"/>', cloud: '<path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.2A3.4 3.4 0 0 1 17 18z"/>',
-    alert: '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>'
+    alert: '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
   };
   function svg(n, size, sw) {
     return '<svg aria-hidden="true" width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + "</svg>";
@@ -340,7 +341,8 @@
   function foodView() {
     var cd = curDay(), past = cd.date !== todayKey();
     var dateStr = new Date(cd.date + "T12:00:00").toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
-    var h = head(dateStr, t("tab_food"));
+    var chip = '<button type="button" class="chip g press' + (past ? " on" : "") + '" data-act="calopen" aria-haspopup="dialog" aria-label="' + t("cal_open") + '">' + svg("cal", 17, 2) + "<span>" + (past ? esc(new Date(cd.date + "T12:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" })) : t("today")) + "</span></button>";
+    var h = head(dateStr, t("tab_food"), token() ? chip : "");
     if (!token()) { return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="set-data">' + t("open_settings") + "</button></section>"; }
     var tabs = '<div class="seg c3" role="group">' + [["text", t("f_text")], ["grams", t("f_grams")], ["meals", t("f_meals")]].map(function (o) { return '<button type="button" class="press" data-act="fmode" data-val="' + o[0] + '" aria-pressed="' + (foodMode === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
     var body;
@@ -352,7 +354,6 @@
       var ms = meals.items || [];
       body = '<section class="card g"><h2>' + t("f_meals") + "</h2>" + (ms.length ? '<ul class="list">' + ms.map(function (m, i) { return '<li class="row"><button type="button" class="rowbtn press" data-act="logmeal" data-i="' + i + '"><span>' + esc(m.name) + '</span><span class="note num">' + nf(m.kcal) + " " + t("kcal") + ", " + r1(m.p) + " " + t("g") + '</span></button><button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmmeal" data-i="' + i + '">' + svg("x", 18, 2.4) + "</button></li>"; }).join("") + "</ul>" : '<p class="sub">' + t("f_nomeals") + "</p>") + "</section>";
     }
-    var nav = '<div class="daynav"><button type="button" class="mini ghost press" data-act="dprev">' + t("d_prev") + "</button>" + (past ? '<button type="button" class="mini ghost press" data-act="dnext">' + t("d_next") + '</button><button type="button" class="mini press" data-act="dtoday">' + t("d_today") + "</button>" : "") + "</div>";
     var st = "";
     if (past) {
       var tot = dayTotals(cd);
@@ -360,15 +361,54 @@
       else if (!cd.health && tot.pending && !cd.sendAnyway) { st = t("h_hold_note"); }
       else if (!cd.health && tot.n && !graceOver(cd)) { st = t("h_grace_note"); }
     }
-    return h + nav + (st ? '<p class="note warn" style="padding:0 6px">' + esc(st) + "</p>" : "") + tabs + (foodMsg ? '<p class="note ok" role="status" style="padding:0 6px">' + esc(foodMsg) + "</p>" : "") + body + logHtml(cd);
+    return h + (st ? '<p class="note warn" style="padding:0 6px">' + esc(st) + "</p>" : "") + tabs + (foodMsg ? '<p class="note ok" role="status" style="padding:0 6px">' + esc(foodMsg) + "</p>" : "") + body + logHtml(cd) + calHtml();
   }
+  /* ---------- calendar: choose the day the food tab shows ---------- */
+  var calOpen = false, calMonth = "", calStill = false;
+  function monthMarks(ym) {
+    var m = {}, today = todayKey();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || "";
+        if (k.indexOf("mt.food." + ym) !== 0) { continue; }
+        var d = LS.get(k, null); if (!d || !d.entries || !d.entries.length) { continue; }
+        m[d.date] = (d.date < today && !d.health && !d.sendAnyway && dayTotals(d).pending) ? "hold" : "has";
+      }
+    } catch (e) {}
+    return m;
+  }
+  function calHtml() {
+    if (!calOpen) { return ""; }
+    var today = todayKey(), sel = curDay().date, ym = calMonth || sel.slice(0, 7);
+    var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1, first = new Date(y, mo, 1, 12), n = new Date(y, mo + 1, 0).getDate();
+    var start = S.lang === "ar" ? 6 : 1; /* the week starts on Saturday in Arabic and on Monday in English */
+    var lead = (first.getDay() - start + 7) % 7, marks = monthMarks(ym), i, wk = "", cells = "", any = { has: 0, hold: 0 };
+    for (i = 0; i < 7; i++) { wk += "<span>" + new Date(2023, 0, 1 + ((start + i) % 7), 12).toLocaleDateString(locale(), { weekday: "narrow" }) + "</span>"; }
+    for (i = 0; i < lead; i++) { cells += "<span></span>"; }
+    for (i = 1; i <= n; i++) {
+      var k = ym + "-" + pad(i), mk = marks[k]; if (mk) { any[mk]++; }
+      cells += '<button type="button" class="cday press' + (k === sel ? " sel" : "") + (k === today ? " tod" : "") + '" data-act="calpick" data-d="' + k + '"' + (k > today ? " disabled" : "") + ' aria-pressed="' + (k === sel) + '" aria-label="' + esc(new Date(k + "T12:00:00").toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })) + (mk ? ", " + t(mk === "hold" ? "cal_hold" : "cal_has") : "") + '">' + nf(i) + (mk ? '<i class="dot' + (mk === "hold" ? " hold" : "") + '"></i>' : "") + "</button>";
+    }
+    var legend = (any.has || any.hold) ? '<p class="legend">' + (any.has ? '<span><i class="dot"></i>' + t("cal_has") + "</span>" : "") + (any.hold ? '<span><i class="dot hold"></i>' + t("cal_hold") + "</span>" : "") + "</p>" : "";
+    var still = calStill ? ' style="animation:none"' : "";
+    return '<div class="scrim" data-act="calclose"' + still + '></div><section class="cal g"' + still + ' role="dialog" aria-modal="true" aria-label="' + t("cal_open") + '">' +
+      '<div class="calhead"><button type="button" class="circ press flip" data-act="calprev" aria-label="' + t("cal_prev") + '">' + svg("back", 20, 2.4) + '</button><h2 aria-live="polite">' + esc(first.toLocaleDateString(locale(), { month: "long", year: "numeric" })) + '</h2><button type="button" class="circ press flop" data-act="calnext" aria-label="' + t("cal_next") + '"' + (ym >= today.slice(0, 7) ? " disabled" : "") + ">" + svg("back", 20, 2.4) + "</button></div>" +
+      '<div class="wk" aria-hidden="true">' + wk + '</div><div class="grid">' + cells + "</div>" + legend +
+      (sel !== today || ym !== today.slice(0, 7) ? '<button type="button" class="btn ghost press" data-act="calpick" data-d="' + today + '">' + t("today") + "</button>" : "") + "</section>";
+  }
+  function calFocus() { var f = document.querySelector(calOpen ? ".cal .cday.sel:not(:disabled), .cal .cday.tod" : '[data-act="calopen"]'); if (f && f.focus) { f.focus(); } }
   function addEntry(x) { var d = curDay(); x.id = "e" + Date.now() + Math.floor(Math.random() * 1000); x.t = (d.date === todayKey() ? new Date() : new Date(d.date + "T12:00:00")).toISOString(); d.entries.push(x); saveDay(d); return x.id; }
   function foodAct(act, el) {
     foodMsg = "";
     if (act === "fmode") { foodMode = el.getAttribute("data-val"); pick = -1; }
-    else if (act === "dprev" || act === "dnext" || act === "dtoday") {
-      viewDate = act === "dtoday" ? "" : shiftKey(curDay().date, act === "dprev" ? -1 : 1); pick = -1;
-      if (viewDate && viewDate < todayKey()) { pullDay(viewDate); }
+    else if (act === "calopen") { calOpen = true; calMonth = curDay().date.slice(0, 7); render(); calFocus(); return true; }
+    else if (act === "calclose") { calOpen = false; render(); calFocus(); return true; }
+    else if (act === "calprev" || act === "calnext") { var cm = new Date(+calMonth.slice(0, 4), +calMonth.slice(5, 7) - 1 + (act === "calprev" ? -1 : 1), 1, 12); calMonth = dkey(cm).slice(0, 7); calStill = true; render(); calStill = false; var nb = document.querySelector('[data-act="' + act + '"]:not(:disabled)') || document.querySelector('[data-act="calprev"]'); if (nb) { nb.focus(); } return true; }
+    else if (act === "calpick") {
+      var pd = el.getAttribute("data-d"); if (pd > todayKey()) { return true; }
+      viewDate = pd === todayKey() ? "" : pd; calOpen = false; pick = -1;
+      if (viewDate) { pullDay(viewDate); }
+      render(); calFocus(); window.scrollTo(0, 0); return true;
     }
     else if (act === "logtext") {
       var txt = ($("ftext").value || "").trim(); if (!txt) { return; }
@@ -694,9 +734,10 @@
     renderTabs();
   }
   var renderLater = false;
-  function softRender() { var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) { renderLater = true; return; } render(); }
+  function softRender() { var a = document.activeElement; if (calOpen || (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"))) { renderLater = true; return; } render(); }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && calOpen) { calOpen = false; render(); calFocus(); } });
   document.addEventListener("focusout", function () { if (renderLater) { renderLater = false; setTimeout(softRender, 60); } });
-  function go(v) { if (v === view) { return; } if (v !== "food") { viewDate = ""; } view = v; render(); window.scrollTo(0, 0); }
+  function go(v) { if (v === view) { return; } if (v !== "food") { viewDate = ""; } calOpen = false; view = v; render(); window.scrollTo(0, 0); }
 
   /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself.
      The new version is downloaded whole, checked and saved first, and only then the page reloads, so the reload never waits on the network. ---------- */
