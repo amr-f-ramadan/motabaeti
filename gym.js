@@ -210,12 +210,12 @@ window.MTGym = function (A) {
       var ph = setPh(it, i);
       var drops = (s.drops || []).map(function (dq, j) {
         var dp = dropPh(it, i, j);
-        return '<div class="srow drop' + (dq.done ? " ok" : "") + '"><button type="button" class="dx press" data-act="g-rmdrop" data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(t("g_rm_drop")) + '">' + svg("drop", 16, 2.4) + '</button><input class="field num" id="g-dr-' + i + "-" + j + '" data-gset="' + i + '" inputmode="numeric" aria-label="' + esc(t("g_drop_reps", { n: j + 1 })) + '" placeholder="' + esc(dp.reps == null ? "" : dp.reps) + '" value="' + esc(dq.reps == null ? "" : dq.reps) + '"><input class="field num" id="g-dk-' + i + "-" + j + '" data-gset="' + i + '" inputmode="decimal" aria-label="' + esc(t("g_drop_kg", { n: j + 1 })) + '" placeholder="' + esc(dp.kg == null ? "" : dp.kg) + '" value="' + esc(dq.kg == null ? "" : dq.kg) + '"><button type="button" class="ck press" data-act="g-ddone" data-i="' + i + '" data-j="' + j + '" aria-pressed="' + !!dq.done + '" aria-label="' + esc(t("g_drop_done", { n: j + 1 })) + '">' + svg("check", 20, 2.6) + "</button></div>";
+        return '<div class="srow drop' + (dq.done ? " ok" : "") + '"><button type="button" class="dx press" data-act="g-rmdrop" data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(t("g_rm_drop")) + '">' + svg("drop", 16, 2.4) + '</button><input class="field num" id="g-dk-' + i + "-" + j + '" data-gset="' + i + '" inputmode="decimal" aria-label="' + esc(t("g_drop_kg", { n: j + 1 })) + '" placeholder="' + esc(dp.kg == null ? "" : dp.kg) + '" value="' + esc(dq.kg == null ? "" : dq.kg) + '"><input class="field num" id="g-dr-' + i + "-" + j + '" data-gset="' + i + '" inputmode="numeric" aria-label="' + esc(t("g_drop_reps", { n: j + 1 })) + '" placeholder="' + esc(dp.reps == null ? "" : dp.reps) + '" value="' + esc(dq.reps == null ? "" : dq.reps) + '"><button type="button" class="ck press" data-act="g-ddone" data-i="' + i + '" data-j="' + j + '" aria-pressed="' + !!dq.done + '" aria-label="' + esc(t("g_drop_done", { n: j + 1 })) + '">' + svg("check", 20, 2.6) + "</button></div>";
       }).join("");
 
-      return '<div class="srow' + (s.done ? " ok" : "") + '"><span class="num sn">' + (i + 1) + '</span><input class="field num" id="g-r-' + i + '" data-gset="' + i + '" data-k="reps" inputmode="numeric" aria-label="' + esc(t("g_set_reps", { n: i + 1 })) + '" placeholder="' + esc(ph.reps == null ? "" : ph.reps) + '" value="' + esc(s.reps == null ? "" : s.reps) + '"><input class="field num" id="g-k-' + i + '" data-gset="' + i + '" data-k="kg" inputmode="decimal" aria-label="' + esc(t("g_set_kg", { n: i + 1 })) + '" placeholder="' + esc(ph.kg == null ? "" : ph.kg) + '" value="' + esc(s.kg == null ? "" : s.kg) + '"><button type="button" class="ck press" data-act="g-done" data-i="' + i + '" aria-pressed="' + !!s.done + '" aria-label="' + esc(t("g_set_done", { n: i + 1 })) + '">' + svg("check", 22, 2.6) + "</button></div>" + drops;
+      return '<div class="srow' + (s.done ? " ok" : "") + '"><span class="num sn">' + (i + 1) + '</span><input class="field num" id="g-k-' + i + '" data-gset="' + i + '" data-k="kg" inputmode="decimal" aria-label="' + esc(t("g_set_kg", { n: i + 1 })) + '" placeholder="' + esc(ph.kg == null ? "" : ph.kg) + '" value="' + esc(s.kg == null ? "" : s.kg) + '"><input class="field num" id="g-r-' + i + '" data-gset="' + i + '" data-k="reps" inputmode="numeric" aria-label="' + esc(t("g_set_reps", { n: i + 1 })) + '" placeholder="' + esc(ph.reps == null ? "" : ph.reps) + '" value="' + esc(s.reps == null ? "" : s.reps) + '"><button type="button" class="ck press" data-act="g-done" data-i="' + i + '" aria-pressed="' + !!s.done + '" aria-label="' + esc(t("g_set_done", { n: i + 1 })) + '">' + svg("check", 22, 2.6) + "</button></div>" + drops;
     }).join("");
-    var sets = '<section class="card g sets"><div class="srow hd" aria-hidden="true"><span></span><span>' + t("g_reps") + "</span><span>" + t("g_kg") + "</span><span></span></div>" + rows + '<div class="btns3"><button type="button" class="btn sm ghost press" data-act="g-addset">' + t("g_addset") + '</button><button type="button" class="btn sm ghost press" data-act="g-drop" data-i="' + dropTarget(it) + '"' + (it.sets.length ? "" : " disabled") + ' aria-label="' + esc(t("g_add_drop", { n: dropTarget(it) + 1 })) + '">' + svg("drop", 15, 2.4) + " " + t("g_drop") + '</button><button type="button" class="btn sm ghost press" data-act="g-rmset"' + (it.sets.length ? "" : " disabled") + ">" + t(lastHasDrop(it) ? "g_rmdrop" : "g_rmset") + "</button></div></section>";
+    var sets = '<section class="card g sets"><div class="srow hd" aria-hidden="true"><span></span><span>' + t("g_kg") + "</span><span>" + t("g_reps") + "</span><span></span></div>" + rows + '<div class="btns3"><button type="button" class="btn sm ghost press" data-act="g-addset">' + t("g_addset") + '</button><button type="button" class="btn sm ghost press" data-act="g-drop" data-i="' + dropTarget(it) + '"' + (it.sets.length ? "" : " disabled") + ' aria-label="' + esc(t("g_add_drop", { n: dropTarget(it) + 1 })) + '">' + svg("drop", 15, 2.4) + " " + t("g_drop") + '</button><button type="button" class="btn sm ghost press" data-act="g-rmset"' + (it.sets.length ? "" : " disabled") + ">" + t(lastHasDrop(it) ? "g_rmdrop" : "g_rmset") + "</button></div></section>";
     var rest = "";
     if (live.rest && live.rest > Date.now()) {
       rest = '<section class="card g rest" role="timer" aria-live="off"><div><p class="note">' + t("g_rest") + '</p><span class="big num" id="g-restleft">' + restLeft() + '</span></div><div class="side2"><button type="button" class="mini ghost press" data-act="g-rest30">' + t("g_rest30") + '</button><button type="button" class="mini press" data-act="g-restskip">' + t("g_skip") + "</button></div></section>";
@@ -335,11 +335,23 @@ window.MTGym = function (A) {
       items: d.items.map(function (it) { var s = []; for (var i = 0; i < Math.max(1, it.sets || 1); i++) { s.push({ reps: null, kg: null, done: false }); } if (it.drops > 0) { s[s.length - 1].drops = []; for (var j = 0; j < Math.min(3, it.drops); j++) { s[s.length - 1].drops.push({ reps: null, kg: null, done: false }); } } return { ex: it.ex, reps: it.reps || "", kg: it.kg == null ? null : it.kg, rest: it.rest || 90, link: !!it.link, sets: s }; }) };
     pickDay = null; saveLive();
   }
-  function setPh(it, i) { var last = lastSets(it.ex); return (last && (last[i] || last[last.length - 1])) || { reps: firstNum(it.reps), kg: it.kg }; }
+  /* Suggestion for a set: last time's numbers, else the plan; a missing weight is taken from the nearest set above. */
+  function setPh(it, i) {
+    var last = lastSets(it.ex), r = (last && (last[i] || last[last.length - 1])) || { reps: firstNum(it.reps), kg: it.kg };
+    if (r.kg == null) { for (var k = i - 1; k >= 0; k--) { if (it.sets[k] && it.sets[k].kg) { return { reps: r.reps, kg: it.sets[k].kg }; } } }
+    return r;
+  }
   /* Drop n takes n times the chosen share (Settings, default 25%) off the set's original weight. */
   function dropPct() { var v = Math.round(Number(S().dropPct)); return v >= 5 && v <= 50 ? v : 25; }
+  /* The weight drops are taken from: this set's weight, else its suggestion, else the nearest set above with a weight. */
+  function baseKg(it, i) {
+    var s = it.sets[i]; if (s && s.kg) { return s.kg; }
+    var ph = setPh(it, i); if (ph.kg) { return ph.kg; }
+    for (var k = i - 1; k >= 0; k--) { if (it.sets[k].kg) { return it.sets[k].kg; } }
+    return null;
+  }
   function dropPh(it, i, j) {
-    var s = it.sets[i], ph = setPh(it, i), base = s.kg != null ? s.kg : ph.kg, k = base ? r25(base * (1 - (j + 1) * dropPct() / 100)) : null;
+    var s = it.sets[i], ph = setPh(it, i), base = baseKg(it, i), k = base ? r25(base * (1 - (j + 1) * dropPct() / 100)) : null;
     return { reps: s.reps != null ? s.reps : ph.reps, kg: k > 0 ? k : null };
   }
   /* After a whole set (with its drops) is done: inside a superset go straight to the next exercise that still has a set left; after the last one rest, then go back to the first. */
@@ -481,7 +493,11 @@ window.MTGym = function (A) {
   function input(e) {
     var el = e.target; if (!el) { return false; }
     if (el.id === "g-q") { q = el.value; var L = document.getElementById("g-list"); if (L) { L.innerHTML = libList(); } return true; }
-    if (el.hasAttribute && el.hasAttribute("data-gset") && live) { readSetInputs(); saveLive(); return true; }
+    if (el.hasAttribute && el.hasAttribute("data-gset") && live) {
+      readSetInputs(); saveLive();
+      var it = curItem(); if (it) { it.sets.forEach(function (z, i) { var sk = document.getElementById("g-k-" + i), sp = setPh(it, i); if (sk) { sk.placeholder = sp.kg == null ? "" : sp.kg; } (z.drops || []).forEach(function (dq, j) { var ph = dropPh(it, i, j), a = document.getElementById("g-dk-" + i + "-" + j), b = document.getElementById("g-dr-" + i + "-" + j); if (a) { a.placeholder = ph.kg == null ? "" : ph.kg; } if (b) { b.placeholder = ph.reps == null ? "" : ph.reps; } }); }); }
+      return true;
+    }
     return false;
   }
   function change(e) {
