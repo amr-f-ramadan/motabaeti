@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.6.3";
+  var VERSION = "0.6.4";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -44,7 +44,7 @@
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
       macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "مفاتيح AI", ai_key: "المفتاح", ai_intro: "الوجبات المكتوبة بالوصف بتتقدّر بأول مفتاح في القايمة، ولو فشل التطبيق بيجرّب اللي بعده. وصف الوجبة بيتبعت للخدمة اللي بتقدّر، والمفاتيح محفوظة على الجهاز ده بس.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "المفتاح محفوظ.", ai_off_claude: "الصق مفتاح Claude API من حساب Console.", ai_off_gemini: "الصق مفتاح Gemini API بتاعك.",
-      ai_fb: "{f} ما ردّش، فالتقدير ده جه من {m}. السبب اللي رجع:", ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
+      ai_fb: "{f} ما ردّش، فالتقدير ده جه من {m}. السبب اللي رجع:", s_gym: "التمرين", s_gym_sub: "الدروب سيت: {p}% من الوزن الأصلي كل مرة", s_drop: "الدروب سيت", s_drop_note: "كل دروب بينزل النسبة دي من وزن المجموعة الأصلي: الأول بينزل {p}%، التاني {p2}%، وهكذا. ده الاقتراح بس، وتقدر تكتب أي وزن.", s_drop_lbl: "النزلة في كل دروب", s_drop_ex: "مثال من {w} كجم: {list}", ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
       s_look: "المظهر واللغة", s_look_sub: "اللغة، نهاري وليلي، الثيم، شكل اليوم", s_goals_sub: "السعرات، البروتين، الحرق", s_data: "البيانات والمزامنة", s_data_on: "التطبيق مربوط", s_data_off: "لسه مش مربوط",
       ai_count: "{n} مفتاح", ai_empty: "لسه مفيش مفاتيح. ضيف واحد من تحت.", ai_add: "ضيف مفتاح", ai_name: "الاسم", ai_save: "احفظ وجرّب", ai_try: "جرّب", ai_up: "قدّمه", ai_first: "الأول",
       ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "متوافق مع OpenAI", ai_base: "عنوان الخدمة", ai_model: "اسم الموديل", ai_openai_note: "النوع ده لأي خدمة بتستخدم نفس شكل OpenAI. محتاج عنوان الخدمة واسم الموديل، وبعض الخدمات بتمنع الاتصال من المتصفح.",
@@ -79,7 +79,7 @@
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
       macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "AI keys", ai_key: "Key", ai_intro: "Free-text meals are estimated with the first key in the list. If it fails, the app tries the next one. The meal text is sent to the service that estimates it, and keys are stored on this device only.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "Key saved.", ai_off_claude: "Paste a Claude API key from your Console account.", ai_off_gemini: "Paste your Gemini API key.",
-      ai_fb: "{f} did not answer, so this estimate came from {m}. The reason it gave:", ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
+      ai_fb: "{f} did not answer, so this estimate came from {m}. The reason it gave:", s_gym: "Training", s_gym_sub: "Drop sets: {p}% of the original weight each time", s_drop: "Drop sets", s_drop_note: "Each drop takes this share off the set's original weight: the first drop {p}%, the second {p2}%, and so on. It is only a suggestion; you can type any weight.", s_drop_lbl: "Drop per step", s_drop_ex: "Example from {w} kg: {list}", ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
       s_look: "Appearance and language", s_look_sub: "Language, light and dark, theme, Today style", s_goals_sub: "Calories, protein, burn", s_data: "Data and sync", s_data_on: "The app is linked", s_data_off: "Not linked yet",
       ai_count: "{n} key(s)", ai_empty: "No keys yet. Add one below.", ai_add: "Add a key", ai_name: "Name", ai_save: "Save and test", ai_try: "Test", ai_up: "Move up", ai_first: "first",
       ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "OpenAI-compatible", ai_base: "Service address", ai_model: "Model name", ai_openai_note: "This type is for any service that uses the OpenAI format. It needs the service address and a model name, and some services block calls from a browser.",
@@ -92,7 +92,7 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", week: "auto", goal: 800, kcalTarget: 0, protTarget: 0, updatedAt: 0 };
+  var DEF = { lang: "ar", mode: "auto", theme: "aurora", layout: "arc", week: "auto", goal: 800, kcalTarget: 0, protTarget: 0, dropPct: 25, updatedAt: 0 };
   var S = Object.assign({}, DEF, LS.get("mt.settings", {}));
   var data = LS.get("mt.daily", null);      // { file, rows:[{day,kcal}], at }
   var view = "today", syncState = "idle", syncErr = "";
@@ -137,6 +137,9 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) { m.setAttribute("content", (THEME_BASE[S.theme] || THEME_BASE.aurora)[dark ? 0 : 1]); }
   }
+  function dropPct() { var v = Math.round(Number(S.dropPct)); return v >= 5 && v <= 50 ? v : 25; }
+  function dropEx(p) { var w = 40, out = []; for (var j = 1; j <= 3; j++) { var k = Math.round(w * (1 - j * p / 100) / 2.5) * 2.5; if (k > 0) { out.push(k); } } return t("s_drop_ex", { w: w, list: out.join(sepList()) }); }
+  function sepList() { return S.lang === "ar" ? "، " : ", "; }
   function saveSettings(remote) {
     S.updatedAt = Date.now(); LS.set("mt.settings", S); applyLook(); render();
     if (remote !== false) { pushSettingsSoon(); }
@@ -236,14 +239,14 @@
     if (!token()) { return; }
     clearTimeout(pushTimer);
     pushTimer = setTimeout(function () {
-      putJson("app/settings.json", { lang: S.lang, mode: S.mode, theme: S.theme, layout: S.layout, week: S.week, goal: S.goal, kcalTarget: S.kcalTarget, protTarget: S.protTarget, updatedAt: S.updatedAt }, "app: settings").catch(function () {});
+      putJson("app/settings.json", { lang: S.lang, mode: S.mode, theme: S.theme, layout: S.layout, week: S.week, goal: S.goal, kcalTarget: S.kcalTarget, protTarget: S.protTarget, dropPct: S.dropPct, updatedAt: S.updatedAt }, "app: settings").catch(function () {});
     }, 2500);
   }
   function pullSettings() {
     if (!token()) { return; }
     gh("app/settings.json", { raw: true }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (j && j.updatedAt > (S.updatedAt || 0)) {
-        ["lang", "mode", "theme", "layout", "week", "goal", "kcalTarget", "protTarget"].forEach(function (k) { if (j[k] !== undefined) { S[k] = j[k]; } });
+        ["lang", "mode", "theme", "layout", "week", "goal", "kcalTarget", "protTarget", "dropPct"].forEach(function (k) { if (j[k] !== undefined) { S[k] = j[k]; } });
         S.updatedAt = j.updatedAt; LS.set("mt.settings", S); applyLook(); softRender();
       }
     }).catch(function () {});
@@ -746,7 +749,7 @@
     if (main) {
       var row = function (go, title, sub) { return '<li><button type="button" class="rowbtn press" data-go="' + go + '"><span><strong>' + title + '</strong><span class="note" style="display:block">' + sub + '</span></span><span class="chev">' + svg("back", 18, 2.4) + "</span></button></li>"; };
       return head(t("app"), t("settings"), back) + '<section class="card g" style="padding-block:6px"><ul class="list first">' +
-        row("set-look", t("s_look"), t("s_look_sub")) + row("set-goals", t("s_targets"), t("s_goals_sub")) + row("set-ai", t("s_ai"), t("ai_count", { n: ai.length })) + row("set-data", t("s_data"), t(token() ? "s_data_on" : "s_data_off")) +
+        row("set-look", t("s_look"), t("s_look_sub")) + row("set-goals", t("s_targets"), t("s_goals_sub")) + row("set-gym", t("s_gym"), t("s_gym_sub", { p: dropPct() })) + row("set-ai", t("s_ai"), t("ai_count", { n: ai.length })) + row("set-data", t("s_data"), t(token() ? "s_data_on" : "s_data_off")) +
         '</ul></section><p class="note num" style="text-align:center">' + t("version", { v: VERSION }) + " (" + window.innerHeight + "/" + (window.screen ? screen.height : "?") + (standalone() ? "s" : "b") + ")</p>";
     }
     if (view === "set-look") {
@@ -759,6 +762,11 @@
         c(t("s_week"), seg("week", [["auto", t("w_auto")], ["sat", dayName(6)], ["sun", dayName(0)], ["mon", dayName(1)]], S.week, 4) + (function () { var dw = deviceWeek(); return S.week === "auto" ? '<p class="note">' + esc(dw.day === null ? t("w_note_x", { d: dayName(weekStart()) }) : t("w_note", { d: dayName(dw.day), loc: "\u2066" + dw.loc.replace(/-/g, "\u2011") + "\u2069" })) + "</p>" : ""; })()) +
         c(t("s_theme"), '<div class="sw" role="group">' + sw + "</div>") +
         c(t("s_layout"), '<div class="grid2 lay" role="group"><button type="button" class="press" data-set="layout" data-val="arc" aria-pressed="' + (S.layout === "arc") + '">' + arcArt + t("l_arc") + '</button><button type="button" class="press" data-set="layout" data-val="bar" aria-pressed="' + (S.layout === "bar") + '">' + barArt + t("l_bar") + "</button></div>");
+    }
+    if (view === "set-gym") {
+      var dp = dropPct();
+      return head(t("settings"), t("s_gym"), back) +
+        c(t("s_drop"), '<p class="note" id="dropnote">' + esc(t("s_drop_note", { p: dp, p2: dp * 2 })) + '</p><label class="row" for="dropPct"><span>' + t("s_drop_lbl") + '</span><strong class="num" id="dropval" dir="ltr">' + dp + '%</strong></label><input type="range" class="range" id="dropPct" min="5" max="50" step="5" value="' + dp + '"><p class="note num" id="dropex">' + esc(dropEx(dp)) + "</p>");
     }
     if (view === "set-goals") {
       return head(t("settings"), t("s_targets"), back) +
@@ -855,6 +863,7 @@
     var id = e.target && e.target.id;
     if (id === "fq") { $("fres").innerHTML = resultsHtml(e.target.value); }
     else if (id === "fg") { $("fprev").textContent = prevText(num(e.target.value)); }
+    else if (id === "dropPct") { var dv = Number(e.target.value); $("dropval").textContent = dv + "%"; $("dropex").textContent = dropEx(dv); $("dropnote").textContent = t("s_drop_note", { p: dv, p2: dv * 2 }); }
   });
   document.addEventListener("change", function (e) {
     if (G && G.change(e)) { return; }
@@ -862,6 +871,8 @@
     if (id === "goal") {
       var n = Math.round(num(e.target.value));
       if (isFinite(n) && n >= 100 && n <= 3000) { S.goal = n; saveSettings(); } else { e.target.value = S.goal; }
+    } else if (id === "dropPct") {
+      var dpv = Math.round(Number(e.target.value)); if (dpv >= 5 && dpv <= 50) { S.dropPct = dpv; saveSettings(); }
     } else if (id === "kcalTarget" || id === "protTarget") {
       var v = Math.round(num(e.target.value)); S[id] = isFinite(v) && v > 0 && v < 10000 ? v : 0; saveSettings();
     }
