@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.6.2";
+  var VERSION = "0.6.3";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -44,7 +44,7 @@
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
       macros: "بروتين {p} جم، كارب {c} جم، دهون {f} جم", s_ai: "مفاتيح AI", ai_key: "المفتاح", ai_intro: "الوجبات المكتوبة بالوصف بتتقدّر بأول مفتاح في القايمة، ولو فشل التطبيق بيجرّب اللي بعده. وصف الوجبة بيتبعت للخدمة اللي بتقدّر، والمفاتيح محفوظة على الجهاز ده بس.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "المفتاح محفوظ.", ai_off_claude: "الصق مفتاح Claude API من حساب Console.", ai_off_gemini: "الصق مفتاح Gemini API بتاعك.",
-      ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
+      ai_fb: "{f} ما ردّش، فالتقدير ده جه من {m}. السبب اللي رجع:", ai_test: "جرّب المفتاح", ai_testing: "بيجرّب", ai_ok: "المفتاح شغال. الموديل المستخدم: {m}", ai_fail: "المفتاح ما اشتغلش: {m}", ai_working: "بيقدّر", ai_do: "قدّر", ai_tag: "تقدير {m}:", f_logged_ai: "اتسجل، وبيتقدّر دلوقتي.",
       s_look: "المظهر واللغة", s_look_sub: "اللغة، نهاري وليلي، الثيم، شكل اليوم", s_goals_sub: "السعرات، البروتين، الحرق", s_data: "البيانات والمزامنة", s_data_on: "التطبيق مربوط", s_data_off: "لسه مش مربوط",
       ai_count: "{n} مفتاح", ai_empty: "لسه مفيش مفاتيح. ضيف واحد من تحت.", ai_add: "ضيف مفتاح", ai_name: "الاسم", ai_save: "احفظ وجرّب", ai_try: "جرّب", ai_up: "قدّمه", ai_first: "الأول",
       ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "متوافق مع OpenAI", ai_base: "عنوان الخدمة", ai_model: "اسم الموديل", ai_openai_note: "النوع ده لأي خدمة بتستخدم نفس شكل OpenAI. محتاج عنوان الخدمة واسم الموديل، وبعض الخدمات بتمنع الاتصال من المتصفح.",
@@ -79,7 +79,7 @@
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
       macros: "Protein {p} g, carbs {c} g, fat {f} g", s_ai: "AI keys", ai_key: "Key", ai_intro: "Free-text meals are estimated with the first key in the list. If it fails, the app tries the next one. The meal text is sent to the service that estimates it, and keys are stored on this device only.", ai_claude: "Claude API", ai_gemini: "Gemini API", ai_on: "Key saved.", ai_off_claude: "Paste a Claude API key from your Console account.", ai_off_gemini: "Paste your Gemini API key.",
-      ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
+      ai_fb: "{f} did not answer, so this estimate came from {m}. The reason it gave:", ai_test: "Test the key", ai_testing: "Testing", ai_ok: "The key works. Model in use: {m}", ai_fail: "The key did not work: {m}", ai_working: "Estimating", ai_do: "Estimate", ai_tag: "{m} estimate:", f_logged_ai: "Logged, estimating now.",
       s_look: "Appearance and language", s_look_sub: "Language, light and dark, theme, Today style", s_goals_sub: "Calories, protein, burn", s_data: "Data and sync", s_data_on: "The app is linked", s_data_off: "Not linked yet",
       ai_count: "{n} key(s)", ai_empty: "No keys yet. Add one below.", ai_add: "Add a key", ai_name: "Name", ai_save: "Save and test", ai_try: "Test", ai_up: "Move up", ai_first: "first",
       ai_t_claude: "Claude", ai_t_gemini: "Gemini", ai_t_openai: "OpenAI-compatible", ai_base: "Service address", ai_model: "Model name", ai_openai_note: "This type is for any service that uses the OpenAI format. It needs the service address and a model name, and some services block calls from a browser.",
@@ -335,10 +335,15 @@
     var rows = e.slice().reverse().map(function (x) {
       var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
       var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : anyKey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
-      var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
+      var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + (x.est && x.fb ? '<div class="note warn">' + fbNote(x) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
       return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + title + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
+  }
+  /* Why an earlier AI key was skipped; names and the provider's English message are isolated so they do not scramble the Arabic sentence. */
+  function fbNote(x) {
+    var v = { f: x.fb.split(":")[0], why: x.fb.slice(x.fb.indexOf(":") + 1).trim(), m: x.est };
+    return esc(t("ai_fb", { f: "\u0001f", m: "\u0001m" })).replace(/\u0001(f|m)/g, function (_, k) { return '<bdi dir="auto">' + esc(v[k]) + "</bdi>"; }) + '<span class="why" dir="auto">' + esc(v.why) + "</span>";
   }
   function foodView() {
     var cd = curDay(), past = cd.date !== todayKey();
@@ -627,7 +632,7 @@
         var m = String(txt).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
         if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
         e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
-        e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); saveDay(d);
+        e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); if (errs.length) { e.fb = errs.join(" / ").slice(0, 300); } else { delete e.fb; } saveDay(d);
       }).catch(function (err) { errs.push(provs[i].name + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }
     attempt(0).catch(function (err) { e.err = err.message; storeDay(d); }).then(function () { delete estimating[id]; softRender(); });
@@ -872,6 +877,9 @@
   if (G) { Object.assign(T.ar, G.strings.ar); Object.assign(T.en, G.strings.en); Object.assign(ICON, G.icons); }
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
+  /* No zooming (the user asked for this): iOS ignores user-scalable=no, so pinch is blocked through its gesture events, and two-finger moves never scale the page. */
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
+  document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) { e.preventDefault(); } }, { passive: false });
   fit(); applyLook(); render(); checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); if (G) { G.sync(); }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();

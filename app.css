@@ -198,7 +198,7 @@ a.btn { text-decoration: none; }
 .ed .field { height: 44px; padding: 0 6px; text-align: center; }
 .step { height: 44px; display: flex; align-items: center; justify-content: space-between; border-radius: 16px; background: var(--field); border: 1px solid var(--gbr); }
 .step .x { width: 32px; height: 42px; }
-select.field { -webkit-appearance: none; appearance: none; color: inherit; font: inherit; font-size: 15px; }
+select.field { -webkit-appearance: none; appearance: none; color: inherit; font: inherit; font-size: 16px; }
 .minis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .minis .mini { display: inline-flex; align-items: center; gap: 4px; }
 /* supersets and drop sets */
@@ -214,3 +214,7 @@ select.field { -webkit-appearance: none; appearance: none; color: inherit; font:
 .ed2 > div { display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
 .ed2 .sst { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .ssi { color: var(--btn); display: inline-flex; vertical-align: -2px; }
+/* no zooming: no double-tap zoom anywhere, and fields stay at 16px so iOS does not zoom in when one is focused */
+html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+input, select, textarea { font-size: max(16px, 1em); }
+.note .why { display: block; margin-top: 2px; }
