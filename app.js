@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.6.4";
+  var VERSION = "0.6.5";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -694,7 +694,7 @@
   function todayView() {
     var now = new Date();
     var dateStr = now.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
-    var side = '<span id="chip">' + syncChip() + '</span><button type="button" class="circ g press" aria-label="' + t("settings") + '" data-go="settings">' + svg("gear", 22, 1.7) + "</button>";
+    var side = '<span id="chip">' + syncChip() + "</span>";
     var h = head(dateStr, t("today"), side);
     if (!token()) {
       return h + '<section class="card hero g"><h2>' + t("need_link_h") + '</h2><p class="sub">' + t("need_link_p") + '</p><button type="button" class="btn press" data-go="set-data">' + t("open_settings") + "</button></section>" + soon("food");
@@ -744,7 +744,7 @@
   function settingsView() {
     if (view === "set-ai") { return aiView(); }
     var main = view === "settings";
-    var back = '<button type="button" class="circ g press bk" aria-label="' + t("back") + '" data-go="' + (main ? "today" : "settings") + '">' + svg("back", 20, 2.4) + "</button>";
+    var back = '<button type="button" class="circ g press bk" aria-label="' + t("back") + '" data-go="' + (main ? backTo : "settings") + '">' + svg("back", 20, 2.4) + "</button>";
     var c = function (h, body) { return '<section class="card g"><h2>' + h + "</h2>" + body + "</section>"; };
     if (main) {
       var row = function (go, title, sub) { return '<li><button type="button" class="rowbtn press" data-go="' + go + '"><span><strong>' + title + '</strong><span class="note" style="display:block">' + sub + '</span></span><span class="chev">' + svg("back", 18, 2.4) + "</span></button></li>"; };
@@ -784,7 +784,7 @@
     $("tabs").setAttribute("aria-label", t("app"));
     var curTab = G && G.isView(view) ? "gym" : view;
     $("tabs").innerHTML = tabs.map(function (x) { return '<button type="button" class="press" data-go="' + x[0] + '"' + (curTab === x[0] ? ' aria-current="page"' : "") + ">" + svg(x[1], 22) + "<span>" + t("tab_" + x[0]) + "</span></button>"; }).join("");
-    $("fab").innerHTML = svg("plus", 28, 2.4); $("fab").setAttribute("aria-label", t("add"));
+    $("fab").innerHTML = svg("gear", 28, 1.8); $("fab").setAttribute("aria-label", t("settings"));
   }
   function renderHeadOnly() { var c = $("chip"); if (c) { c.innerHTML = syncChip(); } }
   function render() {
@@ -802,7 +802,8 @@
   function softRender() { var a = document.activeElement; if (calOpen || (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"))) { renderLater = true; return; } render(); }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && calOpen) { calOpen = false; render(); calFocus(); } });
   document.addEventListener("focusout", function () { if (renderLater) { renderLater = false; setTimeout(softRender, 60); } });
-  function go(v) { if (v === view) { return; } if (v !== "food") { viewDate = ""; } calOpen = false; view = v; render(); window.scrollTo(0, 0); }
+  var backTo = "today";
+  function go(v) { if (v === view) { return; } if (v === "settings" && view !== "settings" && view.indexOf("set-") !== 0) { backTo = view; } if (v !== "food") { viewDate = ""; } calOpen = false; view = v; render(); window.scrollTo(0, 0); }
 
   /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself.
      The new version is downloaded whole, checked and saved first, and only then the page reloads, so the reload never waits on the network. ---------- */

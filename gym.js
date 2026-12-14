@@ -11,7 +11,7 @@ window.MTGym = function (A) {
       g_last: "آخر تمرين", g_nolast: "لسه ما سجلتش تمارين هنا. أول تمرين تخلصه هيظهر بأرقامه.", g_min: "{n} دقيقة", g_sets_n: "{n} مجموعة", g_vol: "حجم {n} كجم",
       g_lib: "مكتبة التمارين", g_lib_sub: "{n} تمرين بالعربي والإنجليزي", g_plans: "خططي", g_plans_sub: "اعمل وعدّل وامسح الخطط",
       g_day_n: "يوم {n}", g_ex_of: "{d}، تمرين {i} من {n}", g_close: "اقفل التمرين", g_reps: "العدات", g_kg: "الوزن كجم", g_set_done: "خلصت المجموعة {n}", g_set_reps: "عدات المجموعة {n}", g_set_kg: "وزن المجموعة {n}",
-      g_addset: "زوّد مجموعة", g_rmset: "شيل مجموعة", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
+      g_addset: "زوّد مجموعة", g_rmset: "شيل مجموعة", g_rmdrop: "شيل دروب", g_rest: "راحة", g_rest30: "زوّد 30 ثانية", g_skip: "تخطي", g_prev: "التمرين اللي قبله", g_next: "التمرين اللي بعده", g_finish: "خلّص التمرين",
       g_lasttime: "المرة اللي فاتت", g_never: "أول مرة تعمل التمرين ده", g_vs_best: "الحجم مقارنة بأعلى مرة", g_addex: "زوّد تمرين", g_rmex: "شيل التمرين ده", g_watch: "شوف الحركة", g_novideo: "فيديو الحركة لسه ما اتضافش.",
       g_done_h: "خلصت التمرين", g_dur: "المدة", g_sets: "المجموعات", g_volume: "الحجم", g_save: "احفظ التمرين", g_back_live: "ارجع للتمرين", g_discard: "الغي التمرين من غير حفظ", g_sure: "دوس تاني للتأكيد", g_nosets: "مفيش مجموعات متسجلة لسه.", g_hw: "اكتبه في Health", g_ss: "سوبر سيت", g_ss_link: "سوبر سيت مع اللي بعدها", g_ss_now: "سوبر سيت: {n}", g_ss_note: "مفيش راحة بين تمارين السوبر سيت. الراحة بعد آخر تمرين فيه.", g_ss_next: "بعدها على طول: {n}", g_drop: "دروب", g_add_drop: "زوّد دروب سيت للمجموعة {n}", g_rm_drop: "شيل الدروب", g_drops_t: "دروب في آخر مجموعة", g_drop_reps: "عدّات الدروب {n}", g_drop_kg: "وزن الدروب {n}", g_drop_done: "خلّص الدروب {n}", g_hw_note: "سيبه مقفول لو الساعة سجّلت التمرين، عشان ميتكتبش مرتين.", g_h_wait: "مستني يتبعت لـ Health", g_h_queued: "اتبعت لـ Health", g_h_unsure: "مش متأكد إنه وصل Health. بص في Health الأول.", g_h_arrived: "وصل خلاص", g_h_again: "ابعته تاني",
       g_search: "دوّر على تمرين", g_all: "الكل", g_pick_for: "اختار تمرين لـ {d}", g_results: "{n} تمرين", g_none: "مفيش تمارين بالبحث ده.",
@@ -30,7 +30,7 @@ window.MTGym = function (A) {
       g_last: "Last workout", g_nolast: "No workouts logged here yet. Your first finished workout will show up with its numbers.", g_min: "{n} min", g_sets_n: "{n} sets", g_vol: "volume {n} kg",
       g_lib: "Exercise library", g_lib_sub: "{n} exercises in Arabic and English", g_plans: "My plans", g_plans_sub: "Make, edit and delete plans",
       g_day_n: "Day {n}", g_ex_of: "{d}, exercise {i} of {n}", g_close: "Close workout", g_reps: "Reps", g_kg: "Weight kg", g_set_done: "Set {n} done", g_set_reps: "Reps for set {n}", g_set_kg: "Weight for set {n}",
-      g_addset: "Add a set", g_rmset: "Remove set", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
+      g_addset: "Add a set", g_rmset: "Remove set", g_rmdrop: "Remove drop", g_rest: "Rest", g_rest30: "Add 30 seconds", g_skip: "Skip", g_prev: "Previous exercise", g_next: "Next exercise", g_finish: "Finish workout",
       g_lasttime: "Last time", g_never: "First time doing this one", g_vs_best: "Volume compared with your best", g_addex: "Add exercise", g_rmex: "Remove this exercise", g_watch: "Watch how", g_novideo: "No demo video added yet.",
       g_done_h: "Workout finished", g_dur: "Duration", g_sets: "Sets", g_volume: "Volume", g_save: "Save workout", g_back_live: "Back to the workout", g_discard: "Discard workout without saving", g_sure: "Tap again to confirm", g_nosets: "No sets logged yet.", g_hw: "Write it to Health", g_ss: "Superset", g_ss_link: "Superset with the next one", g_ss_now: "Superset: {n}", g_ss_note: "No rest between superset exercises. Rest comes after the last one.", g_ss_next: "Straight after: {n}", g_drop: "Drop", g_add_drop: "Add a drop set to set {n}", g_rm_drop: "Remove drop", g_drops_t: "Drops on the last set", g_drop_reps: "Drop {n} reps", g_drop_kg: "Drop {n} weight", g_drop_done: "Finish drop {n}", g_hw_note: "Leave it off if your watch recorded the workout, so it is not logged twice.", g_h_wait: "Waiting to go to Health", g_h_queued: "Sent to Health", g_h_unsure: "Not sure it reached Health. Check Health first.", g_h_arrived: "It arrived", g_h_again: "Send it again",
       g_search: "Search exercises", g_all: "All", g_pick_for: "Pick an exercise for {d}", g_results: "{n} exercises", g_none: "No exercises match.",
@@ -215,7 +215,7 @@ window.MTGym = function (A) {
 
       return '<div class="srow' + (s.done ? " ok" : "") + '"><span class="num sn">' + (i + 1) + '</span><input class="field num" id="g-r-' + i + '" data-gset="' + i + '" data-k="reps" inputmode="numeric" aria-label="' + esc(t("g_set_reps", { n: i + 1 })) + '" placeholder="' + esc(ph.reps == null ? "" : ph.reps) + '" value="' + esc(s.reps == null ? "" : s.reps) + '"><input class="field num" id="g-k-' + i + '" data-gset="' + i + '" data-k="kg" inputmode="decimal" aria-label="' + esc(t("g_set_kg", { n: i + 1 })) + '" placeholder="' + esc(ph.kg == null ? "" : ph.kg) + '" value="' + esc(s.kg == null ? "" : s.kg) + '"><button type="button" class="ck press" data-act="g-done" data-i="' + i + '" aria-pressed="' + !!s.done + '" aria-label="' + esc(t("g_set_done", { n: i + 1 })) + '">' + svg("check", 22, 2.6) + "</button></div>" + drops;
     }).join("");
-    var sets = '<section class="card g sets"><div class="srow hd" aria-hidden="true"><span></span><span>' + t("g_reps") + "</span><span>" + t("g_kg") + "</span><span></span></div>" + rows + '<div class="btns3"><button type="button" class="btn ghost press" data-act="g-addset">' + t("g_addset") + '</button><button type="button" class="btn ghost press" data-act="g-drop" data-i="' + dropTarget(it) + '" aria-label="' + esc(t("g_add_drop", { n: dropTarget(it) + 1 })) + '">' + svg("drop", 16, 2.4) + " " + t("g_drop") + '</button><button type="button" class="btn ghost press" data-act="g-rmset"' + (it.sets.length ? "" : " disabled") + ">" + t("g_rmset") + "</button></div></section>";
+    var sets = '<section class="card g sets"><div class="srow hd" aria-hidden="true"><span></span><span>' + t("g_reps") + "</span><span>" + t("g_kg") + "</span><span></span></div>" + rows + '<div class="btns3"><button type="button" class="btn sm ghost press" data-act="g-addset">' + t("g_addset") + '</button><button type="button" class="btn sm ghost press" data-act="g-drop" data-i="' + dropTarget(it) + '"' + (it.sets.length ? "" : " disabled") + ' aria-label="' + esc(t("g_add_drop", { n: dropTarget(it) + 1 })) + '">' + svg("drop", 15, 2.4) + " " + t("g_drop") + '</button><button type="button" class="btn sm ghost press" data-act="g-rmset"' + (it.sets.length ? "" : " disabled") + ">" + t(lastHasDrop(it) ? "g_rmdrop" : "g_rmset") + "</button></div></section>";
     var rest = "";
     if (live.rest && live.rest > Date.now()) {
       rest = '<section class="card g rest" role="timer" aria-live="off"><div><p class="note">' + t("g_rest") + '</p><span class="big num" id="g-restleft">' + restLeft() + '</span></div><div class="side2"><button type="button" class="mini ghost press" data-act="g-rest30">' + t("g_rest30") + '</button><button type="button" class="mini press" data-act="g-restskip">' + t("g_skip") + "</button></div></section>";
@@ -343,8 +343,9 @@ window.MTGym = function (A) {
     return { reps: s.reps != null ? s.reps : ph.reps, kg: k > 0 ? k : null };
   }
   /* After a whole set (with its drops) is done: inside a superset go straight to the next exercise that still has a set left; after the last one rest, then go back to the first. */
-  /* The drop button adds to the set you just finished; before any set is done it goes on the first one. */
-  function dropTarget(it) { var k = -1; it.sets.forEach(function (z, i) { if (z.done) { k = i; } }); return k < 0 ? 0 : k; }
+  /* Drops always go on the last set, so they stay at the end of the exercise. */
+  function lastHasDrop(it) { var z = it.sets[it.sets.length - 1]; return !!(z && z.drops && z.drops.length); }
+  function dropTarget(it) { return Math.max(0, it.sets.length - 1); }
   function afterSet(it) {
     var g = grp(live.items, live.cur), j;
     if (g.b > g.a) {
@@ -413,8 +414,13 @@ window.MTGym = function (A) {
       case "g-sslive": readSetInputs(); it = curItem(); if (live.cur < live.items.length - 1) { it.link = !it.link; } break;
       case "g-plink": if (d && d.items[i] && i < d.items.length - 1) { d.items[i].link = !d.items[i].link; savePlans(); } break;
       case "g-dropm": case "g-dropp": if (d && d.items[i]) { d.items[i].drops = Math.max(0, Math.min(3, (d.items[i].drops || 0) + (a === "g-dropp" ? 1 : -1))); savePlans(); } break;
-      case "g-addset": readSetInputs(); it = curItem(); var pv = it.sets[it.sets.length - 1]; it.sets.push({ reps: pv ? pv.reps : null, kg: pv ? pv.kg : null, done: false }); break;
-      case "g-rmset": readSetInputs(); it = curItem(); if (it.sets.length) { it.sets.pop(); } break;
+      case "g-addset": readSetInputs(); it = curItem(); var pv = it.sets[it.sets.length - 1], ns = { reps: pv ? pv.reps : null, kg: pv ? pv.kg : null, done: false };
+        /* drops belong at the very end: planned drops nobody has started move down to the new last set */
+        if (pv && pv.drops && !pv.drops.some(function (q) { return q.done; })) { ns.drops = pv.drops; delete pv.drops; }
+        it.sets.push(ns); break;
+      case "g-rmset": readSetInputs(); it = curItem(); var ls = it.sets[it.sets.length - 1];
+        /* the last row goes first: a drop if the last set has one, otherwise the set */
+        if (ls && ls.drops && ls.drops.length) { ls.drops.pop(); if (!ls.drops.length) { delete ls.drops; } } else if (ls) { it.sets.pop(); } break;
       case "g-rest30": live.rest = Math.max(live.rest, Date.now()) + 30000; break;
       case "g-restskip": live.rest = 0; break;
       case "g-rmex":
