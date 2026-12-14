@@ -1,7 +1,7 @@
 /* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
 (function () {
   "use strict";
-  var VERSION = "0.5.3";
+  var VERSION = "0.5.4";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -381,6 +381,8 @@
     var d = deviceWeek().day; return d === null ? (S.lang === "ar" ? 6 : 1) : d;
   }
   function dayName(n) { return new Date(2023, 0, 1 + n, 12).toLocaleDateString(locale(), { weekday: "long" }); } /* 1 Jan 2023 was a Sunday */
+  var AR_SHORT = ["أحد", "اتنين", "تلات", "أربع", "خميس", "جمعة", "سبت"];
+  function dayShort(n) { return S.lang === "ar" ? AR_SHORT[n] : new Date(2023, 0, 1 + n, 12).toLocaleDateString(locale(), { weekday: "short" }); }
 
   /* ---------- calendar: choose the day the food tab shows ---------- */
   var calOpen = false, calMonth = "", calStill = false;
@@ -402,7 +404,7 @@
     var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1, first = new Date(y, mo, 1, 12), n = new Date(y, mo + 1, 0).getDate();
     var start = weekStart();
     var lead = (first.getDay() - start + 7) % 7, marks = monthMarks(ym), i, wk = "", cells = "", any = { has: 0, hold: 0 };
-    for (i = 0; i < 7; i++) { wk += "<span>" + new Date(2023, 0, 1 + ((start + i) % 7), 12).toLocaleDateString(locale(), { weekday: "narrow" }) + "</span>"; }
+    for (i = 0; i < 7; i++) { wk += "<span>" + esc(dayShort((start + i) % 7)) + "</span>"; }
     for (i = 0; i < lead; i++) { cells += "<span></span>"; }
     for (i = 1; i <= n; i++) {
       var k = ym + "-" + pad(i), mk = marks[k]; if (mk) { any[mk]++; }
@@ -687,10 +689,13 @@
     var pbar = pt ? '<div class="track thin"><i style="background:var(--prot);width:' + Math.round(Math.min(1, ft.p / pt) * 100) + '%"></i></div>' : "";
     var tiles = '<div class="grid2"><section class="tile g"><div class="k">' + t("protein") + '</div><div class="v num">' + nf(ft.p) + " <small>" + (pt ? t("of_n", { n: nf(pt) }) + " " : "") + t("g") + "</small></div>" + pbar + '</section><section class="tile g"><div class="k">' + t("burn_today") + '</div><div class="v num">' + nf(todayK) + " <small>" + t("of_n", { n: nf(goal) }) + '</small></div><div class="track thin"><i style="width:' + Math.round(p * 100) + '%"></i></div></section></div>';
     var pend = ft.pending ? '<section class="card g"><p class="note warn">' + t("pending_n", { n: ft.pending }) + "</p></section>" : "";
-    var bars = rows.map(function (r, i) {
-      var d = dayDate(r.day), lbl = d ? d.toLocaleDateString(locale(), { weekday: "narrow" }) : "";
-      var hgt = isFinite(r.kcal) ? Math.max(3, Math.round(r.kcal / max * 64)) : 3;
-      return '<div' + (i === rows.length - 1 ? ' class="now"' : "") + '><i style="height:' + hgt + 'px" title="' + nf(r.kcal) + '"></i><span>' + esc(lbl) + "</span></div>";
+    var byDay = {}; data.rows.forEach(function (r) { var d = dayDate(r.day); if (d && isFinite(r.kcal)) { byDay[dkey(d)] = r.kcal; } });
+    var off = (now.getDay() - weekStart() + 7) % 7, wmax = 1, wd = [];
+    for (var wi = 0; wi < 7; wi++) { var dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - off + wi, 12), kk = dkey(dd); wd.push({ k: kk, n: dd.getDay(), v: byDay[kk], fut: wi > off, now: wi === off }); if (has(byDay[kk])) { wmax = Math.max(wmax, byDay[kk]); } }
+    var bars = wd.map(function (w) {
+      var hgt = w.fut ? 3 : has(w.v) ? Math.max(3, Math.round(w.v / wmax * 64)) : 3;
+      var lab = dayName(w.n) + (w.fut ? "" : ": " + (has(w.v) ? nf(w.v) + " " + t("kcal") : "-"));
+      return '<div class="' + (w.now ? "now" : w.fut ? "fut" : "") + '" role="img" aria-label="' + esc(lab) + '"><i style="height:' + hgt + 'px"></i><span>' + esc(dayShort(w.n)) + "</span></div>";
     }).join("");
     var week = '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + t("week") + '</h2><span class="note num">' + t("avg", { n: nf(avg) }) + '</span></div><div class="week">' + bars + "</div></section>";
     return h + warn + hero + tiles + pend + week + logHtml();
