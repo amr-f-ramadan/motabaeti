@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.7.0";
+  var VERSION = "0.7.1";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -39,7 +39,7 @@
       h_held: "{d}: فيه {n} وجبة من غير تقدير، فاليوم واقف.", h_anyway: "ابعت من غيرهم", h_unsure: "{d}: الإرسال اتقطع ومش معروف وصل ولا لأ. بص في Health الأول.", h_again: "ابعت تاني", h_arrived: "وصل، سيبه", h_err: "آخر محاولة ما اتبعتش: {m}",
       eaten: "أكلت", left: "باقي لك", of_target: "من {n}", of_n: "من {n}", protein: "بروتين", g: "جم", remove: "امسح", pending_n: "فيه {n} وجبة مكتوبة بالوصف ومستنية تقدير السعرات.",
       f_text: "وصف حر", f_grams: "بالجرام", f_meals: "وجباتي", f_what: "أكلت إيه؟", f_text_ph: "مثلا: طبق كشري وسط وكوباية عصير قصب", f_kcal_opt: "سعرات (لو عارفها)", f_prot_opt: "بروتين جم (لو عارفه)",
-      f_text_note: "لو سبت الأرقام فاضية، الوجبة هتتسجل وتفضل مستنية تقدير.", v_talk: "اتكلم", v_stop: "وقّف {s}", v_busy: "بحوّل كلامك لكتابة…", v_need_gem: "تحويل الكلام لكتابة محتاج مفتاح Gemini في الإعدادات.", v_denied: "التطبيق مش واخد إذن الميكروفون. اسمحله من إعدادات الموبايل وجرّب تاني.", v_nosup: "الموبايل مش سامح بالتسجيل من التطبيق ده.", v_fail: "معرفتش أحوّل الكلام: {m}", v_empty: "مسمعتش كلام واضح، جرّب تاني.", ph_add: "صورة", ph_rm: "شيل الصورة", ph_alt: "صورة الوجبة", ph_meal: "وجبة من صورة", ph_note: "الصورة بتتبعت للتقدير بس ومش بتتحفظ في أي حتة.", ph_bad: "معرفتش أفتح الصورة دي.", ph_nokey: "التقدير من صورة محتاج مفتاح ذكاء اصطناعي في الإعدادات.", f_search: "دوّر على صنف", f_loading: "بيحمّل قايمة الأصناف", f_hint: "اكتب حرفين أو أكتر. القايمة فيها {n} صنف.", f_none: "مفيش صنف بالاسم ده.",
+      f_text_note: "لو سبت الأرقام فاضية، الوجبة هتتسجل وتفضل مستنية تقدير.", it_said: "اللي قلته", it_split: "قسّمها لبنود", it_rm: "شيل {n}", v_talk: "اتكلم", v_stop: "وقّف {s}", v_busy: "بحوّل كلامك لكتابة…", v_need_gem: "تحويل الكلام لكتابة محتاج مفتاح Gemini في الإعدادات.", v_denied: "التطبيق مش واخد إذن الميكروفون. اسمحله من إعدادات الموبايل وجرّب تاني.", v_nosup: "الموبايل مش سامح بالتسجيل من التطبيق ده.", v_fail: "معرفتش أحوّل الكلام: {m}", v_empty: "مسمعتش كلام واضح، جرّب تاني.", ph_add: "صورة", ph_rm: "شيل الصورة", ph_alt: "صورة الوجبة", ph_meal: "وجبة من صورة", ph_note: "الصورة بتتبعت للتقدير بس ومش بتتحفظ في أي حتة.", ph_bad: "معرفتش أفتح الصورة دي.", ph_nokey: "التقدير من صورة محتاج مفتاح ذكاء اصطناعي في الإعدادات.", f_search: "دوّر على صنف", f_loading: "بيحمّل قايمة الأصناف", f_hint: "اكتب حرفين أو أكتر. القايمة فيها {n} صنف.", f_none: "مفيش صنف بالاسم ده.",
       f_per100: "{k} سعرة و {p} جم بروتين لكل 100 جم", f_grams_lbl: "الكمية بالجرام", f_prev: "{k} سعرة، {p} جم بروتين", f_add: "ضيف للطبق", f_plate: "الطبق", f_logplate: "سجّل الطبق", f_mealname: "اسم الوجبة لو عايز تحفظها", f_savemeal: "احفظ الطبق كوجبة",
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
@@ -74,7 +74,7 @@
       h_held: "{d}: {n} meal(s) have no estimate, so the day is on hold.", h_anyway: "Send without them", h_unsure: "{d}: sending was interrupted and it is unknown whether it arrived. Check Health first.", h_again: "Send again", h_arrived: "It arrived, leave it", h_err: "Last attempt was not sent: {m}",
       eaten: "Eaten", left: "Left", of_target: "of {n}", of_n: "of {n}", protein: "Protein", g: "g", remove: "Remove", pending_n: "{n} free-text meal(s) are waiting for a calorie estimate.",
       f_text: "Free text", f_grams: "By grams", f_meals: "My meals", f_what: "What did you eat?", f_text_ph: "For example: a medium plate of koshari and a glass of juice", f_kcal_opt: "Calories (if known)", f_prot_opt: "Protein g (if known)",
-      f_text_note: "If you leave the numbers empty, the meal is logged and waits for an estimate.", v_talk: "Speak", v_stop: "Stop {s}", v_busy: "Turning your words into text…", v_need_gem: "Speech to text needs a Gemini key in Settings.", v_denied: "The app has no microphone permission. Allow it in the phone settings and try again.", v_nosup: "The phone does not allow recording in this app.", v_fail: "Could not turn the speech into text: {m}", v_empty: "No clear speech heard, try again.", ph_add: "Photo", ph_rm: "Remove photo", ph_alt: "Meal photo", ph_meal: "Meal from a photo", ph_note: "The photo is only sent for the estimate and is not saved anywhere.", ph_bad: "Could not open that photo.", ph_nokey: "Estimating from a photo needs an AI key in Settings.", f_search: "Search for a food", f_loading: "Loading the food list", f_hint: "Type two letters or more. The list has {n} foods.", f_none: "No food with that name.",
+      f_text_note: "If you leave the numbers empty, the meal is logged and waits for an estimate.", it_said: "What you said", it_split: "Split into items", it_rm: "Remove {n}", v_talk: "Speak", v_stop: "Stop {s}", v_busy: "Turning your words into text…", v_need_gem: "Speech to text needs a Gemini key in Settings.", v_denied: "The app has no microphone permission. Allow it in the phone settings and try again.", v_nosup: "The phone does not allow recording in this app.", v_fail: "Could not turn the speech into text: {m}", v_empty: "No clear speech heard, try again.", ph_add: "Photo", ph_rm: "Remove photo", ph_alt: "Meal photo", ph_meal: "Meal from a photo", ph_note: "The photo is only sent for the estimate and is not saved anywhere.", ph_bad: "Could not open that photo.", ph_nokey: "Estimating from a photo needs an AI key in Settings.", f_search: "Search for a food", f_loading: "Loading the food list", f_hint: "Type two letters or more. The list has {n} foods.", f_none: "No food with that name.",
       f_per100: "{k} kcal and {p} g protein per 100 g", f_grams_lbl: "Amount in grams", f_prev: "{k} kcal, {p} g protein", f_add: "Add to plate", f_plate: "Plate", f_logplate: "Log the plate", f_mealname: "Meal name, if you want to save it", f_savemeal: "Save plate as a meal",
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
@@ -341,7 +341,10 @@
     var rows = e.slice().reverse().map(function (x) {
       var sub = x.kind === "g" ? nf(x.grams) + " " + t("g") : x.kind === "meal" ? t("f_meal") : "";
       var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : anyKey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
-      var extra = (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + (x.est && x.fb ? '<div class="note warn">' + fbNote(x) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
+      var items = x.items && x.items.length ? '<ul class="items">' + x.items.map(function (q, k) { return '<li><span>' + esc(q.n) + (q.q ? ' <span class="note">' + esc(q.q) + "</span>" : "") + '</span><span class="side2"><span class="num">' + nf(q.k) + '</span><button type="button" class="x sm press" aria-label="' + esc(t("it_rm", { n: q.n })) + '" data-act="rmitem" data-id="' + esc(x.id) + '" data-k="' + k + '">' + svg("x", 14, 2.4) + "</button></span></li>"; }).join("") + "</ul>" : "";
+      var said = x.said && x.said !== x.name ? '<details class="said"><summary class="note">' + t("it_said") + '</summary><p class="note">' + esc(x.said) + "</p></details>" : "";
+      var resplit = x.kind === "text" && x.est && !(x.items && x.items.length) && !estimating[x.id] ? '<button type="button" class="mini ghost press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("it_split") + "</button>" : "";
+      var extra = items + said + (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + resplit + (x.est && x.fb ? '<div class="note warn">' + fbNote(x) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
       return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + title + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
@@ -400,7 +403,7 @@
   function abToB64(buf) { var u = new Uint8Array(buf), s4 = ""; for (var i = 0; i < u.length; i += 0x8000) { s4 += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); } return btoa(s4); }
   function transcribe(b64) {
     var keys = geminiKeys(), errs = [];
-    var prompt = "Transcribe this voice note word for word. The speaker usually talks in Egyptian Arabic and sometimes uses English words. Write the Egyptian Arabic in Arabic letters exactly as it is spoken (do not turn it into Modern Standard Arabic), keep English words in Latin letters, and write numbers as digits. Reply with the transcript only, with no quotes and no other text. If there is no speech, reply with an empty message.";
+    var prompt = "Transcribe this voice note word for word. The speaker usually talks in Egyptian Arabic and sometimes uses English words. Write the Egyptian Arabic in Arabic letters exactly as it is spoken (do not turn it into Modern Standard Arabic), keep English words in Latin letters, and write numbers as digits. Leave out filler sounds and hesitations (like آآ or ممم), false starts and words repeated by mistake, but keep every food, drink, amount and detail. Reply with the transcript only, with no quotes and no other text. If there is no speech, reply with an empty message.";
     function attempt(i) {
       if (i >= keys.length) { return Promise.reject({ message: errs.join(" / ") }); }
       return pickModel(keys[i]).then(function (model) {
@@ -529,6 +532,7 @@
       if (fPhoto && !anyKey()) { fDraft = $("ftext").value; foodMsg = t("ph_nokey"); render(); return true; }
       var k = num($("fk").value), p = num($("fp").value), photo = fPhoto;
       var en = { kind: "text", name: (txt || t("ph_meal")).slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 };
+      if (txt && !isFinite(k)) { en.said = txt.slice(0, 600); }
       if (photo) { en.photo = true; if (!txt) { en.named = false; } }
       var last = addEntry(en), ld = curDay();
       if (photo) { pics[last] = photo; }
@@ -553,6 +557,10 @@
     }
     else if (act === "logmeal") { var mm = meals.items[Number(el.getAttribute("data-i"))]; if (mm) { addEntry({ kind: "meal", name: mm.name, kcal: mm.kcal, p: mm.p, c: mm.c, f: mm.f }); foodMsg = t("f_logged"); } }
     else if (act === "rmmeal") { meals.items.splice(Number(el.getAttribute("data-i")), 1); saveMeals(); }
+    else if (act === "rmitem") {
+      var dd = view === "food" ? curDay() : loadDay(), ee = dd.entries.filter(function (z) { return z.id === el.getAttribute("data-id"); })[0], kk = Number(el.getAttribute("data-k"));
+      if (ee && ee.items && ee.items[kk]) { ee.items.splice(kk, 1); if (ee.items.length) { sumItems(ee); saveDay(dd); } else { dd.entries = dd.entries.filter(function (z) { return z !== ee; }); saveDay(dd); } }
+    }
     else if (act === "estimate") { estimate(el.getAttribute("data-id"), view === "food" ? curDay() : loadDay()); return true; }
     else if (act === "rmentry") { var rd = view === "food" ? curDay() : loadDay(), id = el.getAttribute("data-id"); rd.entries = rd.entries.filter(function (x) { return x.id !== id; }); saveDay(rd); }
     else { return false; }
@@ -712,22 +720,28 @@
       return api(p, "chat/completions", { model: model, messages: [{ role: "user", content: img ? [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: "data:" + img.mime + ";base64," + img.b64 } }] : prompt }] }).then(function (j) { var c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return typeof c === "string" ? c : findText(c); });
     });
   }
+  function sumItems(e) { ["k", "p", "c", "f"].forEach(function (k) { var v = r1(e.items.reduce(function (a, q) { return a + (Number(q[k]) || 0); }, 0)); e[k === "k" ? "kcal" : k] = v; }); }
   function estimate(id, d) {
     d = d || loadDay();
     var e = d.entries.filter(function (x) { return x.id === id; })[0], provs = ai.slice();
     if (!e || !provs.length || estimating[id]) { return; }
     estimating[id] = true; delete e.err; softRender();
-    var img = pics[id] || null, desc = e.named === false ? "" : e.name;
-    var prompt = img ? "You estimate nutrition for one meal shown in the attached photo. The person ate what is in the photo" + (desc ? " and described it (in Egyptian Arabic or English) like this: " + desc + ". Trust the description for anything the photo cannot show, such as hidden ingredients, oil, sugar or how much of the plate they ate." : ".") + " Use typical Egyptian home or restaurant portions to judge sizes. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"name\": \"a short name for the meal in Egyptian Arabic\", \"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence in Egyptian Arabic naming the portion sizes you assumed\"}." :
-      "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
+    var img = pics[id] || null, desc = e.named === false ? "" : (e.said || e.name);
+    if (!e.said && e.named !== false) { e.said = e.name; }
+    var shape = "Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"title\": \"a short name for the whole meal in Egyptian Arabic, 2 to 5 words, like فطار بيض وبطاطس\", \"items\": [{\"name\": \"the food in Egyptian Arabic\", \"qty\": \"the amount in Egyptian Arabic, like 4 بيضات or طبق صغير or 150 جرام\", \"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number}], \"assumptions\": \"one short sentence in Egyptian Arabic naming the sizes you assumed\"}. Make one item per separate food or drink the person had (each egg dish, bread, cheese, drink and so on is its own item; oil or sugar used in a food belongs to that food). Ignore filler words, hesitations and repeated words in the description.";
+    var prompt = img ? "You estimate nutrition for one meal shown in the attached photo. The person ate what is in the photo" + (desc ? " and described it (in Egyptian Arabic or English) like this: " + desc + ". Trust the description for anything the photo cannot show, such as hidden ingredients, oil, sugar or how much of the plate they ate." : ".") + " Use typical Egyptian home or restaurant portions to judge sizes. " + shape
+      : "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English, often spoken and transcribed. Use typical Egyptian home or restaurant portions when sizes are not given. " + shape + " Meal: " + desc;
     var errs = [];
     function attempt(i) {
       if (i >= provs.length) { return Promise.reject({ message: errs.join(" / ") }); }
       return ask(provs[i], prompt, img).then(function (txt) {
         var m = String(txt).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
-        if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
-        e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
-        if (e.named === false && o.name) { e.name = String(o.name).slice(0, 120); delete e.named; }
+        var its = o && Array.isArray(o.items) ? o.items.filter(function (q) { return q && q.name && has(Number(q.kcal)); }).slice(0, 20).map(function (q) {
+          return { n: String(q.name).slice(0, 60), q: String(q.qty || "").slice(0, 40), k: r1(Number(q.kcal)), p: r1(Number(q.protein_g) || 0), c: r1(Number(q.carbs_g) || 0), f: r1(Number(q.fat_g) || 0) };
+        }) : [];
+        if (!its.length && !(o && has(Number(o.kcal)))) { throw { message: "no numbers in the reply" }; }
+        if (its.length) { e.items = its; sumItems(e); } else { delete e.items; e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0); }
+        var ttl = o.title || o.name; if (ttl) { e.name = String(ttl).slice(0, 120); } delete e.named;
         e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); if (errs.length) { e.fb = errs.join(" / ").slice(0, 300); } else { delete e.fb; } saveDay(d);
       }).catch(function (err) { errs.push(provs[i].name + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }

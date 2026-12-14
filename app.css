@@ -238,3 +238,13 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 .pthumb .circ { position: absolute; top: 8px; inset-inline-end: 8px; width: 36px; height: 36px; }
 .pthumb .note { margin-top: 6px; }
 .vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+/* a meal split into items */
+ul.items { list-style: none; margin: 4px 0 2px; padding: 0; }
+ul.items li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; padding: 0; border: 0; font-size: 15px; }
+ul.items li > span:first-child { padding-inline-start: 10px; border-inline-start: 2px solid var(--track); }
+ul.items .num { color: var(--sub); }
+.x.sm { width: 30px; height: 30px; }
+details.said summary { cursor: pointer; list-style: none; padding: 4px 0; }
+details.said summary::-webkit-details-marker { display: none; }
+details.said summary::before { content: "▸ "; }
+details.said[open] summary::before { content: "▾ "; }
