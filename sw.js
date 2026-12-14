@@ -2,7 +2,7 @@
    The copy changes in two ways only: this worker saves a first copy when it is installed, and the page
    downloads a whole new version, checks it, saves it here and then reloads (see checkUpdate in app.js). */
 var CACHE = "mt-shell";
-var SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
+var SHELL = ["./", "index.html", "app.css", "app.js", "gym.js", "exercises.json", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 function fresh(url) { return fetch(url, { cache: "reload" }); }
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

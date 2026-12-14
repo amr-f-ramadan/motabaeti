@@ -1,7 +1,7 @@
-/* متابعتي: app shell (stage 1): look, language, settings, sync with the private data repo. */
+/* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.5.5";
+  var VERSION = "0.6.0";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -744,16 +744,18 @@
   function renderTabs() {
     var tabs = [["today", "today"], ["food", "food"], ["gym", "gym"], ["weight", "weight"]];
     $("tabs").setAttribute("aria-label", t("app"));
-    $("tabs").innerHTML = tabs.map(function (x) { return '<button type="button" class="press" data-go="' + x[0] + '"' + (view === x[0] ? ' aria-current="page"' : "") + ">" + svg(x[1], 22) + "<span>" + t("tab_" + x[0]) + "</span></button>"; }).join("");
+    var curTab = G && G.isView(view) ? "gym" : view;
+    $("tabs").innerHTML = tabs.map(function (x) { return '<button type="button" class="press" data-go="' + x[0] + '"' + (curTab === x[0] ? ' aria-current="page"' : "") + ">" + svg(x[1], 22) + "<span>" + t("tab_" + x[0]) + "</span></button>"; }).join("");
     $("fab").innerHTML = svg("plus", 28, 2.4); $("fab").setAttribute("aria-label", t("add"));
   }
   function renderHeadOnly() { var c = $("chip"); if (c) { c.innerHTML = syncChip(); } }
   function render() {
     var isSet = view === "settings" || view.indexOf("set-") === 0;
-    var html = view === "today" ? todayView() : isSet ? settingsView() : view === "food" ? foodView() : view === "gym" ? simpleView("gym", t("tab_gym")) : simpleView("weight", t("tab_weight"));
+    var isGym = !!G && G.isView(view);
+    var html = view === "today" ? todayView() : isSet ? settingsView() : view === "food" ? foodView() : isGym ? G.render(view) : simpleView("weight", t("tab_weight"));
     ["today", "food", "gym", "weight", "settings"].forEach(function (v) {
       var el = $("v-" + v);
-      if (v === view || (isSet && v === "settings")) { el.innerHTML = html; el.classList.add("on"); } else { el.classList.remove("on"); el.innerHTML = ""; }
+      if (v === view || (isSet && v === "settings") || (isGym && v === "gym")) { el.innerHTML = html; el.classList.add("on"); } else { el.classList.remove("on"); el.innerHTML = ""; }
     });
     document.body.classList.toggle("sheet", isSet);
     renderTabs();
@@ -766,7 +768,7 @@
 
   /* ---------- self-update: a Home Screen app is resumed, not reloaded, so it has to check for a new version itself.
      The new version is downloaded whole, checked and saved first, and only then the page reloads, so the reload never waits on the network. ---------- */
-  var updating = false, SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
+  var updating = false, SHELL = ["./", "index.html", "app.css", "app.js", "gym.js", "exercises.json", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
   function checkUpdate() {
     if (updating || !window.caches || (location.protocol !== "https:" && location.hostname !== "127.0.0.1")) { return; }
     fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -778,7 +780,7 @@
       return Promise.all(SHELL.map(function (u) { return fetch(u + mark, { cache: "reload" }).then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return [u, r]; }); })).then(function (got) {
         var js = got.filter(function (x) { return x[0] === "app.js"; })[0][1].clone();
         return js.text().then(function (src) {
-          if (src.indexOf('var VERSION = "' + j.v + '"') < 0) { throw new Error("not published everywhere yet"); }
+          if (src.indexOf('var VERSION = "' + j.v + '"') < 0 || !got.filter(function (x) { return x[0] === "gym.js"; })[0]) { throw new Error("not published everywhere yet"); }
           return caches.open("mt-shell");
         }).then(function (c) { return Promise.all(got.map(function (x) { return c.put(x[0], x[1]); })); });
       }).then(function () {
@@ -801,6 +803,7 @@
       return;
     }
     var act = el.getAttribute("data-act");
+    if (G && G.act(act, el)) { return; }
     if (foodAct(act, el)) { return; }
     if (act === "savetok") {
       saveToken();
@@ -818,11 +821,13 @@
     else if (e.target && e.target.id === "aiadd") { e.preventDefault(); aiAdd(); }
   });
   document.addEventListener("input", function (e) {
+    if (G && G.input(e)) { return; }
     var id = e.target && e.target.id;
     if (id === "fq") { $("fres").innerHTML = resultsHtml(e.target.value); }
     else if (id === "fg") { $("fprev").textContent = prevText(num(e.target.value)); }
   });
   document.addEventListener("change", function (e) {
+    if (G && G.change(e)) { return; }
     var id = e.target && e.target.id;
     if (id === "goal") {
       var n = Math.round(num(e.target.value));
@@ -832,9 +837,16 @@
     }
   });
   if (media) { var onScheme = function () { if (S.mode === "auto") { applyLook(); } }; if (media.addEventListener) { media.addEventListener("change", onScheme); } else if (media.addListener) { media.addListener(onScheme); } }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); expectSync(); checkUnsure(); pushHealth(); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkUpdate(); if (day && day.date !== todayKey()) { render(); } pullFood(); expectSync(); checkUnsure(); pushHealth(); if (G) { G.sync(); } } });
+
+  /* training module (gym.js) gets the shared helpers */
+  var G = window.MTGym ? window.MTGym({
+    S: S, t: t, esc: esc, svg: svg, nf: nf, LS: LS, gh: gh, putJson: putJson, token: token, head: head, locale: locale, num: num,
+    render: render, softRender: softRender, go: go, getView: function () { return view; }
+  }) : null;
+  if (G) { Object.assign(T.ar, G.strings.ar); Object.assign(T.en, G.strings.en); Object.assign(ICON, G.icons); }
 
   window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
-  fit(); applyLook(); render(); checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth();
+  fit(); applyLook(); render(); checkUpdate(); expectSync(); pullSettings(); pullFood(); checkUnsure(); pushHealth(); if (G) { G.sync(); }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1")) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
