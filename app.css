@@ -248,3 +248,9 @@ details.said summary { cursor: pointer; list-style: none; padding: 4px 0; }
 details.said summary::-webkit-details-marker { display: none; }
 details.said summary::before { content: "▸ "; }
 details.said[open] summary::before { content: "▾ "; }
+/* folded meal details */
+.ename { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 0; margin: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.ename .chev2 { color: var(--sub); display: inline-flex; flex: none; transition: transform .2s ease; }
+.ename[aria-expanded="true"] .chev2 { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .ename .chev2 { transition: none; } }
+.edet { padding-bottom: 6px; }

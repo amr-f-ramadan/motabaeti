@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.7.2";
+  var VERSION = "0.7.3";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -106,6 +106,7 @@
   function locale() { return S.lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB"; }
 
   var ICON = {
+    down: '<path d="M6 9l6 6 6-6"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
     cam: '<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
     stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>',
@@ -257,7 +258,7 @@
 
   /* ---------- food ---------- */
   var foods = LS.get("mt.foods", null), meals = LS.get("mt.meals", { items: [], updatedAt: 0 }), day = null;
-  var foodMode = "text", pick = -1, plate = [], foodMsg = "", fDraft = "", fPhoto = null, rec = null, recBusy = false, pics = {};
+  var openE = {}, foodMode = "text", pick = -1, plate = [], foodMsg = "", fDraft = "", fPhoto = null, rec = null, recBusy = false, pics = {};
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function dkey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function todayKey() { return dkey(new Date()); }
@@ -345,8 +346,13 @@
       var val = has(x.kcal) ? '<strong class="num">' + nf(x.kcal) + "</strong>" : estimating[x.id] ? '<span class="note">' + t("ai_working") + "</span>" : anyKey() ? '<button type="button" class="mini press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("ai_do") + "</button>" : '<span class="note warn">' + t("f_pending") + "</span>";
       var items = x.items && x.items.length ? '<ul class="items">' + x.items.map(function (q, k) { return '<li><span>' + esc(q.n) + (q.q ? ' <span class="note">' + esc(q.q) + "</span>" : "") + '</span><span class="side2"><span class="num">' + nf(q.k) + '</span><button type="button" class="x sm press" aria-label="' + esc(t("it_rm", { n: q.n })) + '" data-act="rmitem" data-id="' + esc(x.id) + '" data-k="' + k + '">' + svg("x", 14, 2.4) + "</button></span></li>"; }).join("") + "</ul>" : "";
       var resplit = x.kind === "text" && x.est && !(x.items && x.items.length) && !estimating[x.id] ? '<button type="button" class="mini ghost press" data-act="estimate" data-id="' + esc(x.id) + '">' + t("it_split") + "</button>" : "";
-      var extra = items + (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + resplit + (x.est && x.fb ? '<div class="note warn">' + fbNote(x) + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
-      return '<li><div class="row"><span>' + esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "") + '</span><span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
+      /* details (items, the AI's assumptions) stay folded until the meal's name is tapped; an error always shows */
+      var det = items + (x.est && x.note ? '<div class="note">' + t("ai_tag", { m: x.est }) + " " + esc(x.note) + "</div>" : "") + resplit + (x.est && x.fb ? '<div class="note warn">' + fbNote(x) + "</div>" : "");
+      var open = !!(det && openE[x.id]);
+      var extra = (open ? '<div class="edet" id="det-' + esc(x.id) + '">' + det + "</div>" : "") + (x.err && !has(x.kcal) ? '<div class="note warn">' + esc(x.err) + "</div>" : "");
+      var label = esc(x.name) + (sub ? ' <span class="note num">' + sub + "</span>" : "");
+      var nameEl = det ? '<button type="button" class="ename press" data-act="etoggle" data-id="' + esc(x.id) + '" aria-expanded="' + open + '"><span>' + label + "</span>" + '<span class="chev2">' + svg("down", 16, 2.4) + "</span></button>" : "<span>" + label + "</span>";
+      return '<li><div class="row">' + nameEl + '<span class="side2">' + val + '<button type="button" class="x press" aria-label="' + t("remove") + '" data-act="rmentry" data-id="' + esc(x.id) + '">' + svg("x", 18, 2.4) + "</button></span></div>" + extra + "</li>";
     }).join("");
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + title + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
   }
@@ -558,6 +564,7 @@
     }
     else if (act === "logmeal") { var mm = meals.items[Number(el.getAttribute("data-i"))]; if (mm) { addEntry({ kind: "meal", name: mm.name, kcal: mm.kcal, p: mm.p, c: mm.c, f: mm.f }); foodMsg = t("f_logged"); } }
     else if (act === "rmmeal") { meals.items.splice(Number(el.getAttribute("data-i")), 1); saveMeals(); }
+    else if (act === "etoggle") { var oid = el.getAttribute("data-id"); if (openE[oid]) { delete openE[oid]; } else { openE[oid] = true; } }
     else if (act === "rmitem") {
       var dd = view === "food" ? curDay() : loadDay(), ee = dd.entries.filter(function (z) { return z.id === el.getAttribute("data-id"); })[0], kk = Number(el.getAttribute("data-k"));
       if (ee && ee.items && ee.items[kk]) { ee.items.splice(kk, 1); if (ee.items.length) { sumItems(ee); saveDay(dd); } else { dd.entries = dd.entries.filter(function (z) { return z !== ee; }); saveDay(dd); } }
