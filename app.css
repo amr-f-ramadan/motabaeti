@@ -226,3 +226,15 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 .range { width: 100%; height: 44px; accent-color: var(--btn); }
 /* small buttons: everything scales from the font size, so height, padding, radius and text keep one ratio */
 .btn.sm { font-size: 15px; height: 2.75em; padding: 0 1em; border-radius: 1.375em; gap: .3em; }
+/* voice and photo for the free-text meal */
+.media { display: flex; gap: 8px; margin-top: 8px; }
+.media .btn { flex: 1; cursor: pointer; }
+.recon { background: #d63a3a; color: #fff; }
+.recon .rdot { width: .55em; height: .55em; border-radius: 50%; background: #fff; animation: recblink 1.2s ease-in-out infinite; }
+@keyframes recblink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .recon .rdot { animation: none; } }
+.pthumb { position: relative; margin-top: 10px; }
+.pthumb img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 18px; }
+.pthumb .circ { position: absolute; top: 8px; inset-inline-end: 8px; width: 36px; height: 36px; }
+.pthumb .note { margin-top: 6px; }
+.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }

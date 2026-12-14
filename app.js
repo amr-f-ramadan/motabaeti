@@ -1,7 +1,7 @@
 /* متابعتي: app shell: look, language, settings, food, sync with the private data repo. Training lives in gym.js. */
 (function () {
   "use strict";
-  var VERSION = "0.6.6";
+  var VERSION = "0.7.0";
   var OWNER = "amr-f-ramadan", REPO = "health-sync";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var THEMES = ["aurora", "ocean", "sunset", "oasis", "graphite"];
@@ -39,7 +39,7 @@
       h_held: "{d}: فيه {n} وجبة من غير تقدير، فاليوم واقف.", h_anyway: "ابعت من غيرهم", h_unsure: "{d}: الإرسال اتقطع ومش معروف وصل ولا لأ. بص في Health الأول.", h_again: "ابعت تاني", h_arrived: "وصل، سيبه", h_err: "آخر محاولة ما اتبعتش: {m}",
       eaten: "أكلت", left: "باقي لك", of_target: "من {n}", of_n: "من {n}", protein: "بروتين", g: "جم", remove: "امسح", pending_n: "فيه {n} وجبة مكتوبة بالوصف ومستنية تقدير السعرات.",
       f_text: "وصف حر", f_grams: "بالجرام", f_meals: "وجباتي", f_what: "أكلت إيه؟", f_text_ph: "مثلا: طبق كشري وسط وكوباية عصير قصب", f_kcal_opt: "سعرات (لو عارفها)", f_prot_opt: "بروتين جم (لو عارفه)",
-      f_text_note: "لو سبت الأرقام فاضية، الوجبة هتتسجل وتفضل مستنية تقدير.", f_search: "دوّر على صنف", f_loading: "بيحمّل قايمة الأصناف", f_hint: "اكتب حرفين أو أكتر. القايمة فيها {n} صنف.", f_none: "مفيش صنف بالاسم ده.",
+      f_text_note: "لو سبت الأرقام فاضية، الوجبة هتتسجل وتفضل مستنية تقدير.", v_talk: "اتكلم", v_stop: "وقّف {s}", v_busy: "بحوّل كلامك لكتابة…", v_need_gem: "تحويل الكلام لكتابة محتاج مفتاح Gemini في الإعدادات.", v_denied: "التطبيق مش واخد إذن الميكروفون. اسمحله من إعدادات الموبايل وجرّب تاني.", v_nosup: "الموبايل مش سامح بالتسجيل من التطبيق ده.", v_fail: "معرفتش أحوّل الكلام: {m}", v_empty: "مسمعتش كلام واضح، جرّب تاني.", ph_add: "صورة", ph_rm: "شيل الصورة", ph_alt: "صورة الوجبة", ph_meal: "وجبة من صورة", ph_note: "الصورة بتتبعت للتقدير بس ومش بتتحفظ في أي حتة.", ph_bad: "معرفتش أفتح الصورة دي.", ph_nokey: "التقدير من صورة محتاج مفتاح ذكاء اصطناعي في الإعدادات.", f_search: "دوّر على صنف", f_loading: "بيحمّل قايمة الأصناف", f_hint: "اكتب حرفين أو أكتر. القايمة فيها {n} صنف.", f_none: "مفيش صنف بالاسم ده.",
       f_per100: "{k} سعرة و {p} جم بروتين لكل 100 جم", f_grams_lbl: "الكمية بالجرام", f_prev: "{k} سعرة، {p} جم بروتين", f_add: "ضيف للطبق", f_plate: "الطبق", f_logplate: "سجّل الطبق", f_mealname: "اسم الوجبة لو عايز تحفظها", f_savemeal: "احفظ الطبق كوجبة",
       f_today: "اللي اتسجل النهارده", f_empty: "لسه ما سجلتش أكل النهارده.", f_meal: "وجبة محفوظة", f_pending: "مستني تقدير", f_logged: "اتسجل.", f_logged_pending: "اتسجل، ومستني تقدير السعرات.", f_mealsaved: "الوجبة اتحفظت في وجباتي.", f_nomeals: "لسه مفيش وجبات محفوظة. كوّن طبق من تبويب بالجرام واحفظه.",
       s_targets: "أهداف اليوم", s_targets_note: "سيب السعرات والبروتين فاضيين لحد ما الخطة تتحدد.", s_kcal: "هدف السعرات", s_prot: "هدف البروتين بالجرام",
@@ -74,7 +74,7 @@
       h_held: "{d}: {n} meal(s) have no estimate, so the day is on hold.", h_anyway: "Send without them", h_unsure: "{d}: sending was interrupted and it is unknown whether it arrived. Check Health first.", h_again: "Send again", h_arrived: "It arrived, leave it", h_err: "Last attempt was not sent: {m}",
       eaten: "Eaten", left: "Left", of_target: "of {n}", of_n: "of {n}", protein: "Protein", g: "g", remove: "Remove", pending_n: "{n} free-text meal(s) are waiting for a calorie estimate.",
       f_text: "Free text", f_grams: "By grams", f_meals: "My meals", f_what: "What did you eat?", f_text_ph: "For example: a medium plate of koshari and a glass of juice", f_kcal_opt: "Calories (if known)", f_prot_opt: "Protein g (if known)",
-      f_text_note: "If you leave the numbers empty, the meal is logged and waits for an estimate.", f_search: "Search for a food", f_loading: "Loading the food list", f_hint: "Type two letters or more. The list has {n} foods.", f_none: "No food with that name.",
+      f_text_note: "If you leave the numbers empty, the meal is logged and waits for an estimate.", v_talk: "Speak", v_stop: "Stop {s}", v_busy: "Turning your words into text…", v_need_gem: "Speech to text needs a Gemini key in Settings.", v_denied: "The app has no microphone permission. Allow it in the phone settings and try again.", v_nosup: "The phone does not allow recording in this app.", v_fail: "Could not turn the speech into text: {m}", v_empty: "No clear speech heard, try again.", ph_add: "Photo", ph_rm: "Remove photo", ph_alt: "Meal photo", ph_meal: "Meal from a photo", ph_note: "The photo is only sent for the estimate and is not saved anywhere.", ph_bad: "Could not open that photo.", ph_nokey: "Estimating from a photo needs an AI key in Settings.", f_search: "Search for a food", f_loading: "Loading the food list", f_hint: "Type two letters or more. The list has {n} foods.", f_none: "No food with that name.",
       f_per100: "{k} kcal and {p} g protein per 100 g", f_grams_lbl: "Amount in grams", f_prev: "{k} kcal, {p} g protein", f_add: "Add to plate", f_plate: "Plate", f_logplate: "Log the plate", f_mealname: "Meal name, if you want to save it", f_savemeal: "Save plate as a meal",
       f_today: "Logged today", f_empty: "Nothing logged today yet.", f_meal: "saved meal", f_pending: "waiting for estimate", f_logged: "Logged.", f_logged_pending: "Logged, waiting for a calorie estimate.", f_mealsaved: "Meal saved to My meals.", f_nomeals: "No saved meals yet. Build a plate in By grams and save it.",
       s_targets: "Daily targets", s_targets_note: "Leave calories and protein empty until the plan is set.", s_kcal: "Calorie target", s_prot: "Protein target in grams",
@@ -106,6 +106,9 @@
   function locale() { return S.lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB"; }
 
   var ICON = {
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+    cam: '<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>',
     today: '<path d="M4 19V10M10 19V5M16 19v-7M21 19H3"/>',
     food: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 2-3.2 5-3.2 8.5H17"/>',
     gym: '<path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/>',
@@ -254,7 +257,7 @@
 
   /* ---------- food ---------- */
   var foods = LS.get("mt.foods", null), meals = LS.get("mt.meals", { items: [], updatedAt: 0 }), day = null;
-  var foodMode = "text", pick = -1, plate = [], foodMsg = "";
+  var foodMode = "text", pick = -1, plate = [], foodMsg = "", fDraft = "", fPhoto = null, rec = null, recBusy = false, pics = {};
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function dkey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function todayKey() { return dkey(new Date()); }
@@ -344,6 +347,85 @@
     return '<section class="card g"><div class="row" style="min-height:0;align-items:baseline"><h2>' + title + '</h2><span class="note num">' + nf(s.kcal) + " " + t("kcal") + '</span></div><ul class="list">' + rows + '</ul><p class="note num">' + t("macros", { p: r1(s.p), c: r1(s.c), f: r1(s.f) }) + "</p></section>";
   }
   /* Why an earlier AI key was skipped; names and the provider's English message are isolated so they do not scramble the Arabic sentence. */
+  /* ---------- voice and photo for the free-text meal ---------- */
+  function mediaRow() {
+    var secs = rec ? Math.floor((Date.now() - rec.start) / 1000) : 0, clock = Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2);
+    var mic = rec ? '<button type="button" class="btn sm press recon" data-act="recstop"><span class="rdot"></span>' + t("v_stop", { s: '<span class="num" id="recclock" dir="ltr">' + clock + "</span>" }) + "</button>"
+      : '<button type="button" class="btn sm ghost press" data-act="recstart"' + (recBusy ? " disabled" : "") + ">" + svg("mic", 17, 2) + " " + t("v_talk") + "</button>";
+    var cam = '<label class="btn sm ghost press" for="fphoto">' + svg("cam", 17, 2) + " " + t("ph_add") + '</label><input type="file" id="fphoto" class="vh" accept="image/*" tabindex="-1">';
+    var thumb = fPhoto ? '<div class="pthumb"><img src="' + fPhoto.url + '" alt="' + esc(t("ph_alt")) + '"><button type="button" class="circ g press" data-act="phrm" aria-label="' + esc(t("ph_rm")) + '">' + svg("x", 16, 2.6) + '</button><p class="note">' + t("ph_note") + "</p></div>" : "";
+    return '<div class="media">' + mic + cam + "</div>" + (recBusy ? '<p class="note" role="status">' + t("v_busy") + "</p>" : "") + thumb;
+  }
+  function geminiKeys() { return ai.filter(function (p) { return p.type === "gemini"; }); }
+  function recStart() {
+    if (!geminiKeys().length) { foodMsg = t("v_need_gem"); render(); return; }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !Ctx) { foodMsg = t("v_nosup"); render(); return; }
+    var ctx = new Ctx(); /* made inside the tap, or iOS keeps it silent */
+    navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+      if (ctx.resume) { ctx.resume(); }
+      var src = ctx.createMediaStreamSource(stream), node = ctx.createScriptProcessor(4096, 1, 1), bufs = [];
+      node.onaudioprocess = function (ev) { bufs.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+      src.connect(node); node.connect(ctx.destination);
+      rec = { ctx: ctx, stream: stream, src: src, node: node, bufs: bufs, rate: ctx.sampleRate, start: Date.now() };
+      rec.tick = setInterval(function () {
+        if (!rec) { return; } var s2 = Math.floor((Date.now() - rec.start) / 1000), c = $("recclock");
+        if (c) { c.textContent = Math.floor(s2 / 60) + ":" + ("0" + s2 % 60).slice(-2); }
+        if (s2 >= 120) { recStop(); }
+      }, 500);
+      render();
+    }).catch(function (e) { try { ctx.close(); } catch (x) {} foodMsg = t(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "v_denied" : "v_nosup"); render(); });
+  }
+  function recStop() {
+    if (!rec) { return; }
+    var r = rec; rec = null; clearInterval(r.tick);
+    try { r.src.disconnect(); r.node.disconnect(); } catch (e) {}
+    r.stream.getTracks().forEach(function (tr) { tr.stop(); }); try { r.ctx.close(); } catch (e) {}
+    var wav = toWav(r.bufs, r.rate, 16000);
+    if (wav.byteLength < 16000) { foodMsg = t("v_empty"); render(); return; }
+    recBusy = true; render(); transcribe(abToB64(wav));
+  }
+  /* 16 kHz mono 16-bit WAV: every Gemini model reads it, whatever format the phone records in */
+  function toWav(bufs, rate, out) {
+    var len = bufs.reduce(function (a, b) { return a + b.length; }, 0), all = new Float32Array(len), o = 0;
+    bufs.forEach(function (b) { all.set(b, o); o += b.length; });
+    var ratio = rate / out, n = Math.floor(len / ratio), pcm = new Int16Array(n);
+    for (var i = 0; i < n; i++) { var a = Math.floor(i * ratio), b = Math.min(len, Math.floor((i + 1) * ratio)), sum = 0; for (var j = a; j < b; j++) { sum += all[j]; } var v = b > a ? sum / (b - a) : 0; v = Math.max(-1, Math.min(1, v)); pcm[i] = v < 0 ? v * 0x8000 : v * 0x7fff; }
+    var buf = new ArrayBuffer(44 + pcm.length * 2), dv = new DataView(buf);
+    function str(off, s3) { for (var k = 0; k < s3.length; k++) { dv.setUint8(off + k, s3.charCodeAt(k)); } }
+    str(0, "RIFF"); dv.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVE"); str(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, out, true); dv.setUint32(28, out * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); str(36, "data"); dv.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm); return buf;
+  }
+  function abToB64(buf) { var u = new Uint8Array(buf), s4 = ""; for (var i = 0; i < u.length; i += 0x8000) { s4 += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); } return btoa(s4); }
+  function transcribe(b64) {
+    var keys = geminiKeys(), errs = [];
+    var prompt = "Transcribe this voice note word for word. The speaker usually talks in Egyptian Arabic and sometimes uses English words. Write the Egyptian Arabic in Arabic letters exactly as it is spoken (do not turn it into Modern Standard Arabic), keep English words in Latin letters, and write numbers as digits. Reply with the transcript only, with no quotes and no other text. If there is no speech, reply with an empty message.";
+    function attempt(i) {
+      if (i >= keys.length) { return Promise.reject({ message: errs.join(" / ") }); }
+      return pickModel(keys[i]).then(function (model) {
+        return api(keys[i], "models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "audio/wav", data: b64 } }] }] }).then(findText);
+      }).catch(function (e) { errs.push(keys[i].name + ": " + String((e && e.message) || "network").slice(0, 160)); return attempt(i + 1); });
+    }
+    attempt(0).then(function (txt) {
+      txt = String(txt || "").trim();
+      if (!txt) { foodMsg = t("v_empty"); return; }
+      fDraft = (fDraft ? fDraft.replace(/\s+$/, "") + " " : "") + txt;
+    }).catch(function (e) { foodMsg = t("v_fail", { m: e.message }); }).then(function () { recBusy = false; render(); var ta = $("ftext"); if (ta && fDraft) { ta.scrollTop = ta.scrollHeight; } });
+  }
+  function readPhoto(file) {
+    if (!file) { return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var max = 1280, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+      var cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+      var data = cv.toDataURL("image/jpeg", 0.82);
+      fPhoto = { url: data, b64: data.split(",")[1], mime: "image/jpeg" }; foodMsg = ""; render();
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); foodMsg = t("ph_bad"); render(); };
+    img.src = url;
+  }
   function fbNote(x) {
     var v = { f: x.fb.split(":")[0], why: x.fb.slice(x.fb.indexOf(":") + 1).trim(), m: x.est };
     return esc(t("ai_fb", { f: "\u0001f", m: "\u0001m" })).replace(/\u0001(f|m)/g, function (_, k) { return '<bdi dir="auto">' + esc(v[k]) + "</bdi>"; }) + '<span class="why" dir="auto">' + esc(v.why) + "</span>";
@@ -357,7 +439,7 @@
     var tabs = '<div class="seg c3" role="group">' + [["text", t("f_text")], ["grams", t("f_grams")], ["meals", t("f_meals")]].map(function (o) { return '<button type="button" class="press" data-act="fmode" data-val="' + o[0] + '" aria-pressed="' + (foodMode === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
     var body;
     if (foodMode === "text") {
-      body = '<section class="card g"><label for="ftext"><strong>' + t("f_what") + '</strong></label><textarea class="field area" id="ftext" rows="3" placeholder="' + t("f_text_ph") + '"></textarea><div class="grid2"><div><label class="note" for="fk">' + t("f_kcal_opt") + '</label><input class="field num" id="fk" inputmode="decimal"></div><div><label class="note" for="fp">' + t("f_prot_opt") + '</label><input class="field num" id="fp" inputmode="decimal"></div></div><p class="note">' + t("f_text_note") + '</p><button type="button" class="btn press" data-act="logtext">' + t("add") + "</button></section>";
+      body = '<section class="card g"><label for="ftext"><strong>' + t("f_what") + '</strong></label><textarea class="field area" id="ftext" rows="3" placeholder="' + t("f_text_ph") + '">' + esc(fDraft) + "</textarea>" + mediaRow() + '<div class="grid2"><div><label class="note" for="fk">' + t("f_kcal_opt") + '</label><input class="field num" id="fk" inputmode="decimal"></div><div><label class="note" for="fp">' + t("f_prot_opt") + '</label><input class="field num" id="fp" inputmode="decimal"></div></div><p class="note">' + t("f_text_note") + '</p><button type="button" class="btn press" data-act="logtext"' + (rec || recBusy ? " disabled" : "") + ">" + t("add") + "</button></section>";
     } else if (foodMode === "grams") {
       body = '<section class="card g"><label class="note" for="fq">' + t("f_search") + '</label><input class="field" id="fq" type="search" autocomplete="off"' + (pick >= 0 ? ' style="display:none"' : "") + '><div id="fres">' + resultsHtml("") + "</div></section>" + plateHtml();
     } else {
@@ -439,10 +521,18 @@
       if (viewDate) { pullDay(viewDate); }
       render(); calFocus(); window.scrollTo(0, 0); return true;
     }
+    else if (act === "recstart") { fDraft = $("ftext") ? $("ftext").value : fDraft; recStart(); return true; }
+    else if (act === "recstop") { fDraft = $("ftext") ? $("ftext").value : fDraft; recStop(); return true; }
+    else if (act === "phrm") { fDraft = $("ftext") ? $("ftext").value : fDraft; fPhoto = null; }
     else if (act === "logtext") {
-      var txt = ($("ftext").value || "").trim(); if (!txt) { return; }
-      var k = num($("fk").value), p = num($("fp").value);
-      var last = addEntry({ kind: "text", name: txt.slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 }), ld = curDay();
+      var txt = ($("ftext").value || "").trim(); if (!txt && !fPhoto) { return; }
+      if (fPhoto && !anyKey()) { fDraft = $("ftext").value; foodMsg = t("ph_nokey"); render(); return true; }
+      var k = num($("fk").value), p = num($("fp").value), photo = fPhoto;
+      var en = { kind: "text", name: (txt || t("ph_meal")).slice(0, 200), kcal: isFinite(k) ? k : null, p: isFinite(p) ? p : 0, c: 0, f: 0 };
+      if (photo) { en.photo = true; if (!txt) { en.named = false; } }
+      var last = addEntry(en), ld = curDay();
+      if (photo) { pics[last] = photo; }
+      fDraft = ""; fPhoto = null;
       foodMsg = t(isFinite(k) ? "f_logged" : anyKey() ? "f_logged_ai" : "f_logged_pending");
       if (!isFinite(k) && anyKey()) { setTimeout(function () { estimate(last, ld); }, 50); }
     }
@@ -615,11 +705,11 @@
     Object.keys(o).forEach(function (k) { if (k !== "text" && typeof o[k] === "object") { out += findText(o[k]); } });
     return out;
   }
-  function ask(p, prompt) {
+  function ask(p, prompt, img) {
     return pickModel(p).then(function (model) {
-      if (p.type === "claude") { return api(p, "messages", { model: model, max_tokens: 400, messages: [{ role: "user", content: prompt }] }).then(findText); }
-      if (p.type === "gemini") { return api(p, "models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: [{ text: prompt }] }] }).then(findText); }
-      return api(p, "chat/completions", { model: model, messages: [{ role: "user", content: prompt }] }).then(function (j) { var c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return typeof c === "string" ? c : findText(c); });
+      if (p.type === "claude") { return api(p, "messages", { model: model, max_tokens: 600, messages: [{ role: "user", content: img ? [{ type: "image", source: { type: "base64", media_type: img.mime, data: img.b64 } }, { type: "text", text: prompt }] : prompt }] }).then(findText); }
+      if (p.type === "gemini") { return api(p, "models/" + encodeURIComponent(model) + ":generateContent", { contents: [{ parts: img ? [{ inline_data: { mime_type: img.mime, data: img.b64 } }, { text: prompt }] : [{ text: prompt }] }] }).then(findText); }
+      return api(p, "chat/completions", { model: model, messages: [{ role: "user", content: img ? [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: "data:" + img.mime + ";base64," + img.b64 } }] : prompt }] }).then(function (j) { var c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return typeof c === "string" ? c : findText(c); });
     });
   }
   function estimate(id, d) {
@@ -627,18 +717,21 @@
     var e = d.entries.filter(function (x) { return x.id === id; })[0], provs = ai.slice();
     if (!e || !provs.length || estimating[id]) { return; }
     estimating[id] = true; delete e.err; softRender();
-    var prompt = "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
+    var img = pics[id] || null, desc = e.named === false ? "" : e.name;
+    var prompt = img ? "You estimate nutrition for one meal shown in the attached photo. The person ate what is in the photo" + (desc ? " and described it (in Egyptian Arabic or English) like this: " + desc + ". Trust the description for anything the photo cannot show, such as hidden ingredients, oil, sugar or how much of the plate they ate." : ".") + " Use typical Egyptian home or restaurant portions to judge sizes. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"name\": \"a short name for the meal in Egyptian Arabic\", \"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence in Egyptian Arabic naming the portion sizes you assumed\"}." :
+      "You estimate nutrition for one meal that a person describes in Egyptian Arabic or English. Use typical Egyptian home or restaurant portions when sizes are not given. Reply with JSON only, no markdown and no extra text, in exactly this shape: {\"kcal\": number, \"protein_g\": number, \"carbs_g\": number, \"fat_g\": number, \"assumptions\": \"one short sentence, in the same language as the meal, naming the portion sizes you assumed\"}. Meal: " + e.name;
     var errs = [];
     function attempt(i) {
       if (i >= provs.length) { return Promise.reject({ message: errs.join(" / ") }); }
-      return ask(provs[i], prompt).then(function (txt) {
+      return ask(provs[i], prompt, img).then(function (txt) {
         var m = String(txt).match(/\{[\s\S]*\}/), o = m ? JSON.parse(m[0]) : null;
         if (!o || !has(Number(o.kcal))) { throw { message: "no numbers in the reply" }; }
         e.kcal = r1(Number(o.kcal)); e.p = r1(Number(o.protein_g) || 0); e.c = r1(Number(o.carbs_g) || 0); e.f = r1(Number(o.fat_g) || 0);
+        if (e.named === false && o.name) { e.name = String(o.name).slice(0, 120); delete e.named; }
         e.est = provs[i].name; e.note = String(o.assumptions || "").slice(0, 240); if (errs.length) { e.fb = errs.join(" / ").slice(0, 300); } else { delete e.fb; } saveDay(d);
       }).catch(function (err) { errs.push(provs[i].name + ": " + String((err && err.message) || "network").slice(0, 160)); return attempt(i + 1); });
     }
-    attempt(0).catch(function (err) { e.err = err.message; storeDay(d); }).then(function () { delete estimating[id]; softRender(); });
+    attempt(0).then(function () { delete pics[id]; }).catch(function (err) { e.err = err.message; storeDay(d); }).then(function () { delete estimating[id]; softRender(); });
   }
   function testKey(id) {
     var p = ai.filter(function (x) { return x.id === id; })[0]; if (!p) { return; }
@@ -862,13 +955,15 @@
   document.addEventListener("input", function (e) {
     if (G && G.input(e)) { return; }
     var id = e.target && e.target.id;
-    if (id === "fq") { $("fres").innerHTML = resultsHtml(e.target.value); }
+    if (id === "ftext") { fDraft = e.target.value; }
+    else if (id === "fq") { $("fres").innerHTML = resultsHtml(e.target.value); }
     else if (id === "fg") { $("fprev").textContent = prevText(num(e.target.value)); }
     else if (id === "dropPct") { var dv = Number(e.target.value); $("dropval").textContent = dv + "%"; $("dropex").textContent = dropEx(dv); $("dropnote").textContent = t("s_drop_note", { p: dv, p2: dv * 2 }); }
   });
   document.addEventListener("change", function (e) {
     if (G && G.change(e)) { return; }
     var id = e.target && e.target.id;
+    if (id === "fphoto") { fDraft = $("ftext") ? $("ftext").value : fDraft; readPhoto(e.target.files && e.target.files[0]); e.target.value = ""; return; }
     if (id === "goal") {
       var n = Math.round(num(e.target.value));
       if (isFinite(n) && n >= 100 && n <= 3000) { S.goal = n; saveSettings(); } else { e.target.value = S.goal; }
